@@ -461,12 +461,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Policia: 9 arrestime, 17 procedime penale dhe 6 masa administrative për protestën e 29 Nëntorit •</span>
-      <span><b>PROTESTA</b> — Deputeti Kliti Hoti u plagos me plumb gome; efektivi u pezullua dhe Prokuroria nisi hetimet •</span>
-      <span><b>REFORMA ZGJEDHORE</b> — Afati mbaron sot: PS sinjalizon miratim edhe pa PD-në, PD kërkon shtyrje •</span>
-      <span><b>MOTI</b> — Dëbora zbardh Dibrën, probleme në zonat dhe akset malore •</span>
-      <span><b>SPORT</b> — Lara Colturi e dyta në Killington, lë pas Shiffrin dhe forcon kreun në Kupën e Botës •</span>
-      <span><b>EKONOMI</b> — Euro, rekord qarkullimi: 761 mln € transaksione në tetor •</span>
+      <span><b>TIRANË</b> — Protesta e 30 nëntorit: 10 të arrestuar dhe 4 të proceduar, 2 masa administrative me 500 mijë lekë •</span>
+      <span><b>PS</b> — Kryesia për zgjedhjet e 9 majit: Klosi, synojmë 46 bashkitë; Toni Gogu drejtues politik në Berat •</span>
+      <span><b>SHBA</b> — Berisha mbërrin në Washington për Forumin e Unionit Demokratik Ndërkombëtar (2–4 dhjetor) •</span>
+      <span><b>BE</b> — PPE kërkon hetim të pavarur për plumbin e gomës ndaj deputetit Kliti Hoti •</span>
+      <span><b>EKONOMI</b> — Euro nën 90 lekë: blihet 89, shitet 90; Shqipëria përfiton 147 mln € shtesë nga BE •</span>
+      <span><b>SPORT</b> — Kombëtarja e vajzave luan sot ndaj Kinës në Yongchuan; U-19 për vajza mundi Moldavinë 4-1 •</span>
     </div>
   </div>
 </div>
@@ -1850,13 +1850,13 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['nabaQ0xQFss','m4wcyGPqL88','i3H-qq9wceI','oEZ7c4bFP_o','8xVnAF-Jfjg']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['nabaQ0xQFss','m4wcyGPqL88','i3H-qq9wceI','oEZ7c4bFP_o','8xVnAF-Jfjg']},
-    sport: {name:'Sporti', videos:['DFa-uS2H6RQ','2Th7LWgLw20','NuKgn_jB7Jw','SPgllArtiVg','uXTKwi5oBkY','C0NRqu5C4tw','JEq-gxN2L0M']},
-    dok: {name:'Dokumentarë', videos:['nerLFXJDB8E','Jh_5URGBXlI','MphQC8bvkho','eDRZo3Xs1mY','RF37s1TPA-s','RbsIPcKyTJk','SxUUKvICHTI','DsItXRUqAyk','oUtk9Q00QbM','qm2hQXUih8k']},
-    ekonomi: {name:'Ekonomi', videos:['c7UFL6kx9x0','gFn0SvJMhO8','2GnpEJdlLPY','hf7M89apoJ0','lLjhKu33Bg8']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['Yp7O3yMvX_c','ilyvK-F5Q3I','WE_Sp-6kbkU','zuuPbj9ZrM0','ehqqFoSd1bg']},
-    nate: {name:'Filma dhe koncerte shqiptare', videos:['nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU','wAFHBHXUzWE','oAOCneBH7M4','DZvBKgtU4ZI','C6gaD40RNRs','d2X6e38bI4w','pGWhimznPWg','e67Qtn_3hkc','SQWEnMonpTo','cal1RfsmHUI','jQCRlnwQJVY']}
+    lajme: {name:'Lajmet e ditës', videos:['iQHO74DS8E4','7tNrrLKEiWU','uXrvMlFMMuk','swXugeblQ9w','b-RRwj1mcEk']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['iQHO74DS8E4','7tNrrLKEiWU','uXrvMlFMMuk','swXugeblQ9w','b-RRwj1mcEk']},
+    sport: {name:'Sporti', videos:['TIkzVpt6t2k','DFa-uS2H6RQ','2Th7LWgLw20','NuKgn_jB7Jw','SPgllArtiVg','uXTKwi5oBkY','C0NRqu5C4tw']},
+    dok: {name:'Dokumentarë', videos:['s707SKkkaOg','nerLFXJDB8E','Jh_5URGBXlI','MphQC8bvkho','eDRZo3Xs1mY','RF37s1TPA-s','RbsIPcKyTJk','SxUUKvICHTI','DsItXRUqAyk','oUtk9Q00QbM']},
+    ekonomi: {name:'Ekonomi', videos:['Z5PASSo-3JU','mnMSCWHs5mM','q40Zbz4KFVc','r0-YsJe8-e0']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['0gphFqDAud4','X3KMBpyZY1M','c_slWsYwZ8E']},
+    nate: {name:'Filma dhe koncerte shqiptare', videos:['dq4qv_Pzpuk','6xEV0ETtneE','nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU','wAFHBHXUzWE','oAOCneBH7M4','DZvBKgtU4ZI','C6gaD40RNRs','d2X6e38bI4w','pGWhimznPWg','e67Qtn_3hkc','SQWEnMonpTo']}
   };
   function blockFor(d){
     var h = d.getHours();
