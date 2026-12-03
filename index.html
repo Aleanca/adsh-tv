@@ -461,12 +461,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Protesta: dëshmi për goditje me plumba gome, eksperti flet për thyerje kafkash nga molotovët •</span>
-      <span><b>TIRANË</b> — Veliaj kalon natën te Trauma; avokati: Po i shkelen të drejtat •</span>
-      <span><b>ZGJEDHJET</b> — Gara për Tiranën: PS dhe PD "all in" për zgjedhjet lokale, debati Demo–Binaj •</span>
-      <span><b>BOTË</b> — Rubio: Lufta e Rusisë mund të përhapet; valë e re sulmesh në Kiev •</span>
-      <span><b>SPORT</b> — Abissnet Superiore: Teuta–Vllaznia, Skënderbeu–Vora dhe Laçi–Dinamo në Super Gol •</span>
-      <span><b>EKONOMI</b> — Paketa Fiskale 2027: kosto shtesë për biznesin e vogël, sipas Scan TV •</span>
+      <span><b>TIRANË</b> — Hoxha: Shqipëria gjithmonë krah Kosovës, rajoni të shohë nga e ardhmja •</span>
+      <span><b>HAGË</b> — Nis shqyrtimin në apel për 4 ish-krerët e UÇK-së •</span>
+      <span><b>TIRANË</b> — Artan Hoxha: Të plagosurit me plumba gome në spital janë 10-fish më shumë se policët e dëmtuar •</span>
+      <span><b>ELBASAN</b> — Rama takim me strukturat e PS në Elbasan, në fokus reforma territoriale dhe Paketa e Maleve •</span>
+      <span><b>SPORT</b> — Abissnet Superiore, java 14: Teuta–Vllaznia 2-0, Skënderbeu–Vora 0-0, Laçi–Dinamo 1-1 •</span>
+      <span><b>EKONOMI</b> — Forumi Ekonomik i Tiranës: projekti i Zvërnecit pritet të krijojë 12 mijë vende pune •</span>
     </div>
   </div>
 </div>
@@ -1850,12 +1850,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['b1eOWVrXDyE','dPs-2M4pY-g','G_k-Pys6oJE','GOV7Rxc32xM','KkdAXQG5SGk']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['b1eOWVrXDyE','dPs-2M4pY-g','G_k-Pys6oJE','GOV7Rxc32xM','KkdAXQG5SGk']},
-    sport: {name:'Sporti', videos:['KIKaSJaKNJM','5IXtX_ENFKE','5qGnYnURbY0','XJad9AJOgIs','pWc4qdMprAo','DJciexGRwQA','z1-PYRtdAMA']},
+    lajme: {name:'Lajmet e ditës', videos:['rcNn9TcHkh0','7jKn-7mbJds','p6eAZ9BSyys','TMCweo8Mw_Y','QSlmQgbhVw0']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['oFhEsK1HDlk','rcNn9TcHkh0','7jKn-7mbJds','L8RmIHY38_A','FUFRJaat3s0']},
+    sport: {name:'Sporti', videos:['MrrAD5jua3Y','7X7EOVGzYQs','_N7ZUMSEpCU']},
     dok: {name:'Dokumentarë', videos:['ESzBP-Ssrbg','-1ernGQSw9s','wweKEd9qYeM','s707SKkkaOg','nerLFXJDB8E','Jh_5URGBXlI','MphQC8bvkho','eDRZo3Xs1mY','RF37s1TPA-s','RbsIPcKyTJk']},
-    ekonomi: {name:'Ekonomi', videos:['LFvppDQH5nc','xsTrnIqVwb4','QlbNdNsQ1oQ','TKhNIZoa9yM','tLAUrgQLI8A']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['YHYZFqizOdc','NbxjrX4c6dU','aSH-Oknt2Gc','T3XHujcRelk','9Lp_WOrRdAA']},
+    ekonomi: {name:'Ekonomi', videos:['6WkDggFaEPA','mnMSCWHs5mM']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['XoCWZXQ6rpo','hJ_ksgFN44k','YHYZFqizOdc','NbxjrX4c6dU','aSH-Oknt2Gc']},
     nate: {name:'Filma dhe koncerte shqiptare', videos:['dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU','wAFHBHXUzWE','oAOCneBH7M4','DZvBKgtU4ZI','C6gaD40RNRs','d2X6e38bI4w']}
   };
   function blockFor(d){
