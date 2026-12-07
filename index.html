@@ -462,12 +462,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Nis seanca në GJKKO për Artan Gaçin dhe Olta Xhaçkën, akuza për 2 mln euro korrupsion •</span>
-      <span><b>TIRANË</b> — Protesta e 8 dhjetorit, detaje nga organizimi; Biberaj: kandidaturat për Tiranën në diskutim •</span>
-      <span><b>HAGË</b> — Haradinaj në Hagë, Kryeziu: një patriot i shquar, akuzohet se ka penguar procedurat e hetimit •</span>
-      <span><b>EKONOMI</b> — Pro Business: tregu imobiliar në fazë konsolidimi; programi i strehimit parashikon 10 mijë banesa deri në 2030 •</span>
-      <span><b>SPORT</b> — Sot derbi Tirana–Partizani dhe Egnatia–Laçi në Superiore; në 18:00 shorti i kualifikueseve të Euro 2028 në Belfast •</span>
-      <span><b>SPORT</b> — Uzuni rrëfen betejën me depresionin pas përjashtimit nga Europiani në “S’e Luan Topi” •</span>
+      <span><b>TIRANË</b> — GJKKO lë në fuqi masat për Artan Gaçin dhe Olta Xhaçkën, akuza për 209 mln lekë korrupsion •</span>
+      <span><b>TIRANË</b> — Rama: dorë iraniane në protestat e Tiranës, po e ekspozojnë edhe investigime të huaja •</span>
+      <span><b>UASHINGTON</b> — IDU miraton rezolutën për Shqipërinë, kërkon qeveri kujdestare dhe zgjedhje të parakohshme •</span>
+      <span><b>ROMË</b> — Meloni mbron marrëveshjen për emigrantët me Shqipërinë •</span>
+      <span><b>SPORT</b> — Derbi: Tirana mund Partizanin 2-1 me gol në minutën e 100-të; Egnatia–Laçi në Super Gol •</span>
+      <span><b>EKONOMI</b> — Scan: sa kushton rivlerësimi i pronës; ari e mbyll javën me rritje në tregjet ndërkombëtare •</span>
     </div>
   </div>
 </div>
@@ -1969,13 +1969,13 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['bkluzUn7-VI','UPuqbpjZRww','gn4N--df1KE','lt5KeDTlVpQ','qJ0lvPSAhr0']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['bkluzUn7-VI','LSiZAoeAWXE','UPuqbpjZRww','gn4N--df1KE','lt5KeDTlVpQ']},
-    sport: {name:'Sporti', videos:['M46RgcKzUgQ','Hin4CYw3mqw','0-a8OOOWDm8','Eb7lk8WFI9U']},
-    dok: {name:'Dokumentarë', videos:['lrUcnrn-Z_4','gBS3nHe8BAI','q61emgUvFhw','m3o9LsSR2j0','X13ckrU_Ucg','ESzBP-Ssrbg','-1ernGQSw9s','wweKEd9qYeM','s707SKkkaOg','nerLFXJDB8E']},
-    ekonomi: {name:'Ekonomi', videos:['N41_W6fRyEg','qoAxATPHHzg','KPKWWsx78GM','N9tnpz6r4yI','tUb8YvdvgzY']},
+    lajme: {name:'Lajmet e ditës', videos:['_aAMbTBRJ_4','YkTdUXHPnOE','8TbMyi2AiUc','ZPGmIPLidTc','H13SImIa7i0']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['_aAMbTBRJ_4','YkTdUXHPnOE','ZPGmIPLidTc','8TbMyi2AiUc','bkluzUn7-VI']},
+    sport: {name:'Sporti', videos:['PqQYvDn6RB4','P9xPCN9gLeY','0oCpMPp70nA','M46RgcKzUgQ','Hin4CYw3mqw','0-a8OOOWDm8','Eb7lk8WFI9U']},
+    dok: {name:'Dokumentarë', videos:['VXBjEZvhgak','lrUcnrn-Z_4','gBS3nHe8BAI','q61emgUvFhw','m3o9LsSR2j0','X13ckrU_Ucg','ESzBP-Ssrbg','-1ernGQSw9s','wweKEd9qYeM','s707SKkkaOg']},
+    ekonomi: {name:'Ekonomi', videos:['mJKZ29sU4Io','J9hc-24NhQs','XCWKjSE7znI','N41_W6fRyEg','qoAxATPHHzg']},
     mengjes: {name:'Emisioni i mëngjesit', videos:['Wm97P35b0h0','QdC11Oe_t_c','D0dEBhKm74s','E-Ok8deZFHs','X9LAhFOKEh0']},
-    nate: {name:'Filma dhe koncerte shqiptare', videos:['GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU','wAFHBHXUzWE']}
+    nate: {name:'Filma dhe koncerte shqiptare', videos:['d-C1CkQkE4w','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU']}
   };
   function blockFor(d){
     var h = d.getHours();
