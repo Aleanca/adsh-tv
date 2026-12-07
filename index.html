@@ -462,12 +462,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — GJKKO lë në fuqi masat për Artan Gaçin dhe Olta Xhaçkën, akuza për 209 mln lekë korrupsion •</span>
-      <span><b>TIRANË</b> — Rama: dorë iraniane në protestat e Tiranës, po e ekspozojnë edhe investigime të huaja •</span>
-      <span><b>UASHINGTON</b> — IDU miraton rezolutën për Shqipërinë, kërkon qeveri kujdestare dhe zgjedhje të parakohshme •</span>
-      <span><b>ROMË</b> — Meloni mbron marrëveshjen për emigrantët me Shqipërinë •</span>
-      <span><b>SPORT</b> — Derbi: Tirana mund Partizanin 2-1 me gol në minutën e 100-të; Egnatia–Laçi në Super Gol •</span>
-      <span><b>EKONOMI</b> — Scan: sa kushton rivlerësimi i pronës; ari e mbyll javën me rritje në tregjet ndërkombëtare •</span>
+      <span><b>PRISHTINË</b> — Marta Kos takon presidenten dhe kryeparlamentaren e Kosovës, në fokus integrimi europian •</span>
+      <span><b>TIRANË</b> — Protesta për 8 dhjetorin, gazetari Hoxha: Duhet rikthyer demokracia funksionale •</span>
+      <span><b>KORÇË</b> — “S'na del pensioni as për bukë!” Pensionistët të zhgënjyer për bonusin e fundvitit •</span>
+      <span><b>TIRANË</b> — “Revoltë” e pensionistëve në pritje të bonusit të fundvitit •</span>
+      <span><b>SPORT</b> — Derbi Tirana–Partizani dhe shorti i Euro 2028 (Shqipëria në grup me Italinë) në fokus •</span>
+      <span><b>BOTË</b> — Klan News: Avioni amerikan u rrëzua nga një “F-16” tjetër •</span>
     </div>
   </div>
 </div>
@@ -1969,12 +1969,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['_aAMbTBRJ_4','YkTdUXHPnOE','8TbMyi2AiUc','ZPGmIPLidTc','H13SImIa7i0']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['_aAMbTBRJ_4','YkTdUXHPnOE','ZPGmIPLidTc','8TbMyi2AiUc','bkluzUn7-VI']},
-    sport: {name:'Sporti', videos:['PqQYvDn6RB4','P9xPCN9gLeY','0oCpMPp70nA','M46RgcKzUgQ','Hin4CYw3mqw','0-a8OOOWDm8','Eb7lk8WFI9U']},
+    lajme: {name:'Lajmet e ditës', videos:['HXEW_DGJDug','JTqnLuCNyVo','ZZF28kSt6uU','mdMxRYrw01Y','lzfcDzDnRcw']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['HXEW_DGJDug','JTqnLuCNyVo','ZZF28kSt6uU','mdMxRYrw01Y','PeipMsTUPEA']},
+    sport: {name:'Sporti', videos:['ZaYZfUOrXho','dJDQ-cKodRk','lFKnWo5Lrzc','8TbMyi2AiUc']},
     dok: {name:'Dokumentarë', videos:['VXBjEZvhgak','lrUcnrn-Z_4','gBS3nHe8BAI','q61emgUvFhw','m3o9LsSR2j0','X13ckrU_Ucg','ESzBP-Ssrbg','-1ernGQSw9s','wweKEd9qYeM','s707SKkkaOg']},
-    ekonomi: {name:'Ekonomi', videos:['mJKZ29sU4Io','J9hc-24NhQs','XCWKjSE7znI','N41_W6fRyEg','qoAxATPHHzg']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['Wm97P35b0h0','QdC11Oe_t_c','D0dEBhKm74s','E-Ok8deZFHs','X9LAhFOKEh0']},
+    ekonomi: {name:'Ekonomi', videos:['4PpXq3pgV-U','1EU2hqUoGS4','JTqnLuCNyVo','lzfcDzDnRcw']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['r0tT8Lyk3-o','PZgeNeCo_1c','62l2h8wifNs','NbA5UqVixzg']},
     nate: {name:'Filma dhe koncerte shqiptare', videos:['d-C1CkQkE4w','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','nhmAwClN1ak','__6IVS297AM','dMFhoT9a3OE','Wb8Tq_HD4E8','HPAKV8oahqc','qN404VYT8Lo','mGq6rhqj6qI','gKiWSvAjNG0','o9WWeKSbtAo','MMD7RVEPAqU','9ZV4Q3MySAw','36W-ZJo9az4','3OGpbg-_HQU']}
   };
   function blockFor(d){
