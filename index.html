@@ -393,7 +393,8 @@ footer a:hover{color:#fff}
 .lajme-share .sh-label{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--ink-2)}
 .lajme-share a,.lajme-share button{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
 .lajme-share a:hover,.lajme-share button:hover{border-color:var(--red);color:var(--red)}
-.lajme-card.flash{outline:3px solid var(--red);outline-offset:2px}
+.flash{outline:3px solid var(--red);outline-offset:2px}
+.page-share{margin:28px 0 4px}
 .lajme-video{position:relative;padding-top:56.25%;margin-top:12px}
 .lajme-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cat-hero{position:relative;border-radius:4px;overflow:hidden;background:var(--black)}
@@ -1027,12 +1028,13 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
       </div>
     </div>
 
-    <div class="pod-feature">
+    <div class="pod-feature" id="podcast-intro">
       <iframe src="https://www.youtube-nocookie.com/embed/IxY9KjTpVvE" title="Intro — Kodi Shqiptar" style="width:100%;aspect-ratio:16/9;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>Shfletuesi juaj nuk e mbështet luajtjen e videos.</iframe>
       <div>
         <span class="tag">Profili i podkastit · Videoja e intros</span>
         <h3>Intro — Kodi Shqiptar</h3>
         <p>Introja zyrtare e podkastit: studioja, moderatorët dhe identiteti i kanalit Kodi Shqiptar / Albanian Code (ADSH-TV) — emisioni që sjell intervista dhe analiza me shqiptarë nga mbarë bota.</p>
+        <div class="lajme-share"><span class="sh-label">SHPËRNDAJE:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2F%23%2Fpodcast%2Fintro" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=Intro%20%E2%80%94%20Kodi%20Shqiptar%20https%3A%2F%2Fadsh-tv.org%2F%23%2Fpodcast%2Fintro" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=Intro%20%E2%80%94%20Kodi%20Shqiptar&url=https%3A%2F%2Fadsh-tv.org%2F%23%2Fpodcast%2Fintro" target="_blank" rel="noopener">X</a><button type="button" data-label="Kopjo lidhjen" onclick="kopjoLidhjen(this,'https://adsh-tv.org/#/podcast/intro')">Kopjo lidhjen</button></div>
       </div>
     </div>
 
@@ -2133,6 +2135,28 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     else { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); }
   }
   window.kopjoLidhjen = kopjoLidhjen;
+  function shtoShareBar(){
+    var old = document.getElementById('pageShare');
+    if(old && old.parentNode){ old.parentNode.removeChild(old); }
+    var view = document.querySelector('[id^="view-"]:not([hidden])');
+    if(!view){ return; }
+    var h = location.hash || '';
+    var url = 'https://adsh-tv.org/' + (h.indexOf('#/') === 0 ? h : '');
+    var title = (document.title || 'ADSH-TV').replace(/ \u2014 ADSH-TV$/, '');
+    var enc = encodeURIComponent;
+    var bar = document.createElement('div');
+    bar.className = 'lajme-share page-share'; bar.id = 'pageShare';
+    bar.innerHTML = '<span class="sh-label">SHP\u00cbRNDAJE K\u00cbT\u00cb FAQE:</span>' +
+      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + enc(url) + '" target="_blank" rel="noopener">Facebook</a>' +
+      '<a href="https://wa.me/?text=' + enc(title + ' ' + url) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a href="https://twitter.com/intent/tweet?text=' + enc(title) + '&url=' + enc(url) + '" target="_blank" rel="noopener">X</a>';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.textContent = 'Kopjo lidhjen'; btn.setAttribute('data-label', 'Kopjo lidhjen');
+    btn.addEventListener('click', function(){ kopjoLidhjen(btn, url); });
+    bar.appendChild(btn);
+    var wrap = view.querySelector('.wrap') || view;
+    wrap.appendChild(bar);
+  }
   function route(){
     var h = location.hash || '';
     if(h === '#/misioni'){
@@ -2151,16 +2175,32 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
           else { toTop(); }
         }, 60);
       } else { toTop(); }
-    } else if(h === '#/artikujt'){
-      setView('artikujt'); document.title = 'Artikuj — ADSH-TV'; toTop();
+    } else if(h === '#/artikujt' || h.indexOf('#/artikujt/') === 0){
+      setView('artikujt'); document.title = 'Artikuj — ADSH-TV';
+      var aslug = h.slice(11);
+      if(aslug){
+        setTimeout(function(){
+          var ael = document.getElementById('artikull-' + aslug);
+          if(ael){ ael.scrollIntoView({block:'start'}); ael.classList.add('flash'); setTimeout(function(){ ael.classList.remove('flash'); }, 2600); }
+          else { toTop(); }
+        }, 60);
+      } else { toTop(); }
     } else if(h === '#/anetaresimi'){
       setView('anetaresimi'); document.title = 'Anëtarësimi — ADSH-TV'; toTop();
     } else if(h === '#/tv'){
       setView('tv'); document.title = 'Albanian TV — ADSH-TV'; toTop();
     } else if(h === '#/aktivitete'){
       setView('aktivitete'); document.title = 'Aktivitete dhe Evente — ADSH-TV'; toTop();
-    } else if(h === '#/podcast'){
-      setView('podcast'); document.title = 'Podkasti Kodi Shqiptar — ADSH-TV'; toTop();
+    } else if(h === '#/podcast' || h.indexOf('#/podcast/') === 0){
+      setView('podcast'); document.title = 'Podkasti Kodi Shqiptar — ADSH-TV';
+      var pslug = h.slice(10);
+      if(pslug){
+        setTimeout(function(){
+          var pel = document.getElementById('podcast-' + pslug);
+          if(pel){ pel.scrollIntoView({block:'start'}); pel.classList.add('flash'); setTimeout(function(){ pel.classList.remove('flash'); }, 2600); }
+          else { toTop(); }
+        }, 60);
+      } else { toTop(); }
     } else if(h === '#/radio'){
       setView('radio'); document.title = 'Radio — ADSH-TV'; toTop();
     } else if(h === '#/bizneset'){
@@ -2187,6 +2227,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
       }
     }
     syncMemberSlot();
+    shtoShareBar();
   }
   window.addEventListener('hashchange', route);
   document.addEventListener('click', function(e){
