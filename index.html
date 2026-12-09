@@ -112,7 +112,12 @@ section{padding:56px 0}
 .secnav a.home{background:var(--red);color:#fff}
 .secnav a.join{margin-left:auto;background:#fff;color:#111}
 .secnav a.join:hover{background:var(--red-bright);color:#fff}
-@media (max-width:640px){ .secnav a{padding:7px 10px;font-size:.78rem} .secnav a.join{margin-left:0} }
+@media (max-width:860px){
+.secnav-in{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.secnav-in::-webkit-scrollbar{display:none}
+.secnav a{flex:0 0 auto;padding:7px 10px;font-size:.78rem}
+.secnav a.join{margin-left:6px}
+}
 
 /* ---------- Breaking ticker ---------- */
 .ticker{background:var(--red);color:#fff;display:flex;align-items:stretch;overflow:hidden}
