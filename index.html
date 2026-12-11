@@ -407,6 +407,10 @@ footer a:hover{color:#fff}
 .lajme-share .sh-label{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--ink-2)}
 .lajme-share a,.lajme-share button{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
 .lajme-share a:hover,.lajme-share button:hover{border-color:var(--red);color:var(--red)}
+.solo-hidden{display:none!important}
+.lajme-grid.solo-mode{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}
+.solo-bar{margin:0 0 16px}
+.solo-bar a{display:inline-block;background:#14202e;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:999px}
 .flash{outline:3px solid var(--red);outline-offset:2px}
 .page-share{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:16px 0 0}
 .lajme-video{position:relative;padding-top:56.25%;margin-top:12px}
@@ -2286,8 +2290,39 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     var wrap = view.querySelector('.wrap') || view;
     wrap.appendChild(bar);
   }
+  function clearSolo(){
+    var hs = document.querySelectorAll('.solo-hidden');
+    for(var i = 0; i < hs.length; i++) hs[i].classList.remove('solo-hidden');
+    var sm = document.querySelectorAll('.solo-mode');
+    for(var m = 0; m < sm.length; m++) sm[m].classList.remove('solo-mode');
+    var bars = document.querySelectorAll('.solo-bar');
+    for(var j = 0; j < bars.length; j++) bars[j].remove();
+  }
+  function soloShow(container, target, keepSel, backHash, backText){
+    if(!container || !target) return;
+    var kids = container.children;
+    for(var i = 0; i < kids.length; i++){
+      var k = kids[i];
+      if(k === target) continue;
+      if(keepSel && k.matches && k.matches(keepSel)) continue;
+      k.classList.add('solo-hidden');
+    }
+    var bar = document.createElement('div');
+    bar.className = 'solo-bar';
+    bar.innerHTML = '<a href="' + backHash + '">&larr; ' + backText + '</a>';
+    if(container.id === 'lajmeList' || container.id === 'artikujtList'){
+      container.classList.add('solo-mode');
+      container.parentNode.insertBefore(bar, container);
+    } else {
+      container.insertBefore(bar, target);
+    }
+    window.scrollTo(0, 0);
+    target.classList.add('flash');
+    setTimeout(function(){ target.classList.remove('flash'); }, 2600);
+  }
   function route(){
     var h = location.hash || '';
+    clearSolo();
     if(h === '#/misioni'){
       setView('misioni'); document.title = 'Misioni — ADSH-TV'; toTop();
     } else if(h === '#/rajonet'){
@@ -2300,7 +2335,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
       if(lslug){
         setTimeout(function(){
           var lel = document.getElementById('lajme-' + lslug);
-          if(lel){ lel.scrollIntoView({block:'start'}); lel.classList.add('flash'); setTimeout(function(){ lel.classList.remove('flash'); }, 2600); }
+          if(lel){ soloShow(document.getElementById('lajmeList'), lel, null, '#/lajmet', 'Shiko të gjitha lajmet'); }
           else { toTop(); }
         }, 60);
       } else { toTop(); }
@@ -2310,7 +2345,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
       if(aslug){
         setTimeout(function(){
           var ael = document.getElementById('artikull-' + aslug);
-          if(ael){ ael.scrollIntoView({block:'start'}); ael.classList.add('flash'); setTimeout(function(){ ael.classList.remove('flash'); }, 2600); }
+          if(ael){ soloShow(document.getElementById('artikujtList'), ael, null, '#/artikujt', 'Shiko të gjithë artikujt'); }
           else { toTop(); }
         }, 60);
       } else { toTop(); }
@@ -2326,7 +2361,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
       if(pslug){
         setTimeout(function(){
           var pel = document.getElementById('podcast-' + pslug);
-          if(pel){ pel.scrollIntoView({block:'start'}); pel.classList.add('flash'); setTimeout(function(){ pel.classList.remove('flash'); }, 2600); }
+          if(pel){ soloShow(pel.parentElement, pel, '.back-row, .sec-head', '#/podcast', 'Shiko të gjithë podkastin'); }
           else { toTop(); }
         }, 60);
       } else { toTop(); }
