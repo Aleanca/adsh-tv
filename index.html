@@ -486,6 +486,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     <a href="#/lajmet">Lajme</a>
     <a href="#/artikujt">Artikuj</a>
     <a href="#/aktivitete">Aktivitete &amp; Evente</a>
+    <a href="#/profesionistet">Profesionistët</a>
     <a href="#/himni">Himni</a>
     <a href="#/bizneset">Për Bizneset</a>
     <a href="#/sponsore-donatore">Sponsorë dhe Donatorë</a>
@@ -1215,6 +1216,167 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     </div>
   </div>
 </div><!-- /view-radio -->
+
+
+<!-- ================= PAMJA: RRJETI PROFESIONAL GLOBAL SHQIPTAR ================= -->
+<div id="view-profesionistet" hidden style="padding-bottom:56px">
+  <div class="wrap">
+    <div class="back-row"><a class="back-link" href="#krye">&larr; Kryefaqja</a></div>
+    <div class="sec-head" style="margin-top:18px">
+      <div class="whole">
+        <span class="tag">Rrjeti Profesional · Global Professional Network</span>
+        <h2>Rrjeti Profesional Global Shqiptar</h2>
+        <p style="font-weight:700;font-size:1.05rem">Global Albanian Professional Network</p>
+        <p>Direktoria e profesionistëve, bizneseve dhe organizatave shqiptare në mbarë botën, nga të gjitha fushat. Zgjidhni profilin që ju duhet dhe rezervoni drejtpërdrejt nga butoni i rezervimit në kartën e tij.</p>
+        <p>The directory of Albanian professionals, businesses and NGOs worldwide, across every field. Choose the profile you need and book directly from the booking button on its card.</p>
+        <p style="margin-top:10px"><strong>Fushat / Fields:</strong> Ndërtim · Mjekësi · IT &amp; Teknologji · Ligj · Financa · Arsim · Pasuri të paluajtshme · Marketing · Transport · Shërbime</p>
+      </div>
+    </div>
+
+    <div id="profList" class="grid g2">
+      <div class="story red-top">
+        <span class="tag">Së shpejti · Coming soon</span>
+        <h3 style="margin-top:10px">Profilet e para po shtohen</h3>
+        <p>Po mbledhim profesionistët, bizneset dhe OJQ-të e para shqiptare nga e gjithë bota. Për çdo shërbim, përdorni formularin e rezervimit më poshtë — kërkesa juaj na vjen direkt dhe ju lidhim me profesionistin e duhur.</p>
+        <p>We are adding the first Albanian professionals, businesses and NGOs from around the world. For any service, use the booking form below — your request reaches us directly and we connect you with the right professional.</p>
+        <p style="margin-top:14px"><button class="btn btn-red" type="button" onclick="document.getElementById('bookForm').scrollIntoView({behavior:'smooth',block:'start'})">Rezervo / Book now</button></p>
+      </div>
+      <div class="story red-top">
+        <span class="tag">Bashkohuni · Join the network</span>
+        <h3 style="margin-top:10px">Jeni profesionist, biznes apo OJQ?</h3>
+        <p>Shtoni profilin tuaj në rrjet me formularin më poshtë. Çdo profil shqyrtohet nga ekipi ynë para publikimit.</p>
+        <p>Add your profile to the network with the form below. Every profile is reviewed by our team before it is published.</p>
+        <p style="margin-top:14px"><button class="btn btn-red" type="button" onclick="document.getElementById('profJoinForm').scrollIntoView({behavior:'smooth',block:'start'})">Shto profilin / Add your profile</button></p>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <div class="whole">
+        <span class="tag">Rezervimi · Booking</span>
+        <h2>Rezervo një profesionist, biznes apo OJQ</h2>
+        <p>Book a professional, a business or an NGO. Plotësoni formularin — kërkesa dërgohet menjëherë dhe ju kontaktojmë për konfirmim. Fushat me <strong style="color:var(--red)">*</strong> janë të detyrueshme.</p>
+      </div>
+    </div>
+
+    <form class="member-form" id="bookForm" name="rezervim-profesionisti" method="POST">
+      <p style="display:none" aria-hidden="true"><label>Mos e plotësoni këtë fushë: <input name="_honey" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="fgrid">
+        <div class="field">
+          <label for="bk-emri">Emri juaj / Your name <span class="req" aria-hidden="true">*</span></label>
+          <input id="bk-emri" name="emri-juaj" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="bk-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="bk-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="bk-telefoni">Telefoni / Phone <span class="req" aria-hidden="true">*</span></label>
+          <input id="bk-telefoni" name="telefoni" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 917 555 0123" required />
+        </div>
+        <div class="field">
+          <label for="bk-kujt">Kë doni të rezervoni? / Who do you want to book? <span class="req" aria-hidden="true">*</span></label>
+          <select id="bk-kujt" name="profesionisti" required>
+            <option value="" selected disabled>— Zgjidhni / Choose —</option>
+            <option value="Kërkesë e përgjithshme / General request">Kërkesë e përgjithshme / General request</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bk-sherbimi">Shërbimi që kërkoni / Service needed <span class="req" aria-hidden="true">*</span></label>
+          <input id="bk-sherbimi" name="sherbimi" type="text" required />
+        </div>
+        <div class="field">
+          <label for="bk-data">Data e preferuar / Preferred date</label>
+          <input id="bk-data" name="data-e-preferuar" type="date" />
+        </div>
+        <div class="field full">
+          <label for="bk-mesazhi">Mesazhi / Message</label>
+          <textarea id="bk-mesazhi" name="mesazhi" rows="4" placeholder="Përshkruani shkurtimisht kërkesën tuaj… / Briefly describe your request…"></textarea>
+        </div>
+      </div>
+      <div class="f-actions">
+        <button class="btn btn-red" type="submit">Dërgo rezervimin / Book</button>
+        <p class="f-note" id="bookError" role="alert" style="display:none;color:var(--red);font-weight:700">Dërgimi dështoi. Ju lutem provoni përsëri ose na shkruani te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a>.</p>
+      </div>
+    </form>
+
+    <div class="form-success" id="bookSuccess" role="status" tabindex="-1">
+      <span class="tag">Rezervimi · Booking</span>
+      <h3>Faleminderit! Kërkesa juaj për rezervim u dërgua. Do t'ju kontaktojmë së shpejti. / Thank you! Your booking request was sent. We will contact you soon.</h3>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <div class="whole">
+        <span class="tag">Shto profilin · Add a profile</span>
+        <h2>Shto profilin tënd në rrjet</h2>
+        <p>Add your profile to the network — profesionist, biznes apo OJQ. Profili publikohet pas shqyrtimit nga ekipi ynë. Fushat me <strong style="color:var(--red)">*</strong> janë të detyrueshme.</p>
+      </div>
+    </div>
+
+    <form class="member-form" id="profJoinForm" name="profil-profesionisti" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Profil i ri profesionisti — Rrjeti Profesional ADSH-TV" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="form-name" value="profil-profesionisti" />
+      <p style="display:none" aria-hidden="true"><label>Mos e plotësoni këtë fushë: <input name="_honey" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="fgrid">
+        <div class="field">
+          <label for="pj-emri">Emri i plotë / Emri i biznesit / OJQ <span class="req" aria-hidden="true">*</span></label>
+          <input id="pj-emri" name="emri" type="text" autocomplete="organization" required />
+        </div>
+        <div class="field">
+          <label for="pj-lloji">Lloji / Type <span class="req" aria-hidden="true">*</span></label>
+          <select id="pj-lloji" name="lloji" required>
+            <option value="" selected disabled>— Zgjidhni / Choose —</option>
+            <option value="Profesionist / Professional">Profesionist / Professional</option>
+            <option value="Biznes / Business">Biznes / Business</option>
+            <option value="OJQ / NGO">OJQ / NGO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pj-fusha">Fusha / Field <span class="req" aria-hidden="true">*</span></label>
+          <input id="pj-fusha" name="fusha" type="text" placeholder="p.sh. Ndërtim, Mjekësi, IT…" required />
+        </div>
+        <div class="field">
+          <label for="pj-vendi">Qyteti &amp; Shteti / City &amp; Country <span class="req" aria-hidden="true">*</span></label>
+          <input id="pj-vendi" name="qyteti-shteti" type="text" required />
+        </div>
+        <div class="field">
+          <label for="pj-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="pj-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="pj-telefoni">Telefoni / Phone</label>
+          <input id="pj-telefoni" name="telefoni" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 917 555 0123" />
+        </div>
+        <div class="field full">
+          <label for="pj-website">Website</label>
+          <input id="pj-website" name="website" type="url" placeholder="https://" />
+        </div>
+        <div class="field full">
+          <label for="pj-pershkrimi">Përshkrimi (shqip) / Description (Albanian)</label>
+          <textarea id="pj-pershkrimi" name="pershkrimi-shqip" rows="3" placeholder="Shërbimet që ofroni, përvoja, zonat që mbuloni…"></textarea>
+        </div>
+        <div class="field full">
+          <label for="pj-descen">Description (English)</label>
+          <textarea id="pj-descen" name="description-english" rows="3" placeholder="The services you offer, your experience, the areas you cover…"></textarea>
+        </div>
+        <div class="field full">
+          <label for="pj-foto">Foto profili / Profile photo</label>
+          <input id="pj-foto" name="foto-profili" type="file" accept="image/*" />
+          <p class="f-note" style="margin:0">Pranohen foto (JPG, PNG). / Photos accepted (JPG, PNG).</p>
+        </div>
+      </div>
+      <div class="f-actions">
+        <button class="btn btn-red" type="submit">Dërgo profilin / Submit profile</button>
+        <p class="f-note" id="profJoinError" role="alert" style="display:none;color:var(--red);font-weight:700">Dërgimi dështoi. Ju lutem provoni përsëri ose na shkruani te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a>.</p>
+      </div>
+    </form>
+
+    <div class="form-success" id="profJoinSuccess" role="status" tabindex="-1">
+      <span class="tag">Shto profilin · Add a profile</span>
+      <h3>Faleminderit! Profili juaj u dërgua për shqyrtim. / Thank you! Your profile was sent for review.</h3>
+    </div>
+  </div>
+</div><!-- /view-profesionistet -->
 
 <!-- ================= PAMJA: PËR BIZNESET ================= -->
 <div id="view-bizneset" hidden style="padding-bottom:56px">
@@ -2667,6 +2829,59 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   });
 })();
 
+
+/* Formulari i rezervimit — Rrjeti Profesional (FormSubmit AJAX) */
+(function(){
+  var form = document.getElementById('bookForm');
+  var success = document.getElementById('bookSuccess');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = 'Po dërgohet…'; }
+    var body = new URLSearchParams(new FormData(form)).toString();
+    body += '&_subject=' + encodeURIComponent('Rezervim — Rrjeti Profesional ADSH-TV') + '&_captcha=false';
+    if(body.indexOf('form-name=') === -1){ body = 'form-name=rezervim-profesionisti' + (body ? '&' + body : ''); }
+    fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    }).then(function(res){
+      if(!res.ok) throw new Error('submit failed');
+      form.classList.add('hide');
+      if(success){ success.classList.add('show'); success.focus(); success.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = 'Dërgo rezervimin / Book'; }
+      var err = document.getElementById('bookError');
+      if(err){ err.style.display = 'block'; }
+    });
+  });
+})();
+
+/* Formulari i shtimit të profilit — Rrjeti Profesional (FormSubmit, multipart për foton) */
+(function(){
+  var form = document.getElementById('profJoinForm');
+  var success = document.getElementById('profJoinSuccess');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = 'Po dërgohet…'; }
+    fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+      method: 'POST',
+      body: new FormData(form)
+    }).then(function(res){
+      if(!res.ok) throw new Error('submit failed');
+      form.classList.add('hide');
+      if(success){ success.classList.add('show'); success.focus(); success.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = 'Dërgo profilin / Submit profile'; }
+      var err = document.getElementById('profJoinError');
+      if(err){ err.style.display = 'block'; }
+    });
+  });
+})();
+
 /* Formulari i artikujve — FormSubmit (AJAX), mesazh suksesi brenda faqes */
 (function(){
   var form = document.getElementById('artForm');
@@ -2735,6 +2950,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     home: document.getElementById('view-home'),
     tv: document.getElementById('view-tv'),
     aktivitete: document.getElementById('view-aktivitete'),
+    profesionistet: document.getElementById('view-profesionistet'),
     podcast: document.getElementById('view-podcast'),
     radio: document.getElementById('view-radio'),
     bizneset: document.getElementById('view-bizneset'),
@@ -2914,6 +3130,8 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
           else { toTop(); }
         }, 60);
       } else { toTop(); }
+    } else if(h === '#/profesionistet'){
+      setView('profesionistet'); document.title = 'Rrjeti Profesional Global Shqiptar — Global Albanian Professional Network — ADSH-TV'; toTop();
     } else if(h === '#/radio'){
       setView('radio'); document.title = 'Radio — ADSH-TV'; toTop();
     } else if(h === '#/bizneset'){
