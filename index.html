@@ -499,12 +499,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Protesta në kulm, tensione me studentët, Rama kërkon durim — Euronews Albania, 14 dhjetor •</span>
-      <span><b>TIRANË</b> — Presidentja e Kosovës Shiroka-Pula në vizitë shtetërore në Shqipëri më 14–15 dhjetor •</span>
-      <span><b>TIRANË</b> — Bonusi i pensionistëve: nis tërheqja e shpërblimit, pagesat nga 10 deri në 20 mijë lekë •</span>
-      <span><b>EKONOMI</b> — Nuk ndalet rënia e euros, dollari në nivelin më të lartë 21-mujor — Tregjet Financiare, Scan TV, 14 dhjetor •</span>
-      <span><b>SHKUP</b> — Maqedonia e Veriut: 14 dhjetori shpallet Ditë Zie •</span>
-      <span><b>SPORT</b> — Telerevista Sportive RTSH, 14 dhjetor; Super Gol pas ndeshjeve të 13 dhjetorit në Abissnet Superiore •</span>
+      <span><b>TIRANË</b> — Euronews Albania, edicioni informativ i orës 15:00, 15 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — Edicionet e mesditës, 15 dhjetor: Top Channel, Tv Klan, Vizion Plus dhe ABC News, ora 12:00 •</span>
+      <span><b>EKONOMI</b> — Dollari ngjitet në mbi 83 lekë, euro e qëndrueshme — Tregjet Financiare, Scan TV, 15 dhjetor •</span>
+      <span><b>EKONOMI</b> — Bonusi i fundvitit për pensionistët në qendër të debatit — E-Zone dhe edicionet e 13 dhjetorit •</span>
+      <span><b>SPORT</b> — Studio Sport, 14 dhjetor; Telerevista Sportive RTSH, 14 dhjetor •</span>
+      <span><b>SPORT</b> — Super Gol: Vllaznia–Egnatia dhe Partizani–Vora, pas ndeshjeve të 13 dhjetorit në Abissnet Superiore •</span>
     </div>
   </div>
 </div>
@@ -3229,12 +3229,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['Id_fSffs1LA','iL1OIzMBUXs','TGt_yvjvfUY','V5Ckp8RqBpU','p1d0Dc1yXSU']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['Id_fSffs1LA','iL1OIzMBUXs','TGt_yvjvfUY','V5Ckp8RqBpU','I4dHKuCqnYY']},
-    sport: {name:'Sporti', videos:['jVKxDg3LkA0','E1pP3S4_lTU','LWzHxJUhX34','htmOHaroOj8','Nv9HqzCFIwA','Qy77Kx1hK4g','n6CNHmiMlqQ']},
+    lajme: {name:'Lajmet e ditës', videos:['ODVGZPv5Ze8','GzUoiP4Bw4E','tjVyJxRWRHw','3y826DmYBfg','y-GICKOmrUU']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['ODVGZPv5Ze8','GzUoiP4Bw4E','tjVyJxRWRHw','3y826DmYBfg','TQYanfEZOnE']},
+    sport: {name:'Sporti', videos:['XIxeLo4oOxg','jVKxDg3LkA0','E1pP3S4_lTU','LWzHxJUhX34']},
     dok: {name:'Dokumentarë', videos:['_pbnd3VCEsA','ipWzEwQ1Bvc','ubAdICAvbvo','yOTlROIdJok','w_xfM3J0eHU','urmiJrCt2XM','wweKEd9qYeM','4YD0huz9BUg','u5yAwYKEX1A','VXBjEZvhgak']},
-    ekonomi: {name:'Ekonomi', videos:['t122IWoXSaY','Nvecjs-PIdk','Zr3gn0L5l1Q','oiesigf8Vko','B_XciahOxNE']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['qJyPW6GrHpI','B1Sx3Rjyqbs','XXw0z1J8Fjk','K9KuO7m8s08','ElttzMV0KbI']},
+    ekonomi: {name:'Ekonomi', videos:['6kFJFBdKuAU','t122IWoXSaY','ZK2OKm6km04','Nvecjs-PIdk','Zr3gn0L5l1Q']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['Zlz4KQYRMNQ','MDxmx9S5LCM','UbCpGvh18mw','modizuyC9Hg','pOwNCb5zea4']},
     nate: {name:'Filma dhe koncerte shqiptare', videos:['149t7gp36yY','NjBeNk_wYNY','g6vznrSB2XM','RY4XZ8TAxTg','d-C1CkQkE4w','WCGhFswTRME','0NEQNwwlCdI','5cE802wEFUk','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','VbTM-1EDmc8','dQq2KWnUNRM','AOh72pM6yz4','sdJ5X975ma0','Ly1EoBu2Dp8','56xJ33E8sAI']}
   };
   function blockFor(d){
