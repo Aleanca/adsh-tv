@@ -1235,12 +1235,20 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
     </div>
 
     <div id="profList" class="grid g2">
-      <div class="story red-top">
-        <span class="tag">Së shpejti · Coming soon</span>
-        <h3 style="margin-top:10px">Profilet e para po shtohen</h3>
-        <p>Po mbledhim profesionistët, bizneset dhe OJQ-të e para shqiptare nga e gjithë bota. Për çdo shërbim, përdorni formularin e rezervimit më poshtë — kërkesa juaj na vjen direkt dhe ju lidhim me profesionistin e duhur.</p>
-        <p>We are adding the first Albanian professionals, businesses and NGOs from around the world. For any service, use the booking form below — your request reaches us directly and we connect you with the right professional.</p>
-        <p style="margin-top:14px"><button class="btn btn-red" type="button" onclick="document.getElementById('bookForm').scrollIntoView({behavior:'smooth',block:'start'})">Rezervo / Book now</button></p>
+      <div class="story red-top" id="profil-3a-construction">
+        <img src="profil-3a-construction.jpg" alt="3A Construction Group Corp" style="width:100%;border-radius:6px;margin-bottom:12px">
+        <span class="tag">Biznes · Business — Ndërtim / Construction</span>
+        <h3 style="margin-top:10px">3A Construction Group Corp</h3>
+        <p style="font-weight:700">Brooklyn, New York, SHBA / USA</p>
+        <p>Kompani ndërtimi (General Contractor) me seli në Brooklyn, New York. 3A Construction Group Corp kryen punime ndërtimi dhe rinovimi, duke i shërbyer komunitetit shqiptar dhe klientëve në zonën e New York-ut me korrektësi dhe cilësi profesionale.</p>
+        <p>General contracting company based in Brooklyn, New York — construction and renovation work, serving the Albanian community and clients across the New York area with professionalism and quality.</p>
+        <p>📞 +1 (646) 353-8524 · ✉️ info@3aconstructiongroupcorp.com<br>📍 630 73rd St, Brooklyn, NY 11209, United States</p>
+        <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-red" type="button" onclick="var s=document.getElementById('bk-kujt'); if(s){s.value='3A Construction Group Corp';} document.getElementById('bookForm').scrollIntoView({behavior:'smooth',block:'start'})">Book this business</button>
+          <a class="btn" href="https://wa.me/p/29836325985955527/16463538524" target="_blank" rel="noopener">Chat</a>
+          <a class="btn" href="https://calendar.google.com/calendar/embed?src=b60c9f5f322369fd8cc4edb11e0c3cecbe6cb5eb326808555803c51bd6ae3c0a%40group.calendar.google.com&amp;ctz=America%2FNew_York" target="_blank" rel="noopener">Kalendar / Calendar</a>
+          <a class="btn" href="https://meet.google.com/zgn-xoba-hwo" target="_blank" rel="noopener">Google Meet</a>
+        </p>
       </div>
       <div class="story red-top">
         <span class="tag">Bashkohuni · Join the network</span>
@@ -1279,6 +1287,7 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
           <select id="bk-kujt" name="profesionisti" required>
             <option value="" selected disabled>— Zgjidhni / Choose —</option>
             <option value="Kërkesë e përgjithshme / General request">Kërkesë e përgjithshme / General request</option>
+            <option value="3A Construction Group Corp">3A Construction Group Corp — Ndërtim / Construction, Brooklyn NY</option>
           </select>
         </div>
         <div class="field">
