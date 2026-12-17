@@ -83,42 +83,143 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
 
   <div class="card" id="book">
     <div class="body">
-      <h2>Rezervo — Book this business</h2>
-      <p class="note">Plotësoni formularin dhe kërkesa ju vjen direkt ekipit të ADSH-së, i cili ju lidh me biznesin dhe e shënon takimin në kalendarin e tij. / Fill in the form and your request reaches the ADSH team directly; we connect you with the business and note the meeting in its calendar.</p>
-      <form action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Rezervim i ri — Albanian Women in USA (Rrjeti Profesional)">
-        <input type="hidden" name="form-name" value="rezervim-profesionisti">
-        <input type="hidden" name="profesionisti" value="Albanian Women in USA">
-        <input type="hidden" name="_next" value="https://adsh-tv.org/profil-albanian-women-usa.html">
+      <h2>Rezervo — Book this ngo</h2>
+      <p class="note">Zgjidhni vetë datën dhe orën, shkruani temën e diskutimit — linku i takimit gjenerohet automatikisht vetëm për atë rezervim. Rezervimi shkon drejtpërdrejt te Albanian Women in USA — pa ndërmjetës. Marrëveshja dhe pagesa bëhen drejtpërdrejt me ta.<br>
+      Choose the date and time yourself and write the discussion topic — the meeting link is generated automatically for that booking only. Your booking goes directly to Albanian Women in USA — no middleman. Agreement and payment are made directly with them.</p>
+      <form id="bookForm">
         <label for="bk-emri">Emri juaj / Your name *</label>
         <input id="bk-emri" name="emri" type="text" required>
-        <label for="bk-kontakti">Email ose telefon / Email or phone *</label>
-        <input id="bk-kontakti" name="kontakti" type="text" required>
-        <label for="bk-data">Data dhe ora e preferuar / Preferred date &amp; time</label>
-        <input id="bk-data" name="data-ora" type="text" placeholder="p.sh. e premte, ora 10:00 / e.g. Friday, 10:00 AM">
+        <label for="bk-email">Emaili juaj / Your email *</label>
+        <input id="bk-email" name="email" type="email" required>
+        <label for="bk-telefoni">Telefoni / Phone</label>
+        <input id="bk-telefoni" name="telefoni" type="tel">
+        <label for="bk-data">Data / Date *</label>
+        <input id="bk-data" name="data" type="date" required>
+        <label for="bk-ora">Ora / Time * <span class="note">(zona juaj kohore / your timezone: <span id="bk-tz"></span>)</span></label>
+        <input id="bk-ora" name="ora" type="time" required>
+        <label for="bk-kohezgjatja">Kohëzgjatja / Duration</label>
+        <select id="bk-kohezgjatja" name="kohezgjatja" style="font:inherit;width:100%;padding:11px 13px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box">
+          <option value="30">30 min</option>
+          <option value="60" selected>60 min</option>
+          <option value="90">90 min</option>
+        </select>
+        <label for="bk-tema">Tema e diskutimit / Discussion topic *</label>
+        <input id="bk-tema" name="tema" type="text" required placeholder="Për çfarë do të diskutohet / What will be discussed">
         <label for="bk-mesazhi">Mesazhi / Message</label>
-        <textarea id="bk-mesazhi" name="mesazhi" rows="4"></textarea>
-        <p style="margin-top:16px"><button class="btn red" type="submit">Dërgo rezervimin / Send booking</button></p>
+        <textarea id="bk-mesazhi" name="mesazhi" rows="3"></textarea>
+        <p style="margin-top:16px"><button class="btn red" type="submit">Rezervo dhe gjenero linkun / Book &amp; generate link</button></p>
       </form>
+      <div id="bookResult" hidden style="border:2px solid #0d2b45;border-radius:8px;padding:16px 18px;margin-top:18px"></div>
     </div>
   </div>
+
+<script>
+(function(){
+  var CFG = {"name": "Albanian Women in USA", "slug": "AlbanianWomenUSA", "email": null, "direct": "instagram", "directUrl": "https://ig.me/m/albanian_women_in_usa"};
+  var form = document.getElementById('bookForm');
+  var out = document.getElementById('bookResult');
+  var dateEl = document.getElementById('bk-data');
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+  document.getElementById('bk-tz').textContent = tz;
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateEl.min = today.toISOString().slice(0,10);
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function fmtICS(d){ return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'; }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('bk-emri').value.trim();
+    var email = document.getElementById('bk-email').value.trim();
+    var phone = document.getElementById('bk-telefoni').value.trim();
+    var date = dateEl.value, time = document.getElementById('bk-ora').value;
+    var dur = parseInt(document.getElementById('bk-kohezgjatja').value, 10);
+    var topic = document.getElementById('bk-tema').value.trim();
+    var msg = document.getElementById('bk-mesazhi').value.trim();
+    var start = new Date(date + 'T' + time);
+    if (isNaN(start) || start < new Date()) { alert('Zgjidhni një datë dhe orë në të ardhmen. / Please choose a future date and time.'); return; }
+    var end = new Date(start.getTime() + dur*60000);
+    var code = Math.random().toString(36).slice(2,8).toUpperCase();
+    var room = 'ADSH-' + CFG.slug + '-' + date.replace(/-/g,'') + '-' + time.replace(':','') + '-' + code;
+    var meetLink = location.origin + location.pathname + '?takim=' + room + '#video';
+    var when = start.toLocaleString('sq-AL', {dateStyle:'full', timeStyle:'short'}) + ' (' + tz + ')';
+    var lines = [
+      'Rezervim i ri — ' + CFG.name + ' (Rrjeti Profesional ADSH-TV)',
+      'Klienti: ' + name,
+      'Email: ' + email + (phone ? ' · Telefon: ' + phone : ''),
+      'Data dhe ora: ' + when + ' · Kohëzgjatja: ' + dur + ' min',
+      'Tema e diskutimit: ' + topic,
+      msg ? 'Mesazhi: ' + msg : '',
+      'Linku i takimit (vetëm për këtë rezervim): ' + meetLink
+    ].filter(Boolean).join('\n');
+    var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent('Takim — ' + CFG.name + ': ' + topic)
+      + '&dates=' + fmtICS(start) + '/' + fmtICS(end)
+      + '&details=' + encodeURIComponent(lines)
+      + '&location=' + encodeURIComponent(meetLink);
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ADSH-TV//Rrjeti Profesional//SQ','BEGIN:VEVENT',
+      'UID:' + room + '@adsh-tv.org','DTSTAMP:' + fmtICS(new Date()),
+      'DTSTART:' + fmtICS(start),'DTEND:' + fmtICS(end),
+      'SUMMARY:Takim — ' + CFG.name + ': ' + topic.replace(/\n/g,' '),
+      'DESCRIPTION:' + lines.replace(/\n/g,'\\n'),
+      'LOCATION:' + meetLink,
+      'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Kujtesë: takimi me ' + CFG.name + ' pas 3 orësh','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var icsUrl = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    var directBtn = '';
+    if (CFG.direct === 'whatsapp') {
+      directBtn = '<p><a class="btn red" target="_blank" rel="noopener" href="' + CFG.directUrl + '?text=' + encodeURIComponent(lines) + '">Dërgoje rezervimin në WhatsApp / Send via WhatsApp</a></p>';
+    } else if (CFG.direct === 'instagram') {
+      directBtn = '<p><button class="btn" type="button" id="bkCopy">Kopjo mesazhin e rezervimit / Copy booking message</button> '
+        + '<a class="btn red" target="_blank" rel="noopener" href="' + CFG.directUrl + '">Hap inbox-in në Instagram / Open Instagram inbox</a></p>'
+        + '<p class="note">Kopjoni mesazhin dhe ngjiteni në inbox-in e faqes — rezervimi shkon direkt te organizata. / Copy the message and paste it into the page inbox — the booking goes directly to the organization.</p>';
+    }
+    function show(sentNote){
+      out.innerHTML = '<h3>Rezervimi u krijua / Booking created</h3>'
+        + '<p>' + sentNote + '</p>'
+        + '<p><strong>' + when + '</strong><br>Tema / Topic: ' + topic.replace(/</g,'&lt;') + '</p>'
+        + '<p>Linku i takimit tuaj (vetëm për këtë datë dhe orë, pa limit kohe):<br><a href="' + meetLink + '">' + meetLink + '</a></p>'
+        + directBtn
+        + '<p><a class="btn" target="_blank" rel="noopener" href="' + gcal + '">Shto në Google Calendar</a> '
+        + '<a class="btn" href="' + icsUrl + '" download="takimi-' + room + '.ics">Shkarko kujtesën (.ics, 3 orë përpara)</a></p>'
+        + '<p class="note">Marrëveshja dhe pagesa bëhen drejtpërdrejt me ' + CFG.name + '. / Agreement and payment are made directly with ' + CFG.name + '.</p>';
+      out.hidden = false;
+      out.scrollIntoView({behavior:'smooth'});
+      var cp = document.getElementById('bkCopy');
+      if (cp) cp.addEventListener('click', function(){ navigator.clipboard.writeText(lines); cp.textContent = 'U kopjua ✓ / Copied ✓'; });
+    }
+    if (CFG.email) {
+      var fd = new FormData();
+      fd.append('_subject', 'Rezervim i ri — ' + CFG.name + ' (' + date + ' ' + time + ')');
+      fd.append('_replyto', email);
+      fd.append('form-name', 'rezervim-profesionisti');
+      fd.append('profesionisti', CFG.name);
+      fd.append('klienti', name); fd.append('email', email); fd.append('telefoni', phone);
+      fd.append('data-ora', when); fd.append('kohezgjatja-min', dur);
+      fd.append('tema-e-diskutimit', topic); fd.append('mesazhi', msg);
+      fd.append('linku-i-takimit', meetLink);
+      fetch('https://formsubmit.co/ajax/' + CFG.email, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+        .then(function(r){ return r.json(); })
+        .then(function(){ show('Rezervimi iu dërgua drejtpërdrejt ' + CFG.name + ' në email. / Your booking was sent directly to ' + CFG.name + ' by email.'); })
+        .catch(function(){ show('Linku u krijua, por dërgimi me email nuk u konfirmua — ju lutem kontaktoni ' + CFG.name + ' drejtpërdrejt me linkun më poshtë. / The link was created but email delivery was not confirmed — please contact ' + CFG.name + ' directly with the link below.'); });
+    } else {
+      show('Dërgojeni rezervimin drejtpërdrejt në inbox-in e faqes me butonin më poshtë. / Send the booking directly to the page inbox with the button below.');
+    }
+  });
+  // Unique room per booking: ?takim=ROOM swaps the embedded video room.
+  var roomParam = new URLSearchParams(location.search).get('takim');
+  if (roomParam && /^[A-Za-z0-9-]+$/.test(roomParam)) {
+    var frame = document.getElementById('videoFrame');
+    if (frame) frame.src = 'https://meet.jit.si/' + roomParam;
+    var rn = document.getElementById('roomName');
+    if (rn) rn.textContent = 'Dhoma e takimit tuaj: ' + roomParam + ' — pa limit kohe.';
+  }
+})();
+</script>
 
   <div class="card" id="chat">
     <div class="body">
       <h2>Chat — Na shkruani këtu / Message us here</h2>
-      <p class="note">Shkruani mesazhin tuaj këtu, brenda faqes — përgjigjen e merrni nga ekipi i ADSH-së. / Write your message here, inside this page — the ADSH team replies to you.</p>
-      <form action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Mesazh nga profili — Albanian Women in USA">
-        <input type="hidden" name="form-name" value="mesazh-profil-eagle">
-        <input type="hidden" name="_next" value="https://adsh-tv.org/profil-albanian-women-usa.html">
-        <label for="ch-emri">Emri juaj / Your name *</label>
-        <input id="ch-emri" name="emri" type="text" required>
-        <label for="ch-kontakti">Email ose telefon / Email or phone *</label>
-        <input id="ch-kontakti" name="kontakti" type="text" required>
-        <label for="ch-mesazhi">Mesazhi / Message *</label>
-        <textarea id="ch-mesazhi" name="mesazhi" rows="4" required></textarea>
-        <p style="margin-top:16px"><button class="btn" type="submit">Dërgo mesazhin / Send message</button></p>
-      </form>
+      <p class="note">Mesazhi shkon drejtpërdrejt në inbox-in e faqes në Instagram. / Your message goes directly to the page inbox on Instagram.</p>
+      <p><a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/albanian_women_in_usa">Shkruaj në Instagram / Message on Instagram</a></p>
     </div>
   </div>
 
@@ -126,7 +227,8 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
     <div class="body">
       <h2>Video — Takimi me Albanian Women in USA</h2>
       <p class="note"><strong>Pa limit kohe:</strong> takimi zgjat sa të doni ju — mbylleni kur të mbaroni, pa frikë se koha po mbaron. / <strong>No time limit:</strong> the meeting lasts as long as you need — close it when you are done.</p>
-      <iframe class="embed" title="Video — Albanian Women in USA" style="height:520px" src="https://meet.jit.si/ADSHAlbanianWomenUSA" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+      <iframe class="embed" id="videoFrame" title="Video — Albanian Women in USA" style="height:520px" src="https://meet.jit.si/ADSHAlbanianWomenUSA" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+      <p class="note" id="roomName"></p>
     </div>
   </div>
 
