@@ -46,11 +46,23 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
 .foot{text-align:center;color:#666;font-size:.85rem;margin-top:6px}
 .note{font-size:.92rem;color:#444}
 </style>
+<style>
+html[data-lang="en"] .lang-sq{display:none!important}
+html[data-lang="sq"] .lang-en{display:none!important}
+html[data-lang="en"] .lz-sq{display:none!important}
+html[data-lang="sq"] .lz-en{display:none!important}
+.lang-toggle{display:inline-flex;gap:4px;margin-left:12px;vertical-align:middle}
+.lang-toggle button{border:1.5px solid #c8102e;background:transparent;color:#fff;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer;font-size:.8rem;font-family:inherit}
+.lang-toggle button.on{background:#c8102e;color:#fff}
+.hdr .lang-toggle button{color:#123a5c}
+.hdr .lang-toggle button.on{color:#fff}
+</style>
+<script>(function(){try{var l=localStorage.getItem('adsh-lang');if(!l){l=(navigator.language||'sq').toLowerCase().indexOf('sq')===0?'sq':'en';}document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','sq');}})();</script>
 </head>
 <body>
 <div class="hdr">
   <div class="brand">ADSH-TV</div>
-  <div class="sub">Asambleja e Diasporës Shqiptare · Rrjeti Profesional · www.adsh-tv.org</div>
+  <div class="sub">Asambleja e Diasporës Shqiptare · Rrjeti Profesional · www.adsh-tv.org</div><span class="lang-toggle" role="group" aria-label="Language / Gjuha"><button type="button" data-setlang="sq">SQ</button><button type="button" data-setlang="en">EN</button></span>
 </div>
 <div class="wrap">
 
@@ -59,8 +71,8 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
     <div class="body">
       <span class="tag">OJQ · NGO — Komunitet &amp; Kulturë / Community &amp; Culture</span>
       <h1>Albanian Women in USA</h1>
-      <p><strong>New York, SHBA / USA</strong></p>
-      <p>Albanian Women in USA është organizata e grave shqiptaro-amerikane në New York. Nën moton &#8220;Të gjitha së bashku edhe më të forta — Women help women&#8221;, shoqata bashkon gratë e diasporës rreth aktiviteteve për fëmijët, kulturës shqiptare, ndërgjegjësimit shëndetësor dhe solidaritetit në komunitet.</p>
+      <p class="lz-sq"><strong>New York, SHBA / USA</strong></p>
+      <p class="lz-en">Albanian Women in USA është organizata e grave shqiptaro-amerikane në New York. Nën moton &#8220;Të gjitha së bashku edhe më të forta — Women help women&#8221;, shoqata bashkon gratë e diasporës rreth aktiviteteve për fëmijët, kulturës shqiptare, ndërgjegjësimit shëndetësor dhe solidaritetit në komunitet.</p>
       <p>Albanian Women in USA is the Albanian-American women&#8217;s organization in New York. Under the motto &#8220;Stronger together — Women help women&#8221;, it brings diaspora women together around children&#8217;s activities, Albanian culture, health awareness and community solidarity.</p>
       <p>📷 Instagram: <a href="https://www.instagram.com/albanian_women_in_usa" target="_blank" rel="noopener">@albanian_women_in_usa</a></p>
       <div class="nav">

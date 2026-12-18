@@ -46,11 +46,23 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
 .foot{text-align:center;color:#666;font-size:.85rem;margin-top:6px}
 .note{font-size:.92rem;color:#444}
 </style>
+<style>
+html[data-lang="en"] .lang-sq{display:none!important}
+html[data-lang="sq"] .lang-en{display:none!important}
+html[data-lang="en"] .lz-sq{display:none!important}
+html[data-lang="sq"] .lz-en{display:none!important}
+.lang-toggle{display:inline-flex;gap:4px;margin-left:12px;vertical-align:middle}
+.lang-toggle button{border:1.5px solid #c8102e;background:transparent;color:#fff;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer;font-size:.8rem;font-family:inherit}
+.lang-toggle button.on{background:#c8102e;color:#fff}
+.hdr .lang-toggle button{color:#123a5c}
+.hdr .lang-toggle button.on{color:#fff}
+</style>
+<script>(function(){try{var l=localStorage.getItem('adsh-lang');if(!l){l=(navigator.language||'sq').toLowerCase().indexOf('sq')===0?'sq':'en';}document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','sq');}})();</script>
 </head>
 <body>
 <div class="hdr">
   <div class="brand">ADSH-TV</div>
-  <div class="sub">Asambleja e Diasporës Shqiptare · Rrjeti Profesional · www.adsh-tv.org</div>
+  <div class="sub">Asambleja e Diasporës Shqiptare · Rrjeti Profesional · www.adsh-tv.org</div><span class="lang-toggle" role="group" aria-label="Language / Gjuha"><button type="button" data-setlang="sq">SQ</button><button type="button" data-setlang="en">EN</button></span>
 </div>
 <div class="wrap">
 
@@ -59,8 +71,8 @@ form input,form textarea{font:inherit;width:100%;padding:11px 13px;border:1px so
     <div class="body">
       <span class="tag">Biznes · Business — Dekorim &amp; Evente / Decoration &amp; Events</span>
       <h1>Aelia Decoration</h1>
-      <p><strong>New York, SHBA / USA</strong></p>
-      <p>Aelia Decoration është studio dekorimi në New York, e drejtuar nga Arjola Alldashi. Specializohet në lule letre të punuara me dorë, dekorime dhomash dhe dekorime për ditëlindje e evente — balona, sfondet fotografike dhe çdo detaj i festës, të krijuara me porosi sipas shijes suaj.</p>
+      <p class="lz-sq"><strong>New York, SHBA / USA</strong></p>
+      <p class="lz-en">Aelia Decoration është studio dekorimi në New York, e drejtuar nga Arjola Alldashi. Specializohet në lule letre të punuara me dorë, dekorime dhomash dhe dekorime për ditëlindje e evente — balona, sfondet fotografike dhe çdo detaj i festës, të krijuara me porosi sipas shijes suaj.</p>
       <p>Aelia Decoration is a decoration studio in New York, run by Arjola Alldashi. It specialises in handmade paper flowers, room décor and birthday &amp; event decoration — balloons, photo backdrops and every party detail, made to order to your taste.</p>
       <p>📷 Instagram: <a href="https://www.instagram.com/aelia_decoration" target="_blank" rel="noopener">@aelia_decoration</a> · ✉️ Arjolaalldashi1@gmail.com</p>
       <div class="nav">
