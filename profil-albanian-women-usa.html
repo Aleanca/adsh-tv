@@ -260,5 +260,12 @@ html[data-lang="sq"] .lz-en{display:none!important}
   <p class="foot"><a href="https://adsh-tv.org/#/profesionistet">← Kthehu te Rrjeti Profesional / Back to the Professional Network</a><br>ADSH-TV · Asambleja e Diasporës Shqiptare · www.adsh-tv.org</p>
 
 </div>
+<script>
+document.querySelectorAll('[data-setlang]').forEach(function(b){
+  function mark(){document.querySelectorAll('[data-setlang]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-setlang')===document.documentElement.getAttribute('data-lang'));});}
+  b.addEventListener('click',function(){var l=b.getAttribute('data-setlang');document.documentElement.setAttribute('data-lang',l);try{localStorage.setItem('adsh-lang',l);}catch(e){}mark();});
+  mark();
+});
+</script>
 </body>
 </html>
