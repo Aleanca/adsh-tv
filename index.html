@@ -499,12 +499,12 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Tv Klan, edicioni i lajmeve i orës 12:00, 17 dhjetor 2026 •</span>
-      <span><b>TIRANË</b> — News24, edicioni informativ i orës 09:00, 17 dhjetor 2026 •</span>
-      <span><b>KOSOVË</b> — Lajmet Flash 14:00, Tëvë1, 17 dhjetor 2026; Seanca e Kuvendit të Kosovës, RTK, 17 dhjetor •</span>
-      <span><b>TIRANË</b> — Shqipëria mbyll kapitullin e shtatë, BE miraton mbylljen e kapitullit 21 — Top Channel, 17 dhjetor •</span>
-      <span><b>EKONOMI</b> — Punonjësit e huaj në Shqipëri, pse po rritet kërkesa? — RTSH, 17 dhjetor; rënia e euros — Tregjet Financiare, Scan TV, 16 dhjetor •</span>
-      <span><b>SPORT</b> — Telerevista Sportive RTSH, 16 dhjetor; Superiorja në udhëkryq — Top News •</span>
+      <span><b>TIRANË</b> — Top Channel, edicioni informativ i orës 19:30, 17 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — Tv Klan, edicioni i lajmeve i orës 19:30, 17 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — RTSH, Edicioni Qendror i Lajmeve, ora 20:00, 17 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — Vizion Plus dhe ABC News, edicionet e orës 19:00, 17 dhjetor 2026 •</span>
+      <span><b>EKONOMI</b> — Euro zbret pranë 89 lekëve, rritet dollari dhe nafta — Tregjet Financiare, Scan TV, 17 dhjetor •</span>
+      <span><b>SPORT</b> — Telerevista Sportive RTSH, 17 dhjetor; Festivali i Këngës 65, Nata e Parë, RTSH, 17 dhjetor •</span>
     </div>
   </div>
 </div>
@@ -3783,13 +3783,13 @@ body.tv-full .tv-set .tv-neck, body.tv-full .tv-set .tv-base, body.tv-full .tv-c
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['zjUG9lfZ_6k','xBqWecIOcVk','6aX-jIMKbDU','wd6w8eccq6s','-pMRjCuaZx8']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['zjUG9lfZ_6k','xBqWecIOcVk','6aX-jIMKbDU','wd6w8eccq6s','As8roW-h1xY']},
-    sport: {name:'Sporti', videos:['nPFUPWoKrZY','oJPXohz4nV4','PB-NtfegW6Q','rLNIIH2WWxs']},
-    dok: {name:'Dokumentarë', videos:['kzx7W-E9l88','WwDMKwPbPPA','_pbnd3VCEsA','ipWzEwQ1Bvc','ubAdICAvbvo','yOTlROIdJok','w_xfM3J0eHU','urmiJrCt2XM','wweKEd9qYeM','4YD0huz9BUg']},
-    ekonomi: {name:'Ekonomi', videos:['PVC0wxtBH_k','DALmI3x2xvs','k-AVk-zUBGk','f4Gnw0hKzqw','6kFJFBdKuAU']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['Wtowx_XR1JI','vCTeSJxIJTY','C0f-HK91iq8','eZ5313eQy4s','AmWMlpfpvwQ']},
-    nate: {name:'Filma dhe koncerte shqiptare', videos:['mslp90vWxnk','NjBeNk_wYNY','g6vznrSB2XM','RY4XZ8TAxTg','d-C1CkQkE4w','WCGhFswTRME','0NEQNwwlCdI','5cE802wEFUk','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','VbTM-1EDmc8','dQq2KWnUNRM','AOh72pM6yz4','sdJ5X975ma0','Ly1EoBu2Dp8','56xJ33E8sAI']}
+    lajme: {name:'Lajmet e ditës', videos:['aiA6fftLGKE','l5hNHUSHH3s','ylvvPwiTprk','wHk6oQV5R2s','tg49-3Yf9A0']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['aiA6fftLGKE','l5hNHUSHH3s','ylvvPwiTprk','wHk6oQV5R2s','nDpMaeVSm5U']},
+    sport: {name:'Sporti', videos:['9Mi_qR07V6o','nPFUPWoKrZY','oJPXohz4nV4','rLNIIH2WWxs','XIxeLo4oOxg','jVKxDg3LkA0','E1pP3S4_lTU']},
+    dok: {name:'Dokumentarë', videos:['esHeZ99G_Ho','kRsxeahtkk8','kzx7W-E9l88','WwDMKwPbPPA','_pbnd3VCEsA','ipWzEwQ1Bvc','ubAdICAvbvo','yOTlROIdJok','w_xfM3J0eHU','urmiJrCt2XM']},
+    ekonomi: {name:'Ekonomi', videos:['DieJ0TOQkmU','DALmI3x2xvs','PVC0wxtBH_k','6kFJFBdKuAU','t122IWoXSaY']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['Uw9V-4zPO5w','kXpqU9FO63Q','sp7WJjHIgnU','t1jBZy6QQ7c','R6NIsKaRfPE']},
+    nate: {name:'Filma dhe koncerte shqiptare', videos:['1_1zjxtOaxk','mslp90vWxnk','NjBeNk_wYNY','g6vznrSB2XM','RY4XZ8TAxTg','d-C1CkQkE4w','WCGhFswTRME','0NEQNwwlCdI','5cE802wEFUk','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','VbTM-1EDmc8','dQq2KWnUNRM','AOh72pM6yz4','sdJ5X975ma0','Ly1EoBu2Dp8']}
   };
   function blockFor(d){
     var h = d.getHours();
