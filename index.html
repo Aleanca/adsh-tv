@@ -511,12 +511,12 @@ html[data-lang="sq"] .lz-en{display:none!important}
   <span class="t-label"><i aria-hidden="true"></i>Të fundit</span>
   <div class="ticker-viewport">
     <div class="ticker-track" id="tickerTrack">
-      <span><b>TIRANË</b> — Top Channel, edicioni informativ i orës 19:30, 18 dhjetor 2026 •</span>
-      <span><b>TIRANË</b> — Tv Klan, edicioni i lajmeve i orës 19:30, 18 dhjetor 2026 •</span>
-      <span><b>TIRANË</b> — RTSH, Edicioni Qendror i Lajmeve, ora 20:00, 18 dhjetor 2026 •</span>
-      <span><b>TIRANË</b> — Vizion Plus dhe ABC News, edicionet e orës 19:00, 18 dhjetor 2026 •</span>
-      <span><b>EKONOMI</b> — Euro ndal humbjet, forcohet lehtë ndaj lekut — Tregjet Financiare, Scan TV, 18 dhjetor •</span>
-      <span><b>SPORT</b> — Telerevista Sportive RTSH, 18 dhjetor; Festivali i Këngës 65, Nata e Dytë, RTSH, 18 dhjetor •</span>
+      <span><b>TIRANË</b> — Top Channel, edicioni informativ i orës 12:00, 19 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — Tv Klan, edicioni i lajmeve i orës 12:00, 19 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — Vizion Plus, edicioni informativ i orës 12:00, 19 dhjetor 2026 •</span>
+      <span><b>TIRANË</b> — ABC News, Edicioni i Mesditës 12:00 dhe Newsline 13:00, 19 dhjetor 2026 •</span>
+      <span><b>EKONOMI</b> — BB hua të re Shqipërisë — Scan TV, 18 dhjetor; euro ndal humbjet ndaj lekut •</span>
+      <span><b>SPORT</b> — Telerevista Sportive RTSH, 18 dhjetor; Festivali i Këngës 65 vazhdon në RTSH •</span>
     </div>
   </div>
 </div>
@@ -4143,12 +4143,12 @@ html[data-lang="sq"] .lz-en{display:none!important}
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tiranaNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Tirane'})); }catch(e){ return new Date(); } }
   var BLOCKS = {
-    lajme: {name:'Lajmet e ditës', videos:['pRIiBBj2bK4','mX9aTJktqD8','i5-BDiobhcI','5XgQlo8qM8A','4pCI-OeLXPI']},
-    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['pRIiBBj2bK4','mX9aTJktqD8','i5-BDiobhcI','5XgQlo8qM8A','MN3SKNEK0rU']},
-    sport: {name:'Sporti', videos:['W9OeV1tmgiU','9Mi_qR07V6o','AchrUhNnel8','nPFUPWoKrZY','oJPXohz4nV4','rLNIIH2WWxs','XIxeLo4oOxg']},
+    lajme: {name:'Lajmet e ditës', videos:['Sr-mhlVuS08','9nesfVlE-NQ','bMYInNCdNzk','Tu2aein6FL0','F2eJ0-KD0bI']},
+    lajmeFinal: {name:'Lajmet e ditës — edicioni final', videos:['Sr-mhlVuS08','9nesfVlE-NQ','bMYInNCdNzk','Tu2aein6FL0','S3PgKLq0Po0']},
+    sport: {name:'Sporti', videos:['W9OeV1tmgiU','QZDIlv1SfP0','9Mi_qR07V6o','AchrUhNnel8','nPFUPWoKrZY','oJPXohz4nV4','rLNIIH2WWxs']},
     dok: {name:'Dokumentarë', videos:['Nz1YyJ3Vn8E','esHeZ99G_Ho','kRsxeahtkk8','kzx7W-E9l88','WwDMKwPbPPA','_pbnd3VCEsA','ipWzEwQ1Bvc','ubAdICAvbvo','yOTlROIdJok','w_xfM3J0eHU']},
-    ekonomi: {name:'Ekonomi', videos:['lphzn_9cPCk','-CfZTIzhUkA','DieJ0TOQkmU','PVC0wxtBH_k','DALmI3x2xvs']},
-    mengjes: {name:'Emisioni i mëngjesit', videos:['2nQucWbCuFk','CW3Sq9oebVU','3wCPDPwUp7A','6wdJtFH5nsI','y_trU-86XaE']},
+    ekonomi: {name:'Ekonomi', videos:['3gbI0nJ1GIg','lphzn_9cPCk','-CfZTIzhUkA','DieJ0TOQkmU','PVC0wxtBH_k']},
+    mengjes: {name:'Emisioni i mëngjesit', videos:['iaLjkCjJxDs','CW3Sq9oebVU','-uhLHJfJEe8','9ch8mXREq7k','y_trU-86XaE']},
     nate: {name:'Filma dhe koncerte shqiptare', videos:['njDXqNTH_vU','1_1zjxtOaxk','mslp90vWxnk','NjBeNk_wYNY','g6vznrSB2XM','RY4XZ8TAxTg','d-C1CkQkE4w','WCGhFswTRME','0NEQNwwlCdI','5cE802wEFUk','GoUnoq2NIis','D4nUFnw3UFQ','EabRnogRtvo','htoGfpYptrU','dyykoZ92Ys0','JJt7FlLUUHA','EzwISPXL0AQ','dq4qv_Pzpuk','6xEV0ETtneE','VbTM-1EDmc8','dQq2KWnUNRM','AOh72pM6yz4','sdJ5X975ma0']}
   };
   function blockFor(d){
