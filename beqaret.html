@@ -77,7 +77,7 @@ html[data-lang="sq"] .lang-en{display:none!important}
         <h1>Beqarët — njihuni me njëri-tjetrin</h1>
         <p>Shumë shqiptarë të diasporës e kanë të vështirë të njohin dikë që ndan të njëjtën gjuhë, kulturë dhe vlera. Kjo faqe është hapësira juaj: një dhomë bisede live, ku mund të flisni e të shkruani me beqarë të tjerë shqiptarë nga e gjithë bota — dhe një tabelë prezantimesh, ku secili tregon me pak fjalë kush është dhe kë kërkon.</p>
         <p><strong>Si funksionon:</strong></p>
-        <p>1. Hyni në <a href="#chat"><strong>dhomën e bisedës</strong></a> — kamera është me dëshirë; mund të flisni vetëm me shkrim në chat-in e dhomës.<br>
+        <p>1. Hyni në <a href="#chat"><strong>dhomën e bisedës</strong></a> — zgjidhni një pseudonim dhe flisni me shkrim; dhoma është vetëm chat, pa video.<br>
         2. Dërgoni <a href="#prezantimi"><strong>prezantimin tuaj</strong></a> me formularin më poshtë — pas shqyrtimit publikohet këtu, që të tjerët t'ju njohin.<br>
         3. Bisedoni, njihuni me qetësi dhe me respekt — pjesa tjetër varet nga ju.</p>
         <p class="note">Dhoma është më aktive në mbrëmje, rreth orës 19:00–22:00 (ora e New York-ut). Dhoma nuk ka limit kohe: biseda zgjat sa të doni ju.</p>
@@ -86,7 +86,7 @@ html[data-lang="sq"] .lang-en{display:none!important}
         <h1>Singles — meet each other</h1>
         <p>Many Albanians in the diaspora find it hard to meet someone who shares their language, culture and values. This page is your space: a live chat room where you can talk and write with other Albanian singles from around the world — and an introductions board where everyone says, in a few words, who they are and who they are looking for.</p>
         <p><strong>How it works:</strong></p>
-        <p>1. Enter the <a href="#chat"><strong>chat room</strong></a> — the camera is optional; you can take part just by writing in the room's chat.<br>
+        <p>1. Enter the <a href="#chat"><strong>chat room</strong></a> — pick a nickname and chat in writing; the room is text chat only, no video.<br>
         2. Send <a href="#prezantimi"><strong>your introduction</strong></a> with the form below — after review it is published here, so others can get to know you.<br>
         3. Talk, get to know each other calmly and respectfully — the rest is up to you.</p>
         <p class="note">The room is busiest in the evening, around 7:00–10:00 PM (New York time). The room has no time limit: the conversation lasts as long as you like.</p>
@@ -103,13 +103,14 @@ html[data-lang="sq"] .lang-en{display:none!important}
     <div class="body">
       <div class="lang-sq">
         <h2>💬 Dhoma e bisedës live</h2>
-        <p class="note"><strong>Pa limit kohe.</strong> Shkruani emrin ose pseudonimin tuaj kur të hyni. Kamera dhe mikrofoni janë me dëshirë — nëse doni vetëm të shkruani, mbyllini të dy dhe përdorni chat-in e dhomës (ikona e mesazhit brenda dhomës).</p>
+        <p class="note"><strong>Vetëm me shkrim — pa video, pa kamera, pa link takimi.</strong> Zgjidhni një pseudonim dhe filloni të shkruani. Mesazhet e fundit të bisedës ruhen në dhomë, kështu që mund të lexoni edhe çfarë është folur para se të hyni ju.</p>
       </div>
       <div class="lang-en">
         <h2>💬 The live chat room</h2>
-        <p class="note"><strong>No time limit.</strong> Enter your name or a nickname when you join. Camera and microphone are optional — if you only want to write, turn both off and use the room's chat (the message icon inside the room).</p>
+        <p class="note"><strong>Writing only — no video, no camera, no meeting link.</strong> Pick a nickname and start writing. The room keeps the latest messages, so you can also read what was said before you joined.</p>
       </div>
-      <iframe class="embed" id="videoFrame" title="Dhoma e bisedës — Beqarët ADSH-TV" style="height:560px" src="https://meet.jit.si/ADSHBeqaret" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+      <div id="tlkio" data-channel="adshbeqaret" style="width:100%;height:560px"></div>
+      <script async src="https://tlk.io/embed.js" type="text/javascript"></script>
     </div>
   </div>
 
