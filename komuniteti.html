@@ -100,7 +100,17 @@ html[data-lang="sq"] .lang-en{display:none!important}
       <h2>💬 The live chat room</h2>
       <p class="note"><strong>Writing only — no video, no camera, no meeting link.</strong> This is the real chat room: participants' names and messages appear right here. When you join, set the name or nickname you want — and there is a dedicated button to send your message.</p>
     </div>
-    <iframe class="embed" title="Dhoma e bisedës — Komuniteti ADSH-TV" style="height:560px" src="https://organizations.minnit.chat/327740817517906/c/adshkomuniteti?embed" allow="microphone; camera; display-capture"></iframe>
+    <div style="position:relative">
+      <iframe class="embed" title="Dhoma e bisedës — Komuniteti ADSH-TV" style="height:560px" src="https://organizations.minnit.chat/327740817517906/c/adshkomuniteti?embed" allow="microphone; camera; display-capture"></iframe>
+      <div id="ageGate" style="position:absolute;inset:0;background:#f4f7ff;border:1px solid #c9d8ff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5">
+        <div style="font-size:40px">🔞</div>
+        <p class="lang-sq" style="font-size:18px;margin:10px 0 4px"><strong>Kjo dhomë është vetëm për të rritur (18+)</strong></p>
+        <p class="lang-en" style="font-size:18px;margin:10px 0 4px"><strong>This room is for adults only (18+)</strong></p>
+        <p class="lang-sq" style="margin:4px 0 16px;color:#444">Duke hyrë, ju konfirmoni se jeni 18 vjeç ose më shumë.</p>
+        <p class="lang-en" style="margin:4px 0 16px;color:#444">By entering, you confirm that you are 18 years of age or older.</p>
+        <button type="button" id="ageBtn" style="background:#0b2a4a;color:#fff;border:0;border-radius:10px;padding:12px 26px;font-size:16px;cursor:pointer"><span class="lang-sq">Jam 18+ — Hyj në dhomë</span><span class="lang-en">I am 18+ — Enter the room</span></button>
+      </div>
+    </div>
     <div style="background:#eef4ff;border:1px solid #c9d8ff;border-radius:10px;padding:10px 14px;margin-top:10px">
       <p class="lang-sq" style="margin:0"><strong>⌨️ Si dërgohet mesazhi:</strong> shkruani tekstin në kutinë e dhomës dhe prekni <strong>butonin e zi me shigjetë ⬆</strong> që shfaqet në skajin e djathtë të kutisë — mesazhi hyn menjëherë në bisedë.</p>
       <p class="lang-en" style="margin:0"><strong>⌨️ How to send a message:</strong> type your text in the room's box and tap the <strong>black round button with the ⬆ arrow</strong> that appears at the right end of the box — your message appears in the chat right away.</p>
@@ -118,19 +128,21 @@ html[data-lang="sq"] .lang-en{display:none!important}
     <div class="lang-sq">
       <h2>Rregullat e dhomës</h2>
       <ul class="rules">
+        <li><strong>Vetëm 18+:</strong> dhoma është vetëm për të rritur. Kushdo që rezulton nën 18 vjeç përjashtohet menjëherë.</li>
         <li><strong>Respekt për të gjithë:</strong> pa fyerje, pa gjuhë urrejtjeje, pa ngacmime. Mendimet ndryshe diskutohen me qytetari.</li>
         <li><strong>Mbroni privatësinë:</strong> mos postoni publikisht numra telefoni, email-e apo adresa — tuajat apo të të tjerëve.</li>
         <li><strong>Pa reklamë e pa spam:</strong> dhoma është për bisedë e njohje, jo për shitje apo promovime pa leje.</li>
-        <li>Dhoma moderohet nga ADSH-TV; mesazhet që shkelin rregullat hiqen.</li>
+        <li><strong>Zbatim i rreptë:</strong> mesazhi i papërshtatshëm fshihet menjëherë dhe autori përjashtohet nga dhoma, pa paralajmërim. Dhoma moderohet nga ADSH-TV.</li>
       </ul>
     </div>
     <div class="lang-en">
       <h2>Room rules</h2>
       <ul class="rules">
+        <li><strong>18+ only:</strong> this room is for adults only. Anyone found to be under 18 is removed immediately.</li>
         <li><strong>Respect everyone:</strong> no insults, no hate speech, no harassment. Different opinions are discussed civilly.</li>
         <li><strong>Protect privacy:</strong> do not post phone numbers, emails or addresses publicly — yours or anyone else's.</li>
         <li><strong>No ads or spam:</strong> the room is for conversation and meeting people, not for selling or promotions without permission.</li>
-        <li>The room is moderated by ADSH-TV; messages that break the rules are removed.</li>
+        <li><strong>Strict enforcement:</strong> an inappropriate message is deleted immediately and its author is banned from the room, without warning. The room is moderated by ADSH-TV.</li>
       </ul>
     </div>
   </div>
@@ -154,6 +166,15 @@ html[data-lang="sq"] .lang-en{display:none!important}
   document.getElementById('langToggle').addEventListener('click', function(){
     apply(document.documentElement.getAttribute('data-lang')==='sq' ? 'en' : 'sq');
   });
+  var gate=document.getElementById('ageGate');
+  if(gate){
+    var ok=null; try{ ok=localStorage.getItem('adsh-age18'); }catch(e){}
+    if(ok==='1'){ gate.style.display='none'; }
+    document.getElementById('ageBtn').addEventListener('click', function(){
+      gate.style.display='none';
+      try{ localStorage.setItem('adsh-age18','1'); }catch(e){}
+    });
+  }
 })();
 </script>
 </body>
