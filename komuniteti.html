@@ -51,6 +51,12 @@ iframe.embed{width:100%;height:420px;border:1px solid var(--line);border-radius:
 .share span{font-weight:700;color:var(--navy);margin-right:4px}
 .share a,.share button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{background:#eef2fb}
+.appform label{display:block;font-weight:600;margin:12px 0 4px;color:var(--navy);font-size:15px}
+.appform input[type=text],.appform input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.appform .chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5}
+.appform .chk input{margin-top:3px}
+.appform button[type=submit]{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-size:16px;cursor:pointer;margin-top:16px}
+.appform button[type=submit]:hover{background:var(--navy2)}
 footer{color:#7a8699;font-size:13px;text-align:center;padding:24px 16px 40px}
 footer a{color:#7a8699}
 html[data-lang="en"] .lang-sq{display:none!important}
@@ -85,20 +91,20 @@ html[data-lang="sq"] .lang-en{display:none!important}
     <div class="lang-sq"><h2>Si funksionon</h2></div>
     <div class="lang-en"><h2>How it works</h2></div>
     <div class="steps">
-      <div class="step"><b>1. Hyni në dhomë</b><p class="lang-sq">Dhoma e bisedës është më poshtë — hyni dhe filloni të shkruani.</p><p class="lang-en">The chat room is below — join and start writing.</p></div>
-      <div class="step"><b>2. Njihuni</b><p class="lang-sq">Prezantohuni: nga jeni, ku jetoni, me çfarë merreni. Kështu lindin njohjet e reja.</p><p class="lang-en">Introduce yourself: where you are from, where you live, what you do. That is how new connections start.</p></div>
-      <div class="step"><b>3. Bisedoni me respekt</b><p class="lang-sq">Tema të lira: jeta në diasporë, puna, familja, kultura, sporti dhe lajmet e ditës.</p><p class="lang-en">Open topics: life in the diaspora, work, family, culture, sports and the day's news.</p></div>
+      <div class="step"><b>1. Aplikoni</b><p class="lang-sq">Plotësoni formularin e aplikimit më poshtë me emrin, emailin dhe qytetin tuaj.</p><p class="lang-en">Fill in the application form below with your name, email and city.</p></div>
+      <div class="step"><b>2. Miratimi</b><p class="lang-sq">Ekipi i ADSH-TV e shqyrton aplikimin tuaj dhe, nëse miratohet, fjalëkalimin e dhomës e merrni me email.</p><p class="lang-en">The ADSH-TV team reviews your application and, if approved, you receive the room password by email.</p></div>
+      <div class="step"><b>3. Hyni e bisedoni</b><p class="lang-sq">Hapni dhomën, vendosni fjalëkalimin dhe emrin ose nickname-n tuaj, dhe filloni bisedën me respekt.</p><p class="lang-en">Open the room, enter the password and your name or nickname, and start chatting respectfully.</p></div>
     </div>
   </div>
 
   <div class="card" id="chat">
     <div class="lang-sq">
       <h2>💬 Dhoma e bisedës live</h2>
-      <p class="note"><strong>Vetëm me shkrim — pa video, pa kamera, pa link takimi.</strong> Kjo është dhoma e vërtetë e bisedës: emrat dhe mesazhet e pjesëmarrësve duken drejtpërdrejt këtu. Kur hyni, vendosni emrin ose nickname-n që doni — dhe për dërgimin e mesazhit ka buton të veçantë.</p>
+      <p class="note"><strong>Vetëm me shkrim — pa video, pa kamera, pa link takimi.</strong> Kjo është dhoma e vërtetë e bisedës: emrat dhe mesazhet e pjesëmarrësve duken drejtpërdrejt këtu. Dhoma është e mbrojtur me fjalëkalim — fjalëkalimin e marrin vetëm personat e miratuar (aplikimi më poshtë). Kur hyni, vendosni emrin ose nickname-n që doni — dhe për dërgimin e mesazhit ka buton të veçantë.</p>
     </div>
     <div class="lang-en">
       <h2>💬 The live chat room</h2>
-      <p class="note"><strong>Writing only — no video, no camera, no meeting link.</strong> This is the real chat room: participants' names and messages appear right here. When you join, set the name or nickname you want — and there is a dedicated button to send your message.</p>
+      <p class="note"><strong>Writing only — no video, no camera, no meeting link.</strong> This is the real chat room: participants' names and messages appear right here. The room is password-protected — only approved applicants receive the password (application below). When you join, set the name or nickname you want — and there is a dedicated button to send your message.</p>
     </div>
     <div style="position:relative">
       <iframe class="embed" title="Dhoma e bisedës — Komuniteti ADSH-TV" style="height:560px" src="https://organizations.minnit.chat/327740817517906/c/adshkomuniteti?embed" allow="microphone; camera; display-capture"></iframe>
@@ -122,6 +128,35 @@ html[data-lang="sq"] .lang-en{display:none!important}
       <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fadsh-tv.org%2Fkomuniteti.html&text=Komuniteti%20Shqiptar%20%E2%80%94%20Chat%20i%20p%C3%ABrgjithsh%C3%ABm%20n%C3%AB%20ADSH-TV">X</a>
       <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adsh-tv.org/komuniteti.html');this.textContent='✓'">Kopjo linkun</button>
     </div>
+  </div>
+
+  <div class="card" id="aplikimi">
+    <div class="lang-sq">
+      <h2>📝 Aplikim për hyrje në dhomë</h2>
+      <p class="note">Dhoma është vetëm për persona të identifikuar dhe të miratuar. Plotësoni aplikimin; nëse miratohet, fjalëkalimin e dhomës e merrni me email nga ekipi i ADSH-TV.</p>
+    </div>
+    <div class="lang-en">
+      <h2>📝 Apply to join the room</h2>
+      <p class="note">The room is only for identified, approved people. Fill in the application; if approved, you will receive the room password by email from the ADSH-TV team.</p>
+    </div>
+    <form class="appform" id="appForm">
+      <label><span class="lang-sq">Emri</span><span class="lang-en">First name</span></label>
+      <input type="text" name="Emri" required>
+      <label><span class="lang-sq">Mbiemri</span><span class="lang-en">Last name</span></label>
+      <input type="text" name="Mbiemri" required>
+      <label>Email</label>
+      <input type="email" name="Email" required>
+      <label><span class="lang-sq">Qyteti dhe shteti ku jetoni</span><span class="lang-en">City and country where you live</span></label>
+      <input type="text" name="Qyteti" required>
+      <label><span class="lang-sq">Nickname që dëshironi në dhomë (opsional)</span><span class="lang-en">Nickname you want in the room (optional)</span></label>
+      <input type="text" name="Nickname">
+      <div class="chk">
+        <input type="checkbox" id="ageChk" required>
+        <label for="ageChk" style="margin:0;font-weight:400"><span class="lang-sq">Konfirmoj se jam 18 vjeç ose më shumë dhe se pranoj rregullat e dhomës.</span><span class="lang-en">I confirm that I am 18 years of age or older and that I accept the room rules.</span></label>
+      </div>
+      <button type="submit"><span class="lang-sq">Dërgo aplikimin</span><span class="lang-en">Send application</span></button>
+      <p id="appMsg" style="margin-top:12px;font-weight:600"></p>
+    </form>
   </div>
 
   <div class="card">
@@ -173,6 +208,31 @@ html[data-lang="sq"] .lang-en{display:none!important}
     document.getElementById('ageBtn').addEventListener('click', function(){
       gate.style.display='none';
       try{ localStorage.setItem('adsh-age18','1'); }catch(e){}
+    });
+  }
+  var af=document.getElementById('appForm');
+  if(af){
+    af.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var msg=document.getElementById('appMsg');
+      var data={};
+      new FormData(af).forEach(function(v,k){ data[k]=v; });
+      data['_subject']='Aplikim Komuniteti — ADSH-TV';
+      data['Konfirmimi']='Konfirmoj se jam 18+ dhe pranoj rregullat e dhomes.';
+      fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(data)
+      }).then(function(r){
+        if(r.ok){
+          af.reset();
+          msg.style.color='#0a7a2f';
+          msg.textContent = (document.documentElement.getAttribute('data-lang')==='en') ? 'Application sent. If approved, you will receive the room password by email.' : 'Aplikimi u dërgua. Nëse miratohet, fjalëkalimin e dhomës e merrni me email.';
+        } else { throw new Error('bad'); }
+      }).catch(function(){
+        msg.style.color='#b00020';
+        msg.textContent = (document.documentElement.getAttribute('data-lang')==='en') ? 'Sending failed. Please try again.' : 'Dërgimi dështoi. Ju lutem provoni përsëri.';
+      });
     });
   }
 })();
