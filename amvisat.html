@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amvisat — Ditari i Ditës dhe Gatimet e Familjes | ADSH-TV</title>
+<title data-sq="Amvisat — Ditari i Ditës dhe Gatimet e Familjes | ADSH-TV" data-en="Housewives — The Daily Diary and Family Cooking | ADSH-TV">Amvisat — Ditari i Ditës dhe Gatimet e Familjes | ADSH-TV</title>
 <meta name="description" content="Amvisat në shtëpi ndajnë me gjithë webin si e kalojnë ditën dhe çfarë gatimesh gatuajnë për familjen atë ditë — me histori dhe video.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADSH-TV">
@@ -36,52 +36,56 @@
 </head>
 <body>
 <header>
-  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>🏡 Amvisat — Ditari i Ditës</h1>
-  <p class="sub">Zemra e shtëpisë është amvisa. Këtu çdo amvisë ndan me gjithë webin si e kaloi ditën dhe çfarë gatimi gatoi atë ditë për familjen — me histori dhe me video, ashtu siç ndodh në shtëpitë shqiptare kudo në botë.</p>
+  <div class="langbar" style="text-align:center;margin:2px 0 10px">
+    <button type="button" id="langSq" onclick="setLang('sq')" style="background:#d8b25c;color:#0d2b45;border:1px solid #d8b25c;border-radius:8px;padding:6px 18px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:14px">SQ</button>
+    <button type="button" id="langEn" onclick="setLang('en')" style="background:transparent;color:#ffd97a;border:1px solid #d8b25c;border-radius:8px;padding:6px 18px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:14px">EN</button>
+  </div>
+  <div class="brand" data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare" data-en="ADSH-TV · Assembly of the Albanian Diaspora">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="🏡 Amvisat — Ditari i Ditës" data-en="🏡 Housewives — The Daily Diary">🏡 Amvisat — Ditari i Ditës</h1>
+  <p class="sub" data-sq="Zemra e shtëpisë është amvisa. Këtu çdo amvisë ndan me gjithë webin si e kaloi ditën dhe çfarë gatimi gatoi atë ditë për familjen — me histori dhe me video, ashtu siç ndodh në shtëpitë shqiptare kudo në botë." data-en="The heart of the home is the housewife. Here every housewife shares with the whole web how she spent her day and what dish she cooked that day for the family — with stories and videos, just as it happens in Albanian homes everywhere in the world.">Zemra e shtëpisë është amvisa. Këtu çdo amvisë ndan me gjithë webin si e kaloi ditën dhe çfarë gatimi gatoi atë ditë për familjen — me histori dhe me video, ashtu siç ndodh në shtëpitë shqiptare kudo në botë.</p>
 </header>
 
 <div class="wrap">
 
   <div class="card">
-    <h2>📖 Ndaj ditën tënde</h2>
-    <p>Na trego ditën tënde: si nisi, çfarë bëre, dhe mbi të gjitha — çfarë gatove sot për familjen. Nëse ke filmuar gatimin ose ditën, na dërgo linkun e videos (YouTube, TikTok, Facebook) — ose dërgoje videon me email te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a> me të njëjtin titull. Pas shqyrtimit, ditari yt del në galerinë e kësaj faqeje me emrin tënd.</p>
+    <h2 data-sq="📖 Ndaj ditën tënde" data-en="📖 Share your day">📖 Ndaj ditën tënde</h2>
+    <p><span data-sq="Na trego ditën tënde: si nisi, çfarë bëre, dhe mbi të gjitha — çfarë gatove sot për familjen. Nëse ke filmuar gatimin ose ditën, na dërgo linkun e videos (YouTube, TikTok, Facebook) — ose dërgoje videon me email te " data-en="Tell us about your day: how it started, what you did, and above all — what you cooked today for the family. If you filmed the cooking or the day, send us the video link (YouTube, TikTok, Facebook) — or send the video by email to ">Na trego ditën tënde: si nisi, çfarë bëre, dhe mbi të gjitha — çfarë gatove sot për familjen. Nëse ke filmuar gatimin ose ditën, na dërgo linkun e videos (YouTube, TikTok, Facebook) — ose dërgoje videon me email te </span><a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a><span data-sq=" me të njëjtin titull. Pas shqyrtimit, ditari yt del në galerinë e kësaj faqeje me emrin tënd." data-en=" with the same title. After review, your diary appears in this page's gallery with your name."> me të njëjtin titull. Pas shqyrtimit, ditari yt del në galerinë e kësaj faqeje me emrin tënd.</span></p>
     <form id="amvisaForm">
-      <label>Emri yt *</label>
+      <label data-sq="Emri yt *" data-en="Your name *">Emri yt *</label>
       <input name="Emri" required>
-      <label>Email *</label>
+      <label data-sq="Email *" data-en="Email *">Email *</label>
       <input type="email" name="Email" required>
-      <label>Ku jeton (qytet, shtet)</label>
+      <label data-sq="Ku jeton (qytet, shtet)" data-en="Where you live (city, country)">Ku jeton (qytet, shtet)</label>
       <input name="Vendbanimi">
-      <label>Si e kalove ditën? *</label>
-      <textarea name="Dita" required placeholder="Nga mëngjesi te darka: pazari, fëmijët, puna e shtëpisë, një vizitë, një gëzim i ditës…"></textarea>
-      <label>Çfarë gatove sot për familjen? *</label>
-      <input name="Gatimi" required placeholder="p.sh. Tavë kosi, byrek me spinaq, fasule me pastërma…">
-      <label>Receta me pak fjalë</label>
-      <textarea name="Receta" placeholder="Përbërësit kryesorë dhe mënyra e gatimit, që edhe amvisat e tjera ta provojnë."></textarea>
-      <label>Linku i videos (nëse ke filmuar)</label>
-      <input name="Video" placeholder="YouTube / TikTok / Facebook…">
-      <button type="submit">📨 Dërgo ditarin e ditës</button>
-      <div class="ok" id="okAmvisa">✅ Ditari u dërgua! Pas shqyrtimit, dita dhe gatimi yt dalin në galerinë e amvisave. Faleminderit që e ndan shtëpinë tënde me ne.</div>
+      <label data-sq="Si e kalove ditën? *" data-en="How did you spend your day? *">Si e kalove ditën? *</label>
+      <textarea name="Dita" required placeholder="Nga mëngjesi te darka: pazari, fëmijët, puna e shtëpisë, një vizitë, një gëzim i ditës…" data-sq-ph="Nga mëngjesi te darka: pazari, fëmijët, puna e shtëpisë, një vizitë, një gëzim i ditës…" data-en-ph="From morning to dinner: the shopping, the children, the housework, a visit, a joy of the day…"></textarea>
+      <label data-sq="Çfarë gatove sot për familjen? *" data-en="What did you cook today for the family? *">Çfarë gatove sot për familjen? *</label>
+      <input name="Gatimi" required placeholder="p.sh. Tavë kosi, byrek me spinaq, fasule me pastërma…" data-sq-ph="p.sh. Tavë kosi, byrek me spinaq, fasule me pastërma…" data-en-ph="e.g. Tavë kosi (baked yogurt casserole), spinach byrek, beans with pastërma…">
+      <label data-sq="Receta me pak fjalë" data-en="The recipe in a few words">Receta me pak fjalë</label>
+      <textarea name="Receta" placeholder="Përbërësit kryesorë dhe mënyra e gatimit, që edhe amvisat e tjera ta provojnë." data-sq-ph="Përbërësit kryesorë dhe mënyra e gatimit, që edhe amvisat e tjera ta provojnë." data-en-ph="The main ingredients and the cooking method, so other housewives can try it too."></textarea>
+      <label data-sq="Linku i videos (nëse ke filmuar)" data-en="Video link (if you filmed)">Linku i videos (nëse ke filmuar)</label>
+      <input name="Video" placeholder="YouTube / TikTok / Facebook…" data-sq-ph="YouTube / TikTok / Facebook…" data-en-ph="YouTube / TikTok / Facebook…">
+      <button type="submit" data-sq="📨 Dërgo ditarin e ditës" data-en="📨 Send your daily diary">📨 Dërgo ditarin e ditës</button>
+      <div class="ok" id="okAmvisa" data-sq="✅ Ditari u dërgua! Pas shqyrtimit, dita dhe gatimi yt dalin në galerinë e amvisave. Faleminderit që e ndan shtëpinë tënde me ne." data-en="✅ Your diary was sent! After review, your day and your dish will appear in the housewives' gallery. Thank you for sharing your home with us.">✅ Ditari u dërgua! Pas shqyrtimit, dita dhe gatimi yt dalin në galerinë e amvisave. Faleminderit që e ndan shtëpinë tënde me ne.</div>
     </form>
   </div>
 
   <div class="card">
-    <h2>🍲 Ditarët e amvisave</h2>
-    <p>Galeria po ndërtohet: ditët dhe gatimet e para të amvisave shqiptare në botë — me recetat dhe videot e tyre — do të dalin këtu. Bëhu ndër të parat duke ndarë ditën tënde më lart.</p>
+    <h2 data-sq="🍲 Ditarët e amvisave" data-en="🍲 The housewives' diaries">🍲 Ditarët e amvisave</h2>
+    <p data-sq="Galeria po ndërtohet: ditët dhe gatimet e para të amvisave shqiptare në botë — me recetat dhe videot e tyre — do të dalin këtu. Bëhu ndër të parat duke ndarë ditën tënde më lart." data-en="The gallery is being built: the first days and dishes of Albanian housewives around the world — with their recipes and videos — will appear here. Be among the first by sharing your day above.">Galeria po ndërtohet: ditët dhe gatimet e para të amvisave shqiptare në botë — me recetat dhe videot e tyre — do të dalin këtu. Bëhu ndër të parat duke ndarë ditën tënde më lart.</p>
   </div>
 
   <div class="share">
-    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+    <div style="font-weight:bold;margin-bottom:8px" data-sq="Shpërndaje" data-en="Share">Shpërndaje / Share</div>
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">Facebook</a>
     <a href="https://wa.me/?text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes%20https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes&url=https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Famvisat.html&text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/amvisat.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/amvisat.html');}this.textContent='U kopjua! / Copied!';" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/arte-kultura.html">Art, Kulturë e Tradita</a> · <a href="https://adsh-tv.org/artizanale.html">Punime Artizanale</a></footer>
+<footer><span data-sq="ADSH-TV — Asambleja e Diasporës Shqiptare · " data-en="ADSH-TV — Assembly of the Albanian Diaspora · ">ADSH-TV — Asambleja e Diasporës Shqiptare · </span><a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/arte-kultura.html" data-sq="Art, Kulturë e Tradita" data-en="Art, Culture and Traditions">Art, Kulturë e Tradita</a> · <a href="https://adsh-tv.org/artizanale.html" data-sq="Punime Artizanale" data-en="Handmade Crafts">Punime Artizanale</a></footer>
 
 <script>
 var f = document.getElementById('amvisaForm');
@@ -94,9 +98,30 @@ f.addEventListener('submit', function (e) {
     body: JSON.stringify(data)
   }).then(function () {
     document.getElementById('okAmvisa').style.display = 'block';
-    f.querySelector('button').textContent = 'U dërgua ✓';
-  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+    f.querySelector('button').textContent = (document.documentElement.lang === 'en') ? 'Sent ✓' : 'U dërgua ✓';
+  }).catch(function () { alert((document.documentElement.lang === 'en') ? 'Sending failed — please try again.' : 'Dërgimi nuk u krye — provo përsëri.'); });
 });
+</script>
+<script>
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-sq]').forEach(function (e) { e.textContent = (l === 'en') ? e.getAttribute('data-en') : e.getAttribute('data-sq'); });
+  document.querySelectorAll('[data-sq-ph]').forEach(function (e) { e.placeholder = (l === 'en') ? e.getAttribute('data-en-ph') : e.getAttribute('data-sq-ph'); });
+  var bSq = document.getElementById('langSq'), bEn = document.getElementById('langEn');
+  if (bSq && bEn) {
+    bSq.style.background = (l === 'sq') ? '#d8b25c' : 'transparent';
+    bSq.style.color = (l === 'sq') ? '#0d2b45' : '#ffd97a';
+    bEn.style.background = (l === 'en') ? '#d8b25c' : 'transparent';
+    bEn.style.color = (l === 'en') ? '#0d2b45' : '#ffd97a';
+  }
+  try { localStorage.setItem('adsh-lang', l); } catch (err) {}
+}
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('adsh-lang'); } catch (err) {}
+  var L = saved || (((navigator.language || 'sq').toLowerCase().indexOf('en') === 0) ? 'en' : 'sq');
+  setLang(L);
+})();
 </script>
 </body>
 </html>
