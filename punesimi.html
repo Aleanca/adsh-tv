@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Punësimi Global — ADSH-TV</title>
+<title data-sq="Punësimi Global — ADSH-TV" data-en="Global Employment — ADSH-TV">Punësimi Global — ADSH-TV</title>
 <meta name="description" content="Punësimi global i shqiptarëve: aplikoni për punë kudo që ndodheni, dhe sipërmarrësit ju kontaktojnë direkt në emailin tuaj për aplikimin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADSH-TV">
@@ -33,83 +33,86 @@
   .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
   a { color: #ffd97a; }
+  .langsw { text-align: center; padding: 12px 16px 0; font-size: 15px; letter-spacing: .12em; }
+  .langsw a { color: #ffd97a; text-decoration: none; }
 </style>
 </head>
 <body>
+<div class="langsw"><a href="#" id="lgSQ" onclick="vendosGjuhen('sq');return false;">SQ</a> <span style="color:#7e8b99">|</span> <a href="#" id="lgEN" onclick="vendosGjuhen('en');return false;">EN</a></div>
 <header>
-  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>💼 Punësimi Global</h1>
-  <p class="sub">Një treg pune vetëm për shqiptarët, kudo që ndodhen. Aplikoni një herë me profilin tuaj — dhe sipërmarrësit nga gjithë bota ju kontaktojnë <strong>direkt në emailin tuaj</strong> për aplikimin. Pa ndërmjetës, pa komisione.</p>
+  <div class="brand" data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare" data-en="ADSH-TV · Assembly of the Albanian Diaspora">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="💼 Punësimi Global" data-en="💼 Global Employment">💼 Punësimi Global</h1>
+  <p class="sub" data-sq="Një treg pune vetëm për shqiptarët, kudo që ndodhen. Aplikoni një herë me profilin tuaj — dhe sipërmarrësit nga gjithë bota ju kontaktojnë <strong>direkt në emailin tuaj</strong> për aplikimin. Pa ndërmjetës, pa komisione." data-en="A job market just for Albanians, wherever they are. Apply once with your profile — and employers from all over the world contact you <strong>directly at your email</strong> about your application. No middlemen, no commissions.">Një treg pune vetëm për shqiptarët, kudo që ndodhen. Aplikoni një herë me profilin tuaj — dhe sipërmarrësit nga gjithë bota ju kontaktojnë <strong>direkt në emailin tuaj</strong> për aplikimin. Pa ndërmjetës, pa komisione.</p>
 </header>
 
 <div class="wrap">
 
   <div class="cols">
     <div class="card">
-      <h2>🧑‍🔧 Kërkoj punë — apliko</h2>
-      <p>Plotëso aplikimin: profili yt (emri, profesioni, vendbanimi, përvoja dhe emaili) publikohet në listën e kandidatëve më poshtë, pas shqyrtimit — që çdo sipërmarrës të të shkruajë direkt në email.</p>
+      <h2 data-sq="🧑‍🔧 Kërkoj punë — apliko" data-en="🧑‍🔧 Looking for work — apply">🧑‍🔧 Kërkoj punë — apliko</h2>
+      <p data-sq="Plotëso aplikimin: profili yt (emri, profesioni, vendbanimi, përvoja dhe emaili) publikohet në listën e kandidatëve më poshtë, pas shqyrtimit — që çdo sipërmarrës të të shkruajë direkt në email." data-en="Fill in the application: your profile (name, profession, place of residence, experience and email) will be published in the candidates list below, after review — so that any employer can write to you directly by email.">Plotëso aplikimin: profili yt (emri, profesioni, vendbanimi, përvoja dhe emaili) publikohet në listën e kandidatëve më poshtë, pas shqyrtimit — që çdo sipërmarrës të të shkruajë direkt në email.</p>
       <form id="aplikimForm">
-        <label>Emri i plotë *</label>
+        <label data-sq="Emri i plotë *" data-en="Full name *">Emri i plotë *</label>
         <input name="Emri" required>
-        <label>Emaili yt * (këtu të kontaktojnë sipërmarrësit)</label>
+        <label data-sq="Emaili yt * (këtu të kontaktojnë sipërmarrësit)" data-en="Your email * (this is where employers contact you)">Emaili yt * (këtu të kontaktojnë sipërmarrësit)</label>
         <input type="email" name="Email" required>
-        <label>Telefoni</label>
+        <label data-sq="Telefoni" data-en="Phone">Telefoni</label>
         <input name="Telefoni">
-        <label>Ku jeton (qytet, shtet) *</label>
+        <label data-sq="Ku jeton (qytet, shtet) *" data-en="Where you live (city, country) *">Ku jeton (qytet, shtet) *</label>
         <input name="Vendbanimi" required>
-        <label>Fusha / profesioni *</label>
+        <label data-sq="Fusha / profesioni *" data-en="Field / profession *">Fusha / profesioni *</label>
         <select name="Fusha">
-          <option>Ndërtim</option>
-          <option>IT & Teknologji</option>
-          <option>Mjekësi & Kujdes</option>
-          <option>Restorante & Kuzhinë</option>
-          <option>Transport & Logjistikë</option>
-          <option>Shërbime & Hoteleri</option>
-          <option>Pastrim & Mirëmbajtje</option>
-          <option>Bujqësi</option>
-          <option>Arsim</option>
-          <option>Prodhim & Fabrika</option>
-          <option>Tjetër</option>
+          <option value="Ndërtim" data-sq="Ndërtim" data-en="Construction">Ndërtim</option>
+          <option value="IT & Teknologji" data-sq="IT &amp; Teknologji" data-en="IT &amp; Technology">IT & Teknologji</option>
+          <option value="Mjekësi & Kujdes" data-sq="Mjekësi &amp; Kujdes" data-en="Medicine &amp; Care">Mjekësi & Kujdes</option>
+          <option value="Restorante & Kuzhinë" data-sq="Restorante &amp; Kuzhinë" data-en="Restaurants &amp; Kitchen">Restorante & Kuzhinë</option>
+          <option value="Transport & Logjistikë" data-sq="Transport &amp; Logjistikë" data-en="Transport &amp; Logistics">Transport & Logjistikë</option>
+          <option value="Shërbime & Hoteleri" data-sq="Shërbime &amp; Hoteleri" data-en="Services &amp; Hospitality">Shërbime & Hoteleri</option>
+          <option value="Pastrim & Mirëmbajtje" data-sq="Pastrim &amp; Mirëmbajtje" data-en="Cleaning &amp; Maintenance">Pastrim & Mirëmbajtje</option>
+          <option value="Bujqësi" data-sq="Bujqësi" data-en="Agriculture">Bujqësi</option>
+          <option value="Arsim" data-sq="Arsim" data-en="Education">Arsim</option>
+          <option value="Prodhim & Fabrika" data-sq="Prodhim &amp; Fabrika" data-en="Manufacturing &amp; Factories">Prodhim & Fabrika</option>
+          <option value="Tjetër" data-sq="Tjetër" data-en="Other">Tjetër</option>
         </select>
-        <label>Përvoja (vite, punët e mëparshme)</label>
-        <textarea name="Perova" placeholder="p.sh. 8 vjet murator në Gjermani dhe Itali; flas shqip, italisht, pak gjermanisht"></textarea>
-        <label>Gjuhët që flet</label>
+        <label data-sq="Përvoja (vite, punët e mëparshme)" data-en="Experience (years, previous jobs)">Përvoja (vite, punët e mëparshme)</label>
+        <textarea name="Perova" placeholder="p.sh. 8 vjet murator në Gjermani dhe Itali; flas shqip, italisht, pak gjermanisht" data-sq-ph="p.sh. 8 vjet murator në Gjermani dhe Itali; flas shqip, italisht, pak gjermanisht" data-en-ph="e.g. 8 years as a bricklayer in Germany and Italy; I speak Albanian, Italian, some German"></textarea>
+        <label data-sq="Gjuhët që flet" data-en="Languages you speak">Gjuhët që flet</label>
         <input name="Gjuhet">
-        <label>Kur mund të fillosh?</label>
-        <input name="Disponueshmeria" placeholder="p.sh. Menjëherë / Pas 1 muaji">
-        <button type="submit">📨 Dërgo aplikimin</button>
-        <div class="ok" id="okAplikim">✅ Aplikimi u dërgua! Pas shqyrtimit, profili yt del në listën e kandidatëve dhe sipërmarrësit do të të kontaktojnë direkt në email.</div>
+        <label data-sq="Kur mund të fillosh?" data-en="When can you start?">Kur mund të fillosh?</label>
+        <input name="Disponueshmeria" placeholder="p.sh. Menjëherë / Pas 1 muaji" data-sq-ph="p.sh. Menjëherë / Pas 1 muaji" data-en-ph="e.g. Immediately / In 1 month">
+        <button type="submit" data-sq="📨 Dërgo aplikimin" data-en="📨 Submit application">📨 Dërgo aplikimin</button>
+        <div class="ok" id="okAplikim" data-sq="✅ Aplikimi u dërgua! Pas shqyrtimit, profili yt del në listën e kandidatëve dhe sipërmarrësit do të të kontaktojnë direkt në email." data-en="✅ Your application has been sent! After review, your profile will appear in the candidates list and employers will contact you directly by email.">✅ Aplikimi u dërgua! Pas shqyrtimit, profili yt del në listën e kandidatëve dhe sipërmarrësit do të të kontaktojnë direkt në email.</div>
       </form>
     </div>
 
     <div class="card">
-      <h2>🏢 Jam sipërmarrës — kam vend pune</h2>
-      <p>Kërkon punëtorë shqiptarë? Shfleto listën e kandidatëve më poshtë dhe kontaktoji direkt në emailin e tyre — ose shpall vendin tënd të punës këtu, që kandidatët të të gjejnë.</p>
+      <h2 data-sq="🏢 Jam sipërmarrës — kam vend pune" data-en="🏢 I'm an employer — I have a vacancy">🏢 Jam sipërmarrës — kam vend pune</h2>
+      <p data-sq="Kërkon punëtorë shqiptarë? Shfleto listën e kandidatëve më poshtë dhe kontaktoji direkt në emailin e tyre — ose shpall vendin tënd të punës këtu, që kandidatët të të gjejnë." data-en="Looking for Albanian workers? Browse the candidates list below and contact them directly at their email — or post your vacancy here, so candidates can find you.">Kërkon punëtorë shqiptarë? Shfleto listën e kandidatëve më poshtë dhe kontaktoji direkt në emailin e tyre — ose shpall vendin tënd të punës këtu, që kandidatët të të gjejnë.</p>
       <form id="vendPuneForm">
-        <label>Kompania / emri yt *</label>
+        <label data-sq="Kompania / emri yt *" data-en="Company / your name *">Kompania / emri yt *</label>
         <input name="Kompania" required>
-        <label>Emaili i kontaktit *</label>
+        <label data-sq="Emaili i kontaktit *" data-en="Contact email *">Emaili i kontaktit *</label>
         <input type="email" name="Email" required>
-        <label>Vendi i punës (qytet, shtet) *</label>
+        <label data-sq="Vendi i punës (qytet, shtet) *" data-en="Place of work (city, country) *">Vendi i punës (qytet, shtet) *</label>
         <input name="Vendi" required>
-        <label>Pozicioni që kërkon *</label>
-        <input name="Pozicioni" required placeholder="p.sh. Murator, kuzhinier, shofer, infermier…">
-        <label>Përshkrimi i punës</label>
-        <textarea name="Pershkrimi" placeholder="Orari, kushtet, kërkesat, afati për aplikim…"></textarea>
-        <button type="submit">📨 Shpall vendin e punës</button>
-        <div class="ok" id="okVend">✅ Shpallja u dërgua! Pas shqyrtimit, vendi yt i punës del në listën më poshtë.</div>
+        <label data-sq="Pozicioni që kërkon *" data-en="Position you are looking for *">Pozicioni që kërkon *</label>
+        <input name="Pozicioni" required placeholder="p.sh. Murator, kuzhinier, shofer, infermier…" data-sq-ph="p.sh. Murator, kuzhinier, shofer, infermier…" data-en-ph="e.g. Bricklayer, cook, driver, nurse…">
+        <label data-sq="Përshkrimi i punës" data-en="Job description">Përshkrimi i punës</label>
+        <textarea name="Pershkrimi" placeholder="Orari, kushtet, kërkesat, afati për aplikim…" data-sq-ph="Orari, kushtet, kërkesat, afati për aplikim…" data-en-ph="Hours, conditions, requirements, application deadline…"></textarea>
+        <button type="submit" data-sq="📨 Shpall vendin e punës" data-en="📨 Post the vacancy">📨 Shpall vendin e punës</button>
+        <div class="ok" id="okVend" data-sq="✅ Shpallja u dërgua! Pas shqyrtimit, vendi yt i punës del në listën më poshtë." data-en="✅ Your posting has been sent! After review, your vacancy will appear in the list below.">✅ Shpallja u dërgua! Pas shqyrtimit, vendi yt i punës del në listën më poshtë.</div>
       </form>
     </div>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>📋 Kandidatët</h2>
-    <p>Kandidatët e miratuar do të dalin këtu me profesionin, vendbanimin dhe përvojën e tyre — secili me butonin «Kontakto me email», që sipërmarrësi t'i shkruajë direkt. Lista po ndërtohet: bëhu ndër të parët duke aplikuar më lart.</p>
+    <h2 data-sq="📋 Kandidatët" data-en="📋 Candidates">📋 Kandidatët</h2>
+    <p data-sq="Kandidatët e miratuar do të dalin këtu me profesionin, vendbanimin dhe përvojën e tyre — secili me butonin «Kontakto me email», që sipërmarrësi t'i shkruajë direkt. Lista po ndërtohet: bëhu ndër të parët duke aplikuar më lart." data-en="Approved candidates will appear here with their profession, place of residence and experience — each with a 'Contact by email' button, so the employer can write to them directly. The list is being built: be among the first by applying above.">Kandidatët e miratuar do të dalin këtu me profesionin, vendbanimin dhe përvojën e tyre — secili me butonin «Kontakto me email», që sipërmarrësi t'i shkruajë direkt. Lista po ndërtohet: bëhu ndër të parët duke aplikuar më lart.</p>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>📢 Vende të lira pune</h2>
-    <p>Shpalljet e miratuara të sipërmarrësve do të dalin këtu me pozicionin, vendin dhe emailin e kontaktit. Nëse ke një vend pune për shqiptarët, shpalle më lart.</p>
+    <h2 data-sq="📢 Vende të lira pune" data-en="📢 Job vacancies">📢 Vende të lira pune</h2>
+    <p data-sq="Shpalljet e miratuara të sipërmarrësve do të dalin këtu me pozicionin, vendin dhe emailin e kontaktit. Nëse ke një vend pune për shqiptarët, shpalle më lart." data-en="Approved employer postings will appear here with the position, the place and the contact email. If you have a job for Albanians, post it above.">Shpalljet e miratuara të sipërmarrësve do të dalin këtu me pozicionin, vendin dhe emailin e kontaktit. Nëse ke një vend pune për shqiptarët, shpalle më lart.</p>
   </div>
 
   <div class="share">
@@ -118,11 +121,11 @@
     <a href="https://wa.me/?text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV%20https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV&url=https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html&text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/punesimi.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/punesimi.html');}this.textContent='U kopjua! / Copied!';" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/#/profesionistet">Profesionistët</a></footer>
+<footer><span data-sq="ADSH-TV — Asambleja e Diasporës Shqiptare · " data-en="ADSH-TV — Assembly of the Albanian Diaspora · ">ADSH-TV — Asambleja e Diasporës Shqiptare · </span><a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/#/profesionistet" data-sq="Profesionistët" data-en="The Professionals">Profesionistët</a></footer>
 
 <script>
 function dergo(formId, okId, subject) {
@@ -136,12 +139,27 @@ function dergo(formId, okId, subject) {
       body: JSON.stringify(data)
     }).then(function () {
       document.getElementById(okId).style.display = 'block';
-      f.querySelector('button').textContent = 'U dërgua ✓';
-    }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+      f.querySelector('button').textContent = GJ === 'en' ? 'Sent ✓' : 'U dërgua ✓';
+    }).catch(function () { alert(GJ === 'en' ? 'The submission failed — please try again.' : 'Dërgimi nuk u krye — provo përsëri.'); });
   });
 }
 dergo('aplikimForm', 'okAplikim', 'Punësimi Global — aplikim i ri për punë');
 dergo('vendPuneForm', 'okVend', 'Punësimi Global — vend i ri pune nga sipërmarrësi');
+</script>
+<script>
+var GJ = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function vendosGjuhen(g) {
+  GJ = g;
+  document.documentElement.lang = g;
+  document.querySelectorAll('[data-sq]').forEach(function (el) { el.innerHTML = g === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-sq'); });
+  document.querySelectorAll('[data-sq-ph]').forEach(function (el) { el.placeholder = g === 'en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-sq-ph'); });
+  document.getElementById('lgSQ').style.fontWeight = g === 'sq' ? 'bold' : 'normal';
+  document.getElementById('lgEN').style.fontWeight = g === 'en' ? 'bold' : 'normal';
+  document.getElementById('lgSQ').style.textDecoration = g === 'sq' ? 'underline' : 'none';
+  document.getElementById('lgEN').style.textDecoration = g === 'en' ? 'underline' : 'none';
+  if (typeof rifreskoGjuhen === 'function') rifreskoGjuhen();
+}
+vendosGjuhen(GJ);
 </script>
 </body>
 </html>
