@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talentet & Inovacionet Shqiptare — ADSH-TV</title>
+<meta name="description" content="Të gjithë talentet, krijimtaritë dhe novacionet që shqiptarët realizojnë nëpër botë — në një vend: muzikë, art, shkencë, teknologji, sport, biznes dhe çdo fushë tjetër.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADSH-TV">
+<meta property="og:title" content="Talentet & Inovacionet Shqiptare në Botë">
+<meta property="og:description" content="Shqiptarët që krijojnë, shpikin dhe shkëlqejnë në gjithë botën — paraqit talentin tënd.">
+<meta property="og:url" content="https://adsh-tv.org/talentet.html">
+<meta name="twitter:card" content="summary">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #0a1f33; color: #f5f1e6; }
+  header { text-align: center; padding: 34px 16px 6px; }
+  header .brand { color: #d8b25c; letter-spacing: .35em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: 34px; margin: 10px 0 6px; color: #fff; }
+  .sub { color: #e8e2d2; font-size: 16.5px; max-width: 700px; margin: 0 auto; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 10px 16px 40px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+  .cats span { background: #102f4c; border: 1px solid #d8b25c66; color: #ffd97a; border-radius: 20px; padding: 7px 14px; font-size: 14.5px; }
+  .card { background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
+  .card h2 { color: #ffd97a; font-size: 21px; margin: 0 0 8px; }
+  .card p { line-height: 1.6; color: #e8e2d2; margin: 6px 0; font-size: 15.5px; }
+  form label { display: block; margin: 14px 0 5px; font-weight: bold; color: #ffd97a; font-size: 15px; }
+  form input, form select, form textarea { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid #3c5a76; background: #0a1f33; color: #f5f1e6; font-size: 16px; font-family: inherit; }
+  form textarea { min-height: 110px; }
+  button { margin-top: 16px; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; cursor: pointer; width: 100%; }
+  .ok { display: none; background: #14532d; border: 1px solid #4ade80; color: #eafff1; border-radius: 10px; padding: 14px 16px; margin-top: 16px; line-height: 1.55; }
+  .share { margin-top: 30px; background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 16px 20px; text-align: center; }
+  .share a, .share button { display: inline-block; margin: 4px; padding: 9px 15px; border-radius: 8px; border: 1px solid #d8b25c; background: #0d2b45; color: #f5f1e6; text-decoration: none; font-size: 15px; cursor: pointer; }
+  .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
+  footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+  a { color: #ffd97a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1>🌟 Talentet & Inovacionet</h1>
+  <p class="sub">Një vitrinë për të gjithë shqiptarët që krijojnë dhe shkëlqejnë nëpër botë: talente, krijimtari të çdo lloji dhe novacione — nga skena e laboratorit, nga studioja te startup-i. Nëse ke bërë diçka që ia vlen të shihet, ky është vendi yt.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="cats">
+    <span>🎵 Muzikë</span>
+    <span>🎨 Art pamor</span>
+    <span>✍️ Letërsi</span>
+    <span>🎬 Film & Teatër</span>
+    <span>💡 Teknologji & Inovacion</span>
+    <span>🔬 Shkencë</span>
+    <span>🏆 Sport</span>
+    <span>🚀 Biznes & Startup</span>
+    <span>👨‍🍳 Krijimtari kuzhine</span>
+    <span>🌟 Talente të tjera</span>
+  </div>
+
+  <div class="card">
+    <h2>🌟 Paraqit talentin tënd</h2>
+    <p>Trego çfarë ke krijuar, shpikur apo arritur. Pas shqyrtimit nga Asambleja, profili yt del në vitrinën e kësaj faqeje me emrin tënd dhe linkun e punës tënde — që gjithë diaspora ta shohë.</p>
+    <form id="talentForm">
+      <label>Emri yt *</label>
+      <input name="Emri" required>
+      <label>Email *</label>
+      <input type="email" name="Email" required>
+      <label>Ku jeton (qytet, shtet)</label>
+      <input name="Vendbanimi">
+      <label>Kategoria *</label>
+      <select name="Kategoria">
+        <option>Muzikë</option>
+        <option>Art pamor</option>
+        <option>Letërsi</option>
+        <option>Film & Teatër</option>
+        <option>Teknologji & Inovacion</option>
+        <option>Shkencë</option>
+        <option>Sport</option>
+        <option>Biznes & Startup</option>
+        <option>Krijimtari kuzhine</option>
+        <option>Talent tjetër</option>
+      </select>
+      <label>Titulli i veprës / arritjes *</label>
+      <input name="Titulli" required>
+      <label>Përshkrimi *</label>
+      <textarea name="Pershkrimi" required placeholder="Çfarë është, si e realizove, çfarë e bën të veçantë, çmime apo njohje nëse ka…"></textarea>
+      <label>Link i punës tënde (video, portfolio, faqe…)</label>
+      <input name="Linku">
+      <button type="submit">📨 Dërgo paraqitjen</button>
+      <div class="ok" id="okTalent">✅ Paraqitja u dërgua! Pas shqyrtimit, talenti yt del në vitrinën e kësaj faqeje. Faleminderit që e ngre lart emrin shqiptar.</div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Vitrina e talenteve</h2>
+    <p>Vitrina po ndërtohet: talentet dhe novacionet e para të shqiptarëve në botë do të dalin këtu — secili me emrin, fushën, vendin ku jeton dhe linkun e punës së tij. Paraqit talentin tënd më lart dhe bëhu ndër të parët.</p>
+  </div>
+
+  <div class="share">
+    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Ftalentet.html" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=Talentet%20%26%20Inovacionet%20Shqiptare%20%E2%80%94%20ADSH-TV%20https%3A%2F%2Fadsh-tv.org%2Ftalentet.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=Talentet%20%26%20Inovacionet%20Shqiptare%20%E2%80%94%20ADSH-TV&url=https%3A%2F%2Fadsh-tv.org%2Ftalentet.html" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Ftalentet.html&text=Talentet%20%26%20Inovacionet%20Shqiptare%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/talentet.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+  </div>
+
+</div>
+<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/arte-kultura.html">Art, Kulturë e Tradita</a> · <a href="https://adsh-tv.org/artizanale.html">Punime Artizanale</a></footer>
+
+<script>
+var f = document.getElementById('talentForm');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = { _subject: 'Talentet & Inovacionet — paraqitje e re', _template: 'table' };
+  new FormData(f).forEach(function (v, k) { data[k] = v; });
+  fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function () {
+    document.getElementById('okTalent').style.display = 'block';
+    f.querySelector('button').textContent = 'U dërgua ✓';
+  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+});
+</script>
+</body>
+</html>
