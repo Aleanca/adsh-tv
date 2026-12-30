@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punime Artizanale — Duart e Arta | ADSH-TV</title>
+<meta name="description" content="Punimet artizanale shqiptare: artizanët dhe artistët e dorës ndajnë punimet e tyre me gjithë webin — qëndisje, gdhendje druri, qeramikë, argjendari, veshje tradicionale, qilima e shumë të tjera.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADSH-TV">
+<meta property="og:title" content="Punime Artizanale — Duart e Arta">
+<meta property="og:description" content="Artizanët shqiptarë kudo në botë ndajnë punimet e tyre me dorë.">
+<meta property="og:url" content="https://adsh-tv.org/artizanale.html">
+<meta name="twitter:card" content="summary">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #0a1f33; color: #f5f1e6; }
+  header { text-align: center; padding: 34px 16px 6px; }
+  header .brand { color: #d8b25c; letter-spacing: .35em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: 34px; margin: 10px 0 6px; color: #fff; }
+  .sub { color: #e8e2d2; font-size: 16.5px; max-width: 680px; margin: 0 auto; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 10px 16px 40px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+  .cats span { background: #102f4c; border: 1px solid #d8b25c66; color: #ffd97a; border-radius: 20px; padding: 7px 14px; font-size: 14.5px; }
+  .card { background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
+  .card h2 { color: #ffd97a; font-size: 21px; margin: 0 0 8px; }
+  .card p { line-height: 1.6; color: #e8e2d2; margin: 6px 0; font-size: 15.5px; }
+  form label { display: block; margin: 14px 0 5px; font-weight: bold; color: #ffd97a; font-size: 15px; }
+  form input, form select, form textarea { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid #3c5a76; background: #0a1f33; color: #f5f1e6; font-size: 16px; font-family: inherit; }
+  form textarea { min-height: 110px; }
+  button { margin-top: 16px; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; cursor: pointer; width: 100%; }
+  .ok { display: none; background: #14532d; border: 1px solid #4ade80; color: #eafff1; border-radius: 10px; padding: 14px 16px; margin-top: 16px; line-height: 1.55; }
+  .share { margin-top: 30px; background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 16px 20px; text-align: center; }
+  .share a, .share button { display: inline-block; margin: 4px; padding: 9px 15px; border-radius: 8px; border: 1px solid #d8b25c; background: #0d2b45; color: #f5f1e6; text-decoration: none; font-size: 15px; cursor: pointer; }
+  .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
+  footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+  a { color: #ffd97a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1>🧵 Punime Artizanale</h1>
+  <p class="sub">Duart e arta të diasporës. Kjo është hapësira e veçantë e artizanatit — e ndarë nga arti: këtu artizanët dhe mjeshtrit e dorës ndajnë punimet e tyre me gjithë webin, që bota t'i shohë dhe tradita e punës me dorë të mos humbasë.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="cats">
+    <span>🧶 Qëndisje e thurje</span>
+    <span>🪵 Gdhendje druri</span>
+    <span>🏺 Qeramikë</span>
+    <span>💍 Argjendari e bizhuteri</span>
+    <span>👘 Veshje tradicionale</span>
+    <span>🧺 Shporta e thupër</span>
+    <span>🪡 Qilima e tapete</span>
+    <span>🔨 Metal e bakër</span>
+    <span>👜 Lëkurë</span>
+    <span>✋ Punime të tjera me dorë</span>
+  </div>
+
+  <div class="card">
+    <h2>✋ Ndaj punimin tënd</h2>
+    <p>Je artizan apo mjeshtër i punës me dorë? Paraqit punimin tënd — pas shqyrtimit nga Asambleja, ai del në galerinë e kësaj faqeje me emrin tënd. Fotot e punimit dërgoji me email te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a>, me të njëjtin titull si në formular.</p>
+    <form id="punimForm">
+      <label>Emri yt *</label>
+      <input name="Emri" required>
+      <label>Email *</label>
+      <input type="email" name="Email" required>
+      <label>Ku jeton / ku punon (qytet, shtet)</label>
+      <input name="Vendbanimi">
+      <label>Kategoria e punimit *</label>
+      <select name="Kategoria">
+        <option>Qëndisje e thurje</option>
+        <option>Gdhendje druri</option>
+        <option>Qeramikë</option>
+        <option>Argjendari e bizhuteri</option>
+        <option>Veshje tradicionale</option>
+        <option>Shporta e thupër</option>
+        <option>Qilima e tapete</option>
+        <option>Metal e bakër</option>
+        <option>Lëkurë</option>
+        <option>Tjetër punim me dorë</option>
+      </select>
+      <label>Emri i punimit *</label>
+      <input name="Titulli" required>
+      <label>Përshkrimi i punimit *</label>
+      <textarea name="Pershkrimi" required placeholder="Materiali, teknika, koha e punës, nga kush e ke mësuar mjeshtërinë…"></textarea>
+      <label>A është punimi për shitje?</label>
+      <select name="Shitje">
+        <option>Vetëm për ekspozim</option>
+        <option>Po, është për shitje</option>
+        <option>Bëhet me porosi</option>
+      </select>
+      <button type="submit">📨 Dërgo punimin</button>
+      <div class="ok" id="okPunim">✅ Punimi u dërgua! Mos harro fotot me email te kontakt@adsh-tv.org me të njëjtin titull. Pas shqyrtimit, punimi yt del në galeri me emrin tënd.</div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ Galeria e punimeve</h2>
+    <p>Galeria po ndërtohet: punimet e para të artizanëve tanë — nga qëndisjet e Dibrës te gdhendjet, qeramika dhe argjendaria — do të dalin këtu, secili me emrin e mjeshtrit dhe historinë e tij. Paraqit punimin tënd më lart dhe bëhu ndër të parët.</p>
+  </div>
+
+  <div class="share">
+    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fartizanale.html" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=Punime%20Artizanale%20%E2%80%94%20Duart%20e%20Arta%20https%3A%2F%2Fadsh-tv.org%2Fartizanale.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=Punime%20Artizanale%20%E2%80%94%20Duart%20e%20Arta&url=https%3A%2F%2Fadsh-tv.org%2Fartizanale.html" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fartizanale.html&text=Punime%20Artizanale%20%E2%80%94%20Duart%20e%20Arta" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/artizanale.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+  </div>
+
+</div>
+<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/arte-kultura.html">Art, Kulturë e Tradita</a> · <a href="https://adsh-tv.org/gjuha-shqipe.html">Gjuha Shqipe</a></footer>
+
+<script>
+var f = document.getElementById('punimForm');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = { _subject: 'Punime Artizanale — punim i ri', _template: 'table' };
+  new FormData(f).forEach(function (v, k) { data[k] = v; });
+  fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function () {
+    document.getElementById('okPunim').style.display = 'block';
+    f.querySelector('button').textContent = 'U dërgua ✓';
+  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+});
+</script>
+</body>
+</html>
