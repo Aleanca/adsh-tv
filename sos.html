@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOS — Asambleja e Diasporës Shqiptare</title>
+<title data-sq="SOS — Asambleja e Diasporës Shqiptare" data-en="SOS — Assembly of the Albanian Diaspora">SOS — Asambleja e Diasporës Shqiptare</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,59 +25,85 @@
   .mrow a { display: inline-block; padding: 7px 12px; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: bold; margin-left: 5px; }
   .mrow a.sms { background: #d8b25c; color: #0d2b45; }
   .mrow a.wa { background: #14532d; color: #eafff1; border: 1px solid #4ade80; }
+  #langBar { position: fixed; top: 10px; right: 12px; z-index: 999; background: rgba(10,31,51,.92); border: 1px solid #d8b25c; border-radius: 20px; padding: 4px 10px; }
+  #langBar button { background: none; border: 0; color: #b9c2cc; font-size: 14px; font-weight: bold; cursor: pointer; padding: 2px 5px; font-family: inherit; }
+  #langBar button:hover { color: #ffd97a; }
+  #langBar button.on { color: #ffd97a; text-decoration: underline; }
+  #langBar span { color: #7e8b99; font-size: 14px; }
 </style>
 </head>
 <body>
+<div id="langBar"><button type="button" id="btnSQ">SQ</button><span>|</span><button type="button" id="btnEN">EN</button></div>
 <div class="wrap">
-  <div class="kick">Asambleja e Diasporës Shqiptare</div>
+  <div class="kick" data-sq="Asambleja e Diasporës Shqiptare" data-en="Assembly of the Albanian Diaspora">Asambleja e Diasporës Shqiptare</div>
   <div style="background:#132f4d;border:1px solid #d8b25c;border-radius:12px;padding:14px 16px;margin-bottom:18px">
     <div style="font-weight:bold;margin-bottom:10px">Shpërndaje / Share</div>
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Facebook</a>
     <a href="https://wa.me/?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare&url=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fsos.html&text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Telegram</a>
-    <button type="button" onclick="var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u);}this.textContent='U kopjua! / Copied!';" style="display:inline-block;background:#d8b25c;color:#0d2b45;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin:3px;cursor:pointer">🔗 Kopjo linkun</button>
+    <button type="button" onclick="var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u);}this.textContent='U kopjua! / Copied!';" style="display:inline-block;background:#d8b25c;color:#0d2b45;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin:3px;cursor:pointer" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
-  <h1>🆘 SOS — Ndihmë urgjente</h1>
-  <p>Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë.</p>
-  <div class="privacy">🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe.</div>
+  <h1 data-sq="🆘 SOS — Ndihmë urgjente" data-en="🆘 SOS — Urgent help">🆘 SOS — Ndihmë urgjente</h1>
+  <p data-sq="Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë." data-en="Are you a member of the Assembly and need help right now? Tap the red button: your location at that moment is sent immediately to the Assembly, so it can find you and help you.">Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë.</p>
+  <div class="privacy" data-sq="🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe." data-en="🔒 Your privacy is guaranteed: your location is <b>not</b> tracked and <b>not</b> stored. It is shared only at the moment you yourself tap the SOS button — never otherwise.">🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe.</div>
 
   <form id="sosForm" action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
     <input type="hidden" name="_subject" id="fSubject" value="SOS ADSH — kërkesë ndihme">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" id="fNext" value="https://adsh-tv.org/sos.html?u=1">
-    <label>Kodi yt i anëtarit (p.sh. 005)</label>
+    <label data-sq="Kodi yt i anëtarit (p.sh. 005)" data-en="Your member code (e.g. 005)">Kodi yt i anëtarit (p.sh. 005)</label>
     <input type="text" id="kodi" name="Kodi_i_anetarit" inputmode="numeric" placeholder="001" maxlength="3">
-    <label>Çfarë ndodhi? (opsionale)</label>
-    <textarea id="mesazhi" name="Mesazhi" rows="3" placeholder="Shkruaj shkurt nëse mundesh"></textarea>
-    <label>Numri yt i telefonit (opsionale, që të të marrim)</label>
+    <label data-sq="Çfarë ndodhi? (opsionale)" data-en="What happened? (optional)">Çfarë ndodhi? (opsionale)</label>
+    <textarea id="mesazhi" name="Mesazhi" rows="3" placeholder="Shkruaj shkurt nëse mundesh" data-sq-ph="Shkruaj shkurt nëse mundesh" data-en-ph="Write briefly if you can"></textarea>
+    <label data-sq="Numri yt i telefonit (opsionale, që të të marrim)" data-en="Your phone number (optional, so we can call you)">Numri yt i telefonit (opsionale, që të të marrim)</label>
     <input type="tel" id="telefoni" name="Telefoni" placeholder="+1 ...">
     <input type="hidden" name="Vendndodhja" id="fVendi" value="(pa vendndodhje)">
     <input type="hidden" name="Koha" id="fKoha" value="">
-    <button type="button" id="sosBtn">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
+    <button type="button" id="sosBtn" data-sq="🆘 DËRGO SOS ME VENDNDODHJEN TIME" data-en="🆘 SEND SOS WITH MY LOCATION">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
   </form>
   <div id="status"></div>
 
   <div class="privacy" style="text-align:left">
-    📲 <b>Në rrjetet sociale (WhatsApp, Viber, Signal, Telegram)?</b> Prek butonin: teksti i SOS-it, bashkë me vendndodhjen tënde të atij çasti, <b>kopjohet</b> — pastaj hape grupin e Asamblesë në aplikacionin që përdor dhe <b>ngjite (paste)</b> mesazhin aty. U arrin të gjithë anëtarëve të grupit, falas, në çdo shtet.<br>
-    <a id="kopjoBtn" href="#" style="display:inline-block;margin-top:10px;background:#14532d;color:#eafff1;border:1px solid #4ade80;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">📋 KOPJO TEKSTIN E SOS-IT</a>
+    <span data-sq="📲 <b>Në rrjetet sociale (WhatsApp, Viber, Signal, Telegram)?</b> Prek butonin: teksti i SOS-it, bashkë me vendndodhjen tënde të atij çasti, <b>kopjohet</b> — pastaj hape grupin e Asamblesë në aplikacionin që përdor dhe <b>ngjite (paste)</b> mesazhin aty. U arrin të gjithë anëtarëve të grupit, falas, në çdo shtet." data-en="📲 <b>On social networks (WhatsApp, Viber, Signal, Telegram)?</b> Tap the button: the SOS text, together with your location at that moment, is <b>copied</b> — then open the Assembly group in the app you use and <b>paste</b> the message there. It reaches all group members, free of charge, in any country.">📲 <b>Në rrjetet sociale (WhatsApp, Viber, Signal, Telegram)?</b> Prek butonin: teksti i SOS-it, bashkë me vendndodhjen tënde të atij çasti, <b>kopjohet</b> — pastaj hape grupin e Asamblesë në aplikacionin që përdor dhe <b>ngjite (paste)</b> mesazhin aty. U arrin të gjithë anëtarëve të grupit, falas, në çdo shtet.</span><br>
+    <a id="kopjoBtn" href="#" style="display:inline-block;margin-top:10px;background:#14532d;color:#eafff1;border:1px solid #4ade80;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none" data-sq="📋 KOPJO TEKSTIN E SOS-IT" data-en="📋 COPY THE SOS TEXT">📋 KOPJO TEKSTIN E SOS-IT</a>
   </div>
 
   <div class="privacy" style="text-align:left">
-    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd me <b>numrat e të gjithë anëtarëve</b> si marrës dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij.<br>
-    <b>Kujdes praktik:</b> disa telefona (veçanërisht iPhone) dhe disa plane celulare e kufizojnë SMS-në në grup drejt numrave ndërkombëtarë — nëse dërgimi në grup dështon, përdor listën poshtë dhe dërgo <b>individualisht</b> anëtarëve më të afërt, ose me <b>WhatsApp</b> (falas mes shteteve, kur ke internet).<br>
-    <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">✉️ DËRGO SOS ME SMS (GRUP)</a>
+    <span data-sq="📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd me <b>numrat e të gjithë anëtarëve</b> si marrës dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij." data-en="📵 <b>No internet?</b> SMS works with a mobile signal only. Tap the button below: the SMS opens ready on your phone with <b>all members' numbers</b> as recipients and is sent <b>from your phone, at your plan's cost</b> — the Assembly pays nothing. Because the SMS comes from your number, anyone who uses it as a prank is identified immediately by their number.">📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd me <b>numrat e të gjithë anëtarëve</b> si marrës dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij.</span><br>
+    <span data-sq="<b>Kujdes praktik:</b> disa telefona (veçanërisht iPhone) dhe disa plane celulare e kufizojnë SMS-në në grup drejt numrave ndërkombëtarë — nëse dërgimi në grup dështon, përdor listën poshtë dhe dërgo <b>individualisht</b> anëtarëve më të afërt, ose me <b>WhatsApp</b> (falas mes shteteve, kur ke internet)." data-en="<b>Practical note:</b> some phones (especially iPhones) and some mobile plans restrict group SMS to international numbers — if the group sending fails, use the list below and send <b>individually</b> to the nearest members, or via <b>WhatsApp</b> (free between countries, when you have internet)."><b>Kujdes praktik:</b> disa telefona (veçanërisht iPhone) dhe disa plane celulare e kufizojnë SMS-në në grup drejt numrave ndërkombëtarë — nëse dërgimi në grup dështon, përdor listën poshtë dhe dërgo <b>individualisht</b> anëtarëve më të afërt, ose me <b>WhatsApp</b> (falas mes shteteve, kur ke internet).</span><br>
+    <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none" data-sq="✉️ DËRGO SOS ME SMS (GRUP)" data-en="✉️ SEND SOS BY SMS (GROUP)">✉️ DËRGO SOS ME SMS (GRUP)</a>
     <div id="listaAnetareve" style="margin-top:14px"></div>
-    <div style="margin-top:10px">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
+    <div style="margin-top:10px" data-sq="⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës." data-en="⚠️ No signal at all (not even mobile): use your phone's emergency function (on iPhone: Emergency SOS) for local emergency services.">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
   </div>
 </div>
 
 <script>
+var LANG = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = (l === 'en' ? 'en' : 'sq');
+  var els = document.querySelectorAll('[data-sq]');
+  for (var i = 0; i < els.length; i++) { els[i].innerHTML = els[i].getAttribute('data-' + l); }
+  var phs = document.querySelectorAll('[data-sq-ph]');
+  for (var j = 0; j < phs.length; j++) { phs[j].placeholder = phs[j].getAttribute('data-' + l + '-ph'); }
+  var bs = document.getElementById('btnSQ'), be = document.getElementById('btnEN');
+  if (bs && be) { bs.className = (l === 'sq' ? 'on' : ''); be.className = (l === 'en' ? 'on' : ''); }
+  if (typeof window.onLangApplied === 'function') { window.onLangApplied(); }
+}
+document.getElementById('btnSQ').addEventListener('click', function () { applyLang('sq'); });
+document.getElementById('btnEN').addEventListener('click', function () { applyLang('en'); });
+applyLang(LANG);
+</script>
+<script>
 var params = new URLSearchParams(location.search);
 if (params.get('kodi')) document.getElementById('kodi').value = params.get('kodi');
-if (params.get('u') === '1') {
-  document.getElementById('status').innerHTML = '<span class="ok">✅ SOS u dërgua! Asambleja mori vendndodhjen tënde dhe do të veprojë menjëherë. Nëse je në rrezik të drejtpërdrejtë, telefono edhe numrin e urgjencës së vendit ku je (SHBA: 911, Europë: 112).</span>';
+function shfaqBannerin() {
+  document.getElementById('status').innerHTML = (LANG === 'en')
+    ? '<span class="ok">✅ SOS sent! The Assembly received your location and will act immediately. If you are in direct danger, also call the emergency number of the country you are in (USA: 911, Europe: 112).</span>'
+    : '<span class="ok">✅ SOS u dërgua! Asambleja mori vendndodhjen tënde dhe do të veprojë menjëherë. Nëse je në rrezik të drejtpërdrejtë, telefono edhe numrin e urgjencës së vendit ku je (SHBA: 911, Europë: 112).</span>';
 }
+if (params.get('u') === '1') { shfaqBannerin(); }
 
 var ANETARET = {
   '001': '+355692716539', '002': '+19293488729', '003': '+17814286605',
@@ -88,16 +114,20 @@ var ANETARET = {
   '016': '+355688758918', '017': '+393204483632', '018': '+15083355230'
 };
 
+function parashtesaVendi() { return (LANG === 'en' ? 'Location: ' : 'Vendndodhja: '); }
 function merrVendndodhjen(cb) {
   if (!navigator.geolocation) { cb(''); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
-    cb('Vendndodhja: https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
+    cb(parashtesaVendi() + 'https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
   }, function () { cb(''); }, { enableHighAccuracy: true, timeout: 8000 });
 }
 function tekstiSOS(extra) {
   var kodi = document.getElementById('kodi').value.trim() || '___';
   var msg = document.getElementById('mesazhi').value || '';
-  return ('SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ' + msg + ' ' + (extra || '')).trim();
+  var baza = (LANG === 'en')
+    ? ('SOS ADSH — member ' + kodi + ' needs help. ')
+    : ('SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ');
+  return (baza + msg + ' ' + (extra || '')).trim();
 }
 var eshteIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -106,7 +136,7 @@ document.getElementById('kopjoBtn').addEventListener('click', function (e) {
   var btn = this;
   merrVendndodhjen(function (extra) {
     var tekst = tekstiSOS(extra);
-    function uKopjua() { btn.textContent = '✅ U KOPJUA — ngjite në grupin e aplikacionit'; setTimeout(function () { btn.textContent = '📋 KOPJO TEKSTIN E SOS-IT'; }, 4000); }
+    function uKopjua() { btn.textContent = (LANG === 'en' ? '✅ COPIED — paste it in the app group' : '✅ U KOPJUA — ngjite në grupin e aplikacionit'); setTimeout(function () { btn.textContent = btn.getAttribute('data-' + LANG); }, 4000); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(tekst).then(uKopjua, function () { kopjoManual(tekst); uKopjua(); });
     } else { kopjoManual(tekst); uKopjua(); }
@@ -137,12 +167,12 @@ document.getElementById('smsBtn').addEventListener('click', function (e) {
 function ndertoListen() {
   var kodi = document.getElementById('kodi').value.trim();
   var box = document.getElementById('listaAnetareve');
-  box.innerHTML = '<div style="font-size:14px;color:#b9c2cc;margin-bottom:4px">Dërgo individualisht (prek një anëtar):</div>';
+  box.innerHTML = '<div style="font-size:14px;color:#b9c2cc;margin-bottom:4px">' + (LANG === 'en' ? 'Send individually (tap a member):' : 'Dërgo individualisht (prek një anëtar):') + '</div>';
   Object.keys(ANETARET).forEach(function (k) {
     if (k === kodi) return;
     var row = document.createElement('div');
     row.className = 'mrow';
-    row.innerHTML = '<span class="mk">Anëtari ' + k + '</span><span></span>';
+    row.innerHTML = '<span class="mk">' + (LANG === 'en' ? 'Member ' : 'Anëtari ') + k + '</span><span></span>';
     var aSms = document.createElement('a'); aSms.className = 'sms'; aSms.href = '#'; aSms.textContent = '✉️ SMS';
     var aWa = document.createElement('a'); aWa.className = 'wa'; aWa.href = '#'; aWa.textContent = 'WhatsApp';
     (function (num, a1, a2) {
@@ -156,19 +186,26 @@ function ndertoListen() {
 }
 ndertoListen();
 document.getElementById('kodi').addEventListener('change', ndertoListen);
+window.onLangApplied = function () {
+  ndertoListen();
+  if (params.get('u') === '1') { shfaqBannerin(); }
+};
 
 document.getElementById('sosBtn').addEventListener('click', function () {
   var kodi = document.getElementById('kodi').value.trim();
   var status = document.getElementById('status');
   var btn = this;
-  if (!/^\d{3}$/.test(kodi)) { status.innerHTML = '<span class="err">Shkruaj kodin tënd të anëtarit me 3 shifra (p.sh. 005).</span>'; return; }
-  btn.disabled = true; btn.textContent = 'Po merret vendndodhja…';
-  document.getElementById('fSubject').value = 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë';
+  if (!/^\d{3}$/.test(kodi)) { status.innerHTML = '<span class="err">' + (LANG === 'en' ? 'Enter your 3-digit member code (e.g. 005).' : 'Shkruaj kodin tënd të anëtarit me 3 shifra (p.sh. 005).') + '</span>'; return; }
+  btn.disabled = true; btn.textContent = (LANG === 'en' ? 'Getting your location…' : 'Po merret vendndodhja…');
+  document.getElementById('fSubject').value = (LANG === 'en')
+    ? ('SOS ADSH — member ' + kodi + ' needs help')
+    : ('SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë');
   document.getElementById('fNext').value = 'https://adsh-tv.org/sos.html?u=1&kodi=' + kodi;
-  document.getElementById('fKoha').value = new Date().toLocaleString('sq-AL');
+  document.getElementById('fKoha').value = new Date().toLocaleString(LANG === 'en' ? 'en-US' : 'sq-AL');
   merrVendndodhjen(function (extra) {
-    if (extra) document.getElementById('fVendi').value = extra.replace('Vendndodhja: ', '');
-    btn.textContent = 'Po dërgohet…';
+    if (extra) { document.getElementById('fVendi').value = extra.replace(parashtesaVendi(), ''); }
+    else { document.getElementById('fVendi').value = (LANG === 'en' ? '(no location)' : '(pa vendndodhje)'); }
+    btn.textContent = (LANG === 'en' ? 'Sending…' : 'Po dërgohet…');
     document.getElementById('sosForm').submit();
   });
 });
