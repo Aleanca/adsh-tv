@@ -35,18 +35,53 @@
   .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
   a { color: #ffd97a; }
+  .langtoggle { text-align: center; margin: 14px 0 2px; }
+  .langtoggle button { background: #102f4c; color: #e8e2d2; border: 1px solid #d8b25c; padding: 8px 20px; font-size: 15px; cursor: pointer; font-family: inherit; }
+  .langtoggle button:first-child { border-radius: 8px 0 0 8px; }
+  .langtoggle button:last-child { border-radius: 0 8px 8px 0; }
+  .langtoggle button.active { background: #d8b25c; color: #0a1f33; font-weight: bold; }
+  html[data-lang="sq"] .lang-en { display: none; }
+  html[data-lang="en"] .lang-sq { display: none; }
 </style>
+<script>
+  (function () {
+    var l = (navigator.language || navigator.userLanguage || 'sq').toLowerCase();
+    document.documentElement.setAttribute('data-lang', l.indexOf('en') === 0 ? 'en' : 'sq');
+    document.documentElement.setAttribute('lang', l.indexOf('en') === 0 ? 'en' : 'sq');
+  })();
+  function setLang(l) {
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    document.title = l === 'en'
+      ? 'The History of Albania — Documented, Era by Era | ADSH-TV'
+      : 'Historia e Shqipërisë — e Dokumentuar, Epokë pas Epoke | ADSH-TV';
+    var bs = document.querySelectorAll('.langtoggle button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i].getAttribute('data-l') === l);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    setLang(document.documentElement.getAttribute('data-lang') || 'sq');
+  });
+</script>
 </head>
 <body>
 <header>
   <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>📜 Historia e Shqipërisë</h1>
-  <p class="sub">Historia e kombit, e shkruar <strong>siç ka qenë</strong> — me fakte të dokumentuara, pa mbajtur anën e askujt. Aty ku historianët ndahen, kjo faqe paraqet <strong>të dyja qëndrimet</strong> me burimet e tyre; në fund të çdo epoke gjeni literaturën dhe dokumentet ku çdo fakt mund të verifikohet.</p>
+  <div class="langtoggle">
+    <button type="button" data-l="sq" onclick="setLang('sq')">SQ</button><button type="button" data-l="en" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="lang-sq">
+    <h1>📜 Historia e Shqipërisë</h1>
+    <p class="sub">Historia e kombit, e shkruar <strong>siç ka qenë</strong> — me fakte të dokumentuara, pa mbajtur anën e askujt. Aty ku historianët ndahen, kjo faqe paraqet <strong>të dyja qëndrimet</strong> me burimet e tyre; në fund të çdo epoke gjeni literaturën dhe dokumentet ku çdo fakt mund të verifikohet.</p>
+  </div>
+  <div class="lang-en">
+    <h1>📜 The History of Albania</h1>
+    <p class="sub">The history of the nation, written <strong>as it actually was</strong> — with documented facts, taking no one's side. Where historians disagree, this page presents <strong>both positions</strong> with their sources; at the end of each era you will find the literature and documents where every fact can be verified.</p>
+  </div>
 </header>
 
 <div class="wrap">
 
-  <div class="card">
+  <div class="card lang-sq">
     <h2>🏺 Pellazgët dhe Lashtësia</h2>
     <p class="date">Burimet antike · para shek. X p.e.s.</p>
     <ul>
@@ -59,13 +94,32 @@
       <p><strong>Debati shkencor — lidhja pellazgo-shqiptare:</strong> Një varg studiuesish shqiptarë të shek. XX (më i njohuri <strong>Eqrem Çabej</strong>) kanë argumentuar se shqipja ruan një shtresë para-greke të lidhur me popullsitë që grekët i quanin pellazgë. Qëndrimi mbizotërues ndërkombëtar është skeptik: pa asnjë tekst në «gjuhën pellazge», lidhja <strong>nuk mund të provohet</strong> gjuhësisht dhe «pellazgjishtja» trajtohet si term ombrellë për popullsi të ndryshme paragreke. Kjo faqe e paraqet tezën si <strong>hipotezë të diskutuar</strong>, jo si fakt.</p>
     </div>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/Pelasgians" target="_blank" rel="noopener">Pellazgët në burimet antike</a>
+      <a href="https://topostext.org/work/22" target="_blank" rel="noopener">Herodoti — Historitë, teksti i plotë (ToposText)</a>
       <a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Pelasgians" target="_blank" rel="noopener">Encyclopaedia Britannica 1911</a>
       <a href="https://en.wikipedia.org/wiki/Origin_of_the_Albanians" target="_blank" rel="noopener">Origjina e shqiptarëve — debati shkencor</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🏺 The Pelasgians and Antiquity</h2>
+    <p class="date">Ancient sources · before the 10th century BC</p>
+    <ul>
+      <li>The Pelasgians left no writings of their own: they are known <strong>only through Greek authors</strong>, who use the term with different meanings — ancestors of the Greeks, pre-Greek inhabitants, or "barbarian" non-Greek populations. The ancient sources themselves give no definitive answer.</li>
+      <li>The earliest mention is in <strong>Homer</strong>: in the <em>Iliad</em> (II, 840–843) the Pelasgians from Larissa are listed among the allies of Troy; in the <em>Odyssey</em> they are mentioned among the peoples of Crete. <strong>Hesiod</strong> calls Dodona in Epirus "the seat of the Pelasgians".</li>
+      <li><strong>Herodotus</strong> (<em>Histories</em>, I.56–58) admits with uncertainty that the Pelasgian language was "barbarian" (non-Greek) and mentions Pelasgians still existing in Placia and Scylace, near Creston, in Lemnos, Imbros and Samothrace. <strong>Thucydides</strong> (I.3) writes that before Hellen the land bore the names of its tribes, "in particular that of the Pelasgians".</li>
+      <li>The word "Pelasgian" in ancient sources is often used to denote something "ancient" — not always a single ethnic group; therefore no "Pelasgian empire" can be reconstructed from the texts.</li>
+    </ul>
+    <div class="debate">
+      <p><strong>The scholarly debate — the Pelasgian–Albanian connection:</strong> A line of 20th-century Albanian scholars (the best known being <strong>Eqrem Çabej</strong>) argued that Albanian preserves a pre-Greek layer connected with the populations the Greeks called Pelasgians. The prevailing international position is sceptical: without a single text in "the Pelasgian language", the connection <strong>cannot be proven</strong> linguistically, and "Pelasgian" is treated as an umbrella term for various pre-Greek populations. This page presents the thesis as a <strong>debated hypothesis</strong>, not as fact.</p>
+    </div>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://topostext.org/work/22" target="_blank" rel="noopener">Herodotus — the Histories, full text (ToposText)</a>
+      <a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Pelasgians" target="_blank" rel="noopener">Encyclopaedia Britannica 1911</a>
+      <a href="https://en.wikipedia.org/wiki/Origin_of_the_Albanians" target="_blank" rel="noopener">Origin of the Albanians — the scholarly debate</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>⚔️ Ilirët</h2>
     <p class="date">Shek. X p.e.s. – 168 p.e.s.</p>
     <ul>
@@ -80,14 +134,34 @@
       <p><strong>Debati shkencor — vazhdimësia iliro-shqiptare:</strong> Qëndrimi mbizotërues: shqiptarët rrjedhin nga një popull paleoballkanik perëndimor, më së shpeshti i identifikuar me ilirët (gjeografia, huazimet latine në shqipe, lidhjet shqipe–mesapishte). Qëndrime alternative: prejardhja dako-moeziane (Vladimir Georgiev) ose trakase. Konsensusi aktual: prejardhja është paleoballkanike perëndimore — populli i saktë mbetet debat i hapur, sepse ilirishtja është shumë pak e dëshmuar; studimet e ADN-së antike tregojnë vazhdimësi të fortë popullsie në Ballkanin perëndimor, por ADN-ja nuk tregon gjuhën që flisnin.</p>
     </div>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://www.britannica.com/print/article/283105" target="_blank" rel="noopener">Britannica — Illyria</a>
-      <a href="https://en.wikipedia.org/wiki/Illyrian_kingdom" target="_blank" rel="noopener">Mbretëria ilire</a>
-      <a href="https://en.wikipedia.org/wiki/Illyrian_coinage" target="_blank" rel="noopener">Monedhat ilire</a>
+      <a href="https://archive.org/details/the-illyrians_202402" target="_blank" rel="noopener">John Wilkes — The Illyrians (libër, Archive.org)</a>
+      <a href="https://www.snible.org/coins/hn/illyricum.html" target="_blank" rel="noopener">Monedhat e Ilirisë antike — Katalogu i British Museum (Head)</a>
       <a href="https://www.nature.com/articles/s41562-026-02462-z" target="_blank" rel="noopener">Studimi i ADN-së antike (Nature)</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>⚔️ The Illyrians</h2>
+    <p class="date">10th century BC – 168 BC</p>
+    <ul>
+      <li>The Illyrians, an Indo-European people of the western Balkans, are mentioned by Greek sources from the 6th–5th centuries BC; they were organised in tribes with councils of elders and elected chiefs.</li>
+      <li>The first securely known Illyrian king is <strong>Bardhyli</strong> (c. 400–358 BC), who in 359 BC defeated and killed the Macedonian king Perdiccas III; he was defeated by Philip II in 358 BC. King <strong>Glaukia</strong> of the Taulantii sheltered the young Pyrrhus of Epirus.</li>
+      <li>The Greek colonies of the coast — Epidamnus (Durrës, 627 BC) and Apollonia (c. 600 BC) — were Greek, but their coins served as models for Illyrian issues. <strong>Monuni</strong> (c. 280 BC) is the first Illyrian king with silver coins bearing his own name.</li>
+      <li>King <strong>Agron</strong> of the Ardiaei (250–231 BC) united the state from the Neretva to Epirus; the regent <strong>Teuta</strong> continued the maritime policy. A little-known fact: <strong>no coin bearing the name of Teuta or of Agron is known</strong>.</li>
+      <li>The First Illyro-Roman War (229–228 BC) marked Rome's first crossing into the Adriatic. The last king, <strong>Genti</strong> (181–168 BC), with his capital at Shkodra, was defeated in 168 BC; his treasury of <strong>120,000 pieces of silver</strong> was taken to Rome. After him, <strong>Ballai</strong> minted coins until about 135 BC — his existence is known <em>only</em> from numismatics.</li>
+      <li>Of the Illyrian language only a few certain words and names survive; <strong>no complete Illyrian sentence</strong> has been preserved.</li>
+    </ul>
+    <div class="debate">
+      <p><strong>The scholarly debate — Illyrian–Albanian continuity:</strong> The prevailing position: the Albanians descend from a western Palaeo-Balkan people, most often identified with the Illyrians (geography, the Latin loanwords in Albanian, the Albanian–Messapic links). Alternative positions: Daco-Moesian origin (Vladimir Georgiev) or Thracian. The current consensus: the origin is western Palaeo-Balkan — the exact people remains an open debate, because Illyrian is very poorly attested; ancient DNA studies show strong population continuity in the western Balkans, but DNA does not reveal which language they spoke.</p>
+    </div>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://archive.org/details/the-illyrians_202402" target="_blank" rel="noopener">John Wilkes — The Illyrians (book, Archive.org)</a>
+      <a href="https://www.snible.org/coins/hn/illyricum.html" target="_blank" rel="noopener">The ancient coinage of Illyricum — British Museum Catalogue (Head)</a>
+      <a href="https://www.nature.com/articles/s41562-026-02462-z" target="_blank" rel="noopener">The ancient DNA study (Nature)</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🏛️ Dardanët</h2>
     <p class="date">Shek. IV p.e.s. – shek. VII e.s.</p>
     <ul>
@@ -99,12 +173,29 @@
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
       <a href="https://en.wikipedia.org/wiki/Justiniana_Secunda" target="_blank" rel="noopener">Ulpiana / Justiniana Secunda</a>
-      <a href="https://en.wikipedia.org/wiki/Illyrian_coinage" target="_blank" rel="noopener">Monuni dhe monedhat dardane</a>
+      <a href="https://www.snible.org/coins/hn/illyricum.html" target="_blank" rel="noopener">Monuni dhe monedhat dardane — Katalogu i British Museum (Head)</a>
       <a href="http://kosovoabc.com/home/history-of-kosovo/dardanci-i-anticko-doba/" target="_blank" rel="noopener">Dardanët në antikitet</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🏛️ The Dardanians</h2>
+    <p class="date">4th century BC – 7th century AD</p>
+    <ul>
+      <li>The Dardanians inhabited the territory of today's Kosovo and beyond — the valleys of the Ibër, Sitnica, White Drin and South Morava. <strong>Strabo</strong> ranks them among the three strongest Illyrian peoples (their exact ethnic classification is debated by the ancient authors).</li>
+      <li>The Dardanian kingdom had documented kings: <strong>Longari</strong>, who around 230 BC defeated the Macedonians of Demetrius II; <strong>Bato</strong>, who in 200 BC allied with Rome against Philip V; <strong>Monuni</strong>, the first Dardanian king with silver coins.</li>
+      <li>After resistance to Rome (the campaigns of 75–73 and 29–28 BC), the Dardanian lands entered the province of Moesia; under Diocletian a separate province of <strong>Dardania</strong> was created, with its centre at Scupi (Skopje).</li>
+      <li><strong>Ulpiana</strong> (near Graçanica) became a Roman municipium under Trajan; around it lay the mining district <em>Metalla Dardanica</em> — gold, silver, lead and iron. After the earthquake of 518, the emperor <strong>Justinian I</strong> — himself born in Dardania — rebuilt it as <em>Justiniana Secunda</em>.</li>
+      <li>Other Dardanian cities: Scupi, Naissus (Niš — the birthplace of <strong>Constantine the Great</strong>, c. 272 AD) and Municipium DD near Sočanica.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://en.wikipedia.org/wiki/Justiniana_Secunda" target="_blank" rel="noopener">Ulpiana / Justiniana Secunda</a>
+      <a href="https://www.snible.org/coins/hn/illyricum.html" target="_blank" rel="noopener">Monunius and the Dardanian coins — British Museum Catalogue (Head)</a>
+      <a href="http://kosovoabc.com/home/history-of-kosovo/dardanci-i-anticko-doba/" target="_blank" rel="noopener">The Dardanians in antiquity</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🏰 Mesjeta dhe Arbërit</h2>
     <p class="date">Shek. XI – XV</p>
     <ul>
@@ -115,14 +206,32 @@
       <li>Familja Balsha mori Zetën dhe veriun pas 1355; origjina e saj (shqiptare, serbe apo vllahe) <strong>debatohet ende</strong> — shembull se burimet mesjetare shpesh nuk lejojnë klasifikim etnik të sigurt.</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/Principality_of_Arber" target="_blank" rel="noopener">Principata e Arbërit</a>
+      <a href="http://www.albanianhistory.net/1038_Attaleiates/index.html" target="_blank" rel="noopener">Referencat e para bizantine për arbërit (R. Elsie)</a>
       <a href="https://en.wikipedia.org/wiki/Progon,_Lord_of_Kruja" target="_blank" rel="noopener">Progoni i Krujës</a>
       <a href="https://archive.org/stream/frasheri-kristo.-the-history-of-albania.-a-brief-survey/Frasheri%20Kristo.%20The%20History%20of%20Albania.%20A%20Brief%20Survey_djvu.txt" target="_blank" rel="noopener">Kristo Frashëri — The History of Albania (tekst i plotë)</a>
       <a href="https://albanianregistry.org/blog/kingdom-of-albania" target="_blank" rel="noopener">Mbretëria e Arbërisë 1272</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🏰 The Middle Ages and the Arbër</h2>
+    <p class="date">11th – 15th centuries</p>
+    <ul>
+      <li>The first secure mention of the Albanians in the sources is in the Byzantine historian <strong>Michael Attaliates</strong> (for the years 1079–1080), who mentions the <em>Albanoi</em> and <em>Arbanitai</em>; the old self-designation <em>Arbënesh/Arbëresh</em> still lives on among the Arbëresh of Italy.</li>
+      <li><strong>The Principality of Arbanon (1190–1215/16)</strong> — the first documented Albanian state, founded by the archon <strong>Progon</strong> of Kruja. The key testimony: the <strong>Gëziq inscription</strong> in Mirdita, which mentions Progon and his sons Gjin and Dhimitër. Dhimitër also signed a trade agreement with the Republic of Ragusa.</li>
+      <li><strong>The Kingdom of Albania (Regnum Albaniae), 1272–1368:</strong> on 21 February 1272 Charles I of Anjou was proclaimed "King of Albania" with the consent of the Durrës nobility; the Albanian families Thopia, Muzaka, Gropa and Blinishti actually governed their own territories. From 1335–1432 the principalities of the Muzaka, Thopia, Kastrioti and Dukagjini were formed.</li>
+      <li><strong>The Kanun of Lekë Dukagjini</strong> — the customary law of the mountains — was transmitted orally for centuries and codified in writing by <strong>Shtjefën Gjeçovi</strong> (published 1933).</li>
+      <li>The Balsha family took Zeta and the north after 1355; its origin (Albanian, Serbian or Vlach) is <strong>still debated</strong> — an example of how medieval sources often do not allow a secure ethnic classification.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="http://www.albanianhistory.net/1038_Attaleiates/index.html" target="_blank" rel="noopener">The first Byzantine references to the Arbër (R. Elsie)</a>
+      <a href="https://en.wikipedia.org/wiki/Progon,_Lord_of_Kruja" target="_blank" rel="noopener">Progon of Kruja</a>
+      <a href="https://archive.org/stream/frasheri-kristo.-the-history-of-albania.-a-brief-survey/Frasheri%20Kristo.%20The%20History%20of%20Albania.%20A%20Brief%20Survey_djvu.txt" target="_blank" rel="noopener">Kristo Frashëri — The History of Albania (full text)</a>
+      <a href="https://albanianregistry.org/blog/kingdom-of-albania" target="_blank" rel="noopener">The Kingdom of Albania 1272</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🦅 Epoka e Skënderbeut</h2>
     <p class="date">1443 – 1468</p>
     <ul>
@@ -137,14 +246,36 @@
       <p><strong>Debati shkencor — Gaeta 1451:</strong> historianët ndahen nëse marrëdhënia me Napolin ishte vasalitet i vërtetë apo aleancë. Një studim në <em>Studime Historike</em> (2012) përfundon se vasaliteti do të hynte në fuqi vetëm pasi Alfonsi të çlironte me ushtrinë e tij tokat shqiptare — kusht që nuk u plotësua kurrë, ndaj marrëdhënia mbeti aleancë de facto.</p>
     </div>
     <div class="src"><div>📚 Literatura & dokumente</div>
+      <a href="http://www.albanianhistory.net/1510_Barletius_Scanderbeg/index.html" target="_blank" rel="noopener">Marin Barleti — Historia e Skënderbeut (1510, burim parësor)</a>
       <a href="https://en.wikipedia.org/wiki/Treaty_of_Gaeta" target="_blank" rel="noopener">Traktati i Gaetës 1451</a>
       <a href="https://en.wikipedia.org/wiki/League_of_Lezh%C3%AB" target="_blank" rel="noopener">Lidhja e Lezhës 1444</a>
-      <a href="https://en.wikipedia.org/wiki/Skanderbeg" target="_blank" rel="noopener">Skënderbeu — jeta dhe burimet</a>
       <a href="https://www.ceeol.com/search/article-detail?id=462469" target="_blank" rel="noopener">Studime Historike 2012: vasal apo aleat?</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🦅 The Age of Skanderbeg</h2>
+    <p class="date">1443 – 1468</p>
+    <ul>
+      <li>Gjergj Kastrioti (c. 1405–1468), taken hostage to the Ottoman court, in November 1443 abandoned the Ottoman army with about 300 Albanians; on <strong>28 November 1443</strong> he took Kruja with a forged letter of the Sultan and raised the Kastrioti banner.</li>
+      <li>On <strong>2 March 1444</strong>, at Lezhë, the <strong>League of Lezhë</strong> was founded — the Arianiti, Dukagjini, Muzaka, Thopia, Spani, Zaharia and others accepted Skanderbeg's command: the first documented pan-Albanian political union, with a common army and treasury. The first great victory: <strong>Torvioll, 29 June 1444</strong>.</li>
+      <li>The first siege of Kruja (1450): Murad II and his son Mehmed attacked three times; the garrison of Vrana Konti held, and the Sultan withdrew before winter.</li>
+      <li><strong>The Treaty of Gaeta, 26 March 1451:</strong> Skanderbeg signed with Alfonso V of Naples — Neapolitan military aid and written protection of Albanian privileges, in exchange for formal recognition of Naples' sovereignty.</li>
+      <li>The documentation of the era is preserved in the Archive of the Crown of Aragon in Barcelona: <strong>over 40 documents (1447–1457)</strong>. Skanderbeg's correspondence was conducted in Slavonic, Greek, Latin and Italian.</li>
+      <li>Skanderbeg died on <strong>17 January 1468</strong> in Lezhë. Kruja fell in 1478, Shkodra in 1479 — a decade after him. Barleti's biography (c. 1508–1510) contains literary embellishments; today's historians give priority to the archival documents over it.</li>
+    </ul>
+    <div class="debate">
+      <p><strong>The scholarly debate — Gaeta 1451:</strong> historians are divided on whether the relationship with Naples was true vassalage or an alliance. A study in <em>Studime Historike</em> (2012) concludes that the vassalage would have entered into force only once Alfonso had liberated the Albanian lands with his army — a condition that was never fulfilled, so the relationship remained a de facto alliance.</p>
+    </div>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="http://www.albanianhistory.net/1510_Barletius_Scanderbeg/index.html" target="_blank" rel="noopener">Marinus Barletius — History of Skanderbeg (1510, primary source)</a>
+      <a href="https://en.wikipedia.org/wiki/Treaty_of_Gaeta" target="_blank" rel="noopener">Treaty of Gaeta 1451</a>
+      <a href="https://en.wikipedia.org/wiki/League_of_Lezh%C3%AB" target="_blank" rel="noopener">League of Lezhë 1444</a>
+      <a href="https://www.ceeol.com/search/article-detail?id=462469" target="_blank" rel="noopener">Studime Historike 2012: vassal or ally?</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🌙 Periudha Osmane</h2>
     <p class="date">1479 – 1912</p>
     <ul>
@@ -155,13 +286,30 @@
       <li><strong>Epoka e pashallëqeve (1757–1831):</strong> Pashallëku i Shkodrës i <strong>Bushatlive</strong> (1757), i Beratit i Ahmet Kurt Pashës, dhe i Janinës i <strong>Ali Pashë Tepelenës</strong> (deri në ekzekutimin e tij më 1822), i cili zhvillonte diplomaci të pavarur me Francën e Britaninë. Pashallëqet u shuan me dhunë nga Porta deri më 1831; reformat e Tanzimatit (nga 1839) shkaktuan kryengritje të përsëritura shqiptare.</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/Ottoman_Albania" target="_blank" rel="noopener">Shqipëria osmane</a>
+      <a href="http://www.albanianhistory.net/1670_Chelebi1/index.html" target="_blank" rel="noopener">Evliya Çelebi — Sejahatname: udhëtimi në Berat e Elbasan (1670)</a>
+      <a href="http://www.albanianhistory.net/1637_Bardhi/" target="_blank" rel="noopener">Frang Bardhi — Raport për një vizitë në Pukë (1637)</a>
       <a href="https://en.wikipedia.org/wiki/Islamization_of_Albania" target="_blank" rel="noopener">Islamizimi — defterët dhe shifrat</a>
-      <a href="https://www.globalsecurity.org/military/world/europe/al-history-31.htm" target="_blank" rel="noopener">Albania: A Country Study (Library of Congress)</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🌙 The Ottoman Period</h2>
+    <p class="date">1479 – 1912</p>
+    <ul>
+      <li>The conquest was gradual: Kruja fell in 1478, Shkodra in 1479, Venetian Durrës in 1501. The Albanian lands were initially given a special unit, the <strong>Sanjak of Arvanid</strong> — the Ottoman tax register of 1431–32 is among the earliest defters of the Balkans.</li>
+      <li>The <strong>devshirme</strong> periodically recruited Christian boys for the Ottoman elite service; according to the sources, <strong>42 grand viziers</strong> (prime ministers) of the Empire were of Albanian origin. The <strong>Qyprili (Köprülü)</strong> family, traditionally from Roshnik near Berat, produced several grand viziers from 1656 onwards. The Albanian <strong>Mehmet Ali</strong> in 1805 founded the dynasty that ruled Egypt until the 1950s.</li>
+      <li><strong>Islamisation was slow:</strong> in the 16th century the Albanian sanjaks were still over 95% Christian according to the defters; most conversions took place in the 17th–18th centuries (higher taxes for non-Muslims, career obstacles, periodic campaigns). A documented phenomenon: <strong>crypto-Christianity</strong> — officially Muslim families who kept the Christian faith at home (in Kosovo: the "laramanë"). At the beginning of the 20th century the ratio was about 70% Muslim, 20% Orthodox, 10% Catholic.</li>
+      <li>Culture continued also within the Ottoman order: Gjon Buzuku's <em>Meshari</em> (1555) is the first known book printed in Albanian; Pjetër Bogdani's <em>Çeta e profetëve</em> (1685) is the first original work of Albanian prose.</li>
+      <li><strong>The age of the pashaliks (1757–1831):</strong> the Pashalik of Shkodra of the <strong>Bushati</strong> family (1757), that of Berat of Ahmet Kurt Pasha, and that of Ioannina of <strong>Ali Pasha of Tepelena</strong> (until his execution in 1822), who conducted independent diplomacy with France and Britain. The pashaliks were violently abolished by the Porte by 1831; the Tanzimat reforms (from 1839) caused repeated Albanian uprisings.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="http://www.albanianhistory.net/1670_Chelebi1/index.html" target="_blank" rel="noopener">Evliya Çelebi — Seyahatname: a journey to Berat and Elbasan (1670)</a>
+      <a href="http://www.albanianhistory.net/1637_Bardhi/" target="_blank" rel="noopener">Frang Bardhi — Report on a visit to Puka (1637)</a>
+      <a href="https://en.wikipedia.org/wiki/Islamization_of_Albania" target="_blank" rel="noopener">Islamisation — the defters and the figures</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>📖 Rilindja Kombëtare dhe Lidhja e Prizrenit</h2>
     <p class="date">1844 – 1912</p>
     <ul>
@@ -172,13 +320,30 @@
       <li>Në prill 1881 ushtria e Dervish Pashës mori Prizrenin; Abdyl Frashëri, i dënuar fillimisht me vdekje, vdiq në mërgim më 1892. Puna vazhdoi në kulturë: Shoqëria e të Shtypurit Shkronja Shqip (1879), shkolla e parë laike shqipe në Korçë (7 mars 1887), Kongresi i Manastirit (1908) — rruga drejt 1912-ës. Pashko Vasa shkroi «O moj Shqypni»; Naim Frashëri u bë poeti kombëtar; Sami Frashëri autori i manifestit <em>Shqipëria ç'ka qenë, ç'është e ç'do të bëhet</em> (1899).</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/League_of_Prizren" target="_blank" rel="noopener">Lidhja e Prizrenit</a>
-      <a href="https://www.britannica.com/place/Albania/Albanian-nationalism" target="_blank" rel="noopener">Britannica — nacionalizmi shqiptar</a>
-      <a href="https://countrystudies.us/albania/21.htm" target="_blank" rel="noopener">Library of Congress — ngritja e nacionalizmit</a>
+      <a href="http://www.albanianhistory.net/1878_League-of-Prizren/index.html" target="_blank" rel="noopener">Vendimet e Lidhjes së Prizrenit, 1878 — teksti (R. Elsie)</a>
+      <a href="http://www.albanianhistory.net/1878_Memorandum/index.html" target="_blank" rel="noopener">Memorandumi i Lidhjes për Lord Beaconsfield, 1878</a>
+      <a href="http://www.albanianhistory.net/1878_Vasa/index.html" target="_blank" rel="noopener">Pashko Vasa — Memorandum mbi Bullgarinë e re, 1878</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>📖 The National Renaissance and the League of Prizren</h2>
+    <p class="date">1844 – 1912</p>
+    <ul>
+      <li>The Renaissance began in culture: in <strong>1844</strong> Naum Veqilharxhi published the primer with an alphabet he had invented himself — neither Latin, nor Greek, nor Arabic. The Arbëresh of Italy (Jeronim De Rada) opened the national literature from the diaspora; Kostandin Kristoforidhi translated the New Testament into both dialects.</li>
+      <li>The political trigger: the <strong>Treaty of San Stefano (3 March 1878)</strong> gave Albanian lands to Serbia, Montenegro, Bulgaria and Greece. On 12 December 1877 the Central Committee for the Defence of the Rights of the Albanian Nation had been created in Istanbul.</li>
+      <li><strong>The League of Prizren was founded on 10 June 1878</strong> — three days before the Congress of Berlin — with about 80 delegates from the four vilayets; the founding document, the <strong>Kararname</strong>, was signed on 18 June by 47 beys. The League demanded the unification of the Albanians in a single autonomous vilayet, and set up its own administration, taxes and army — it functioned as a de facto government.</li>
+      <li>Armed resistance: on <strong>4 December 1879</strong> League forces defeated Montenegrin troops at Novšiće over Plav and Gusinje; Ulcinj was surrendered only under pressure from the Great Powers (November 1880). The League's pressure influenced the fact that in 1881 Greece received only Thessaly and Arta, not southern Epirus.</li>
+      <li>In April 1881 Dervish Pasha's army took Prizren; Abdyl Frashëri, initially sentenced to death, died in exile in 1892. The work continued in culture: the Society for the Printing of Albanian Letters (1879), the first secular Albanian school in Korçë (7 March 1887), the Congress of Manastir (1908) — the road to 1912. Pashko Vasa wrote "O moj Shqypni"; Naim Frashëri became the national poet; Sami Frashëri the author of the manifesto <em>Shqipëria ç'ka qenë, ç'është e ç'do të bëhet</em> (1899).</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="http://www.albanianhistory.net/1878_League-of-Prizren/index.html" target="_blank" rel="noopener">The Resolutions of the League of Prizren, 1878 — the text (R. Elsie)</a>
+      <a href="http://www.albanianhistory.net/1878_Memorandum/index.html" target="_blank" rel="noopener">The League's Memorandum to Lord Beaconsfield, 1878</a>
+      <a href="http://www.albanianhistory.net/1878_Vasa/index.html" target="_blank" rel="noopener">Pashko Vasa — Memorandum on the New Bulgaria, 1878</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🇦🇱 Pavarësia dhe Ndarja e Trojeve</h2>
     <p class="date">1912 – 1915</p>
     <ul>
@@ -197,7 +362,26 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🇦🇱 Independence and the Partition of the Albanian Lands</h2>
+    <p class="date">1912 – 1915</p>
+    <ul>
+      <li><strong>28 November 1912</strong> — Independence is proclaimed at Vlora; on 4 December the Provisional Government of Ismail Qemali is formed.</li>
+      <li><strong>The Conference of Ambassadors in London</strong> (from 16–17 December 1912, under Sir Edward Grey): on 22 March 1913 the northern border left Kosovo, Dibra, Struga, Gjakova, Plav and Gusinje to Serbia and Montenegro; Shkodra was left to Albania only after the Austro-Hungarian ultimatum. On 29 July 1913 Albania was declared an independent, neutral principality under the guarantee of the six Powers; the <strong>Florence Protocol (17 December 1913)</strong> left Korçë and Gjirokastër to Albania, Chameria and Ioannina to Greece.</li>
+      <li><strong>A little-stated consequence:</strong> according to the estimate summarised in the encyclopaedic literature, about half of the Albanian-majority territories and 30–50% of the Albanian population remained outside the borders of 1913. Albania itself was not a signatory party to the Treaty of London (30 May 1913) — its fate was left to the Great Powers.</li>
+      <li><strong>The Carnegie Commission (1914):</strong> the international report of the inquiry into the Balkan Wars documented with names and places the looting and killing of Albanian civilians during the Serbian and Montenegrin occupation of the lands — contemporary testimony, not later history.</li>
+      <li><strong>The Secret Treaty of London, 26 April 1915:</strong> Italy, in exchange for entering the war, was to receive Vlora and Sazan (Article 6); if a "small" Albanian state remained in the centre, Italy <strong>would not oppose the partition of the north and south of Albania between Montenegro, Serbia and Greece</strong> (Article 7). The text became public only in November 1917, when the Bolsheviks published it after the October Revolution.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://en.wikisource.org/wiki/Treaty_of_London_(1913)" target="_blank" rel="noopener">Treaty of London 1913 — the text</a>
+      <a href="http://www.albanianhistory.net/1913_Conference-of-London/index.html" target="_blank" rel="noopener">Decisions of the London Conference (R. Elsie)</a>
+      <a href="https://en.wikisource.org/wiki/Treaty_of_London_(1915)" target="_blank" rel="noopener">Secret Treaty of London 1915 — the text</a>
+      <a href="https://archive.org/details/reportofinternat00inteuoft" target="_blank" rel="noopener">Carnegie Report 1914 — the full text</a>
+      <a href="http://www.albanianhistory.net/1914_Carnegie-Endowment/index.html" target="_blank" rel="noopener">Carnegie on Kosovo — extract</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>💥 Lufta I Botërore në Shqipëri</h2>
     <p class="date">1914 – 1918</p>
     <ul>
@@ -207,13 +391,29 @@
       <li>Më 3 qershor 1917 Italia shpalli në Gjirokastër protektoratin mbi Shqipërinë. Popullsia e vendit më 1916 llogaritej rreth 979.000 banorë.</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/Autonomous_Province_of_Kor%C3%A7%C3%AB" target="_blank" rel="noopener">Krahina Autonome e Korçës</a>
+      <a href="http://www.albanianhistory.net/1914_Heaton-Armstrong/index.html" target="_blank" rel="noopener">Heaton-Armstrong — Kryengritja në Mbretërinë Gjashtëmujore (1914)</a>
       <a href="https://thegreatwar.pl/en/places/durres" target="_blank" rel="noopener">Durrësi në Luftën I Botërore</a>
-      <a href="https://en.wikipedia.org/wiki/Princedom_of_Albania" target="_blank" rel="noopener">Principata e Shqipërisë 1914</a>
+      <a href="https://en.wikipedia.org/wiki/Autonomous_Province_of_Kor%C3%A7%C3%AB" target="_blank" rel="noopener">Krahina Autonome e Korçës</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>💥 World War I in Albania</h2>
+    <p class="date">1914 – 1918</p>
+    <ul>
+      <li>The German prince <strong>Wilhelm zu Wied</strong> arrived in Durrës on 7 March 1914; the new state had neither an army nor a budget. After the uprising of Haxhi Qamili and the outbreak of war in Europe, Wied left on <strong>3 September 1914</strong> — without formally abdicating — and the central state collapsed.</li>
+      <li>The country was divided into occupation zones: Greece in the south (October 1914), Italy in Vlora (December 1914), the Serbian army retreating through the north (winter 1915–16), Austria-Hungary in the north and centre (1916–1918), Bulgaria in the east, France in Korçë. At the end of the war Albania was divided among <strong>six foreign armies</strong>.</li>
+      <li><strong>The Protocol of Korçë, 10 December 1916:</strong> 14 Albanian representatives (7 Christians and 7 Muslims) and the French colonel Descoins proclaimed the Autonomous Province of Korçë under French protection: <strong>Albanian as official language</strong>, the Albanian flag accepted, Albanian schools opened, its own stamps and currency. The police prefect Themistokli Gërmenji was arrested in 1917 by the French themselves and <strong>executed</strong> after a military trial in Thessaloniki — a documented but little-known fact. France abolished the autonomy on 16 February 1918.</li>
+      <li>On 3 June 1917 Italy proclaimed in Gjirokastër the protectorate over Albania. The country's population in 1916 was calculated at about 979,000 inhabitants.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="http://www.albanianhistory.net/1914_Heaton-Armstrong/index.html" target="_blank" rel="noopener">Heaton-Armstrong — An Uprising in the Six-Month Kingdom (1914)</a>
+      <a href="https://thegreatwar.pl/en/places/durres" target="_blank" rel="noopener">Durrës in World War I</a>
+      <a href="https://en.wikipedia.org/wiki/Autonomous_Province_of_Kor%C3%A7%C3%AB" target="_blank" rel="noopener">The Autonomous Province of Korçë</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>👑 Lushnja dhe Mbretëria</h2>
     <p class="date">1920 – 1939</p>
     <ul>
@@ -222,17 +422,36 @@
       <li><strong>Lufta e Vlorës, qershor–shtator 1920:</strong> vullnetarët shqiptarë sulmojnë pozicionet italiane; me Traktatin e Tiranës (2 gusht 1920) Italia njeh pavarësinë e Shqipërisë brenda kufijve të 1913-ës dhe tërhiqet nga Vlora. Më 17 dhjetor 1920 Shqipëria pranohet në <strong>Lidhjen e Kombeve</strong>; Konferenca e Ambasadorëve (9 nëntor 1921) konfirmon kufijtë e 1913-ës me ndryshime të vogla në verilindje në favor të Jugosllavisë.</li>
       <li>Ahmet Zogu bëhet kryeministër më 1922 (27 vjeç). Pas vrasjes së Avni Rustemit, <strong>Revolucioni i Qershorit 1924</strong> sjell qeverinë reformiste të Fan Nolit (program 20 pikash), pa njohje ndërkombëtare; Zogu kthehet më 24 dhjetor 1924 me mbështetje jugosllave dhe mercenarë rusë të bardhë.</li>
       <li>Më 21 janar 1925 shpallet Republika; më <strong>1 shtator 1928</strong> Zogu bëhet <strong>Zogu I, «Mbret i Shqiptarëve»</strong> — titulli «i Shqiptarëve», jo «i Shqipërisë», lidhet dokumentarisht me çështjen e Kosovës.</li>
-      <li>Varësia nga Italia u thellua me traktatet e Tiranës 1926 e 1927; sipas Britannica-s, deri më 1939 Italia kontrollonte financat dhe ushtrinë e vendit. Vlerësimi neutral i epokës: Zogu solli stabilitet, rrugë, administratë e kode ligjore moderne — por formalisht monark kushtetues, në realitet sundonte si diktator; nga 1932 u përpoq pa sukses të shkëputej nga Italia.</li>
+      <li>Varësia nga Italia u thellua me traktatet e Tiranës 1926 e 1927; sipas «Albania: A Country Study» (Biblioteka e Kongresit Amerikan), deri më 1939 Italia kontrollonte financat dhe ushtrinë e vendit. Vlerësimi neutral i epokës: Zogu solli stabilitet, rrugë, administratë e kode ligjore moderne — por formalisht monark kushtetues, në realitet sundonte si diktator; nga 1932 u përpoq pa sukses të shkëputej nga Italia.</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://www.britannica.com/topic/history-of-Albania" target="_blank" rel="noopener">Britannica — Historia e Shqipërisë</a>
-      <a href="https://www.britannica.com/biography/Zog-I" target="_blank" rel="noopener">Britannica — Zogu I</a>
+      <a href="https://archive.org/details/albaniacountryst00zick" target="_blank" rel="noopener">Albania: A Country Study — Biblioteka e Kongresit Amerikan (libër)</a>
+      <a href="http://www.albanianhistory.net/1940_Sarachi_Zog/index.html" target="_blank" rel="noopener">Chatin Sarachi — Zogu I nga brenda (1940)</a>
       <a href="https://bunkeratlas.com/history/wars/vlora-war" target="_blank" rel="noopener">Lufta e Vlorës 1920</a>
       <a href="https://www.albanianheritage.al/en/2026/10/08/ahmet-zogu/" target="_blank" rel="noopener">Ahmet Zogu — Fjalori Enciklopedik Shqiptar</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>👑 Lushnja and the Kingdom</h2>
+    <p class="date">1920 – 1939</p>
+    <ul>
+      <li>On 13–14 January 1920 the prime ministers of Britain, France and Italy agreed in Paris on a <strong>new partition plan</strong> for Albania; the American president Wilson opposed it — the US intervention is widely assessed as decisive for the survival of the state.</li>
+      <li><strong>The Congress of Lushnja, 21–31 January 1920:</strong> the delegates rejected the partition, adopted the Statute, formed the government of Sulejman Delvina and the High Council of Regency; <strong>Tirana was designated the capital</strong>.</li>
+      <li><strong>The Vlora War, June–September 1920:</strong> Albanian volunteers attacked the Italian positions; with the Treaty of Tirana (2 August 1920) Italy recognised Albania's independence within the borders of 1913 and withdrew from Vlora. On 17 December 1920 Albania was admitted to the <strong>League of Nations</strong>; the Conference of Ambassadors (9 November 1921) confirmed the borders of 1913 with small changes in the northeast in favour of Yugoslavia.</li>
+      <li>Ahmet Zogu became prime minister in 1922 (aged 27). After the assassination of Avni Rustemi, the <strong>June Revolution of 1924</strong> brought the reformist government of Fan Noli (20-point programme), without international recognition; Zogu returned on 24 December 1924 with Yugoslav support and White Russian mercenaries.</li>
+      <li>On 21 January 1925 the Republic was proclaimed; on <strong>1 September 1928</strong> Zogu became <strong>Zog I, "King of the Albanians"</strong> — the title "of the Albanians", not "of Albania", is documentarily linked to the Kosovo question.</li>
+      <li>Dependence on Italy deepened with the Treaties of Tirana of 1926 and 1927; according to <em>Albania: A Country Study</em> (US Library of Congress), by 1939 Italy controlled the country's finances and army. The neutral assessment of the era: Zogu brought stability, roads, administration and modern legal codes — but formally a constitutional monarch, in reality he ruled as a dictator; from 1932 he tried unsuccessfully to break away from Italy.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://archive.org/details/albaniacountryst00zick" target="_blank" rel="noopener">Albania: A Country Study — US Library of Congress (book)</a>
+      <a href="http://www.albanianhistory.net/1940_Sarachi_Zog/index.html" target="_blank" rel="noopener">Chatin Sarachi — King Zog from the inside (1940)</a>
+      <a href="https://bunkeratlas.com/history/wars/vlora-war" target="_blank" rel="noopener">The Vlora War 1920</a>
+      <a href="https://www.albanianheritage.al/en/2026/10/08/ahmet-zogu/" target="_blank" rel="noopener">Ahmet Zogu — Albanian Encyclopaedic Dictionary</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🔥 Lufta II Botërore</h2>
     <p class="date">1939 – 1944</p>
     <ul>
@@ -247,16 +466,38 @@
       <p><strong>Çamëria 1944–45 — të dy dokumentimet:</strong> Nën pushtimin e Boshtit, një pjesë e çamëve myslimanë bashkëpunoi me italianët e gjermanët; njësi çame morën pjesë në operacione ku, sipas dokumentimit grek, u vranë mbi 1.200 fshatarë grekë (përfshirë ekzekutimet e Paramithisë, shtator 1943). Më 27 qershor 1944 forcat e EDES-it të gjeneralit Zervas morën Paramithinë: të vrarë çamë vlerësohen ~300 (Baltsiotis) deri ~600 (Vickers) vetëm në atë rreth; kreu i misionit britanik Woodhouse shkroi se dëbimi u bë «me inkurajimin e misionit aleat». Të dëbuar drejt Shqipërisë: 14.000–35.000 sipas burimeve (Mazower: ~18.000); të vrarë gjithsej 1.200–5.000 sipas rangut të burimeve; gjykatat greke dënuan 2.106 çamë me vdekje në mungesë. Pala greke e paraqet dëbimin si ndëshkim të një pakice bashkëpunëtore; pala shqiptare si spastrim etnik kolektiv; historianët theksojnë se pjesëmarrësit në dhunë ishin pakicë brenda komunitetit çam. Parlamenti shqiptar shpalli 27 qershorin ditë përkujtimore (1994).</p>
     </div>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://en.wikipedia.org/wiki/Italian_invasion_of_Albania" target="_blank" rel="noopener">Pushtimi i 7 prillit 1939</a>
+      <a href="https://archive.org/details/albaniawar45" target="_blank" rel="noopener">Bernd J. Fischer — Albania at War, 1939–1945 (libër)</a>
       <a href="https://bunkeratlas.com/history/wars/albanian-civil-war" target="_blank" rel="noopener">Teksti i Marrëveshjes së Mukjes</a>
-      <a href="https://en.wikipedia.org/wiki/National_Liberation_Movement_(Albania)" target="_blank" rel="noopener">LANÇ — Peza dhe Mukja</a>
-      <a href="https://en.wikipedia.org/wiki/Expulsion_of_Cham_Albanians" target="_blank" rel="noopener">Dëbimi i çamëve 1944–45</a>
-      <a href="https://en.wikipedia.org/wiki/Cham_Albanian_collaboration_with_the_Axis" target="_blank" rel="noopener">Bashkëpunimi çam me Boshtin — ana tjetër</a>
+      <a href="http://www.albanianhistory.net/1942_BalliKombetar/index.html" target="_blank" rel="noopener">Balli Kombëtar — Programi i Dhjetë Pikave, 1942 (tekst)</a>
+      <a href="http://www.albanianhistory.net/1944_Expulsion-of-the-Chams/index.html" target="_blank" rel="noopener">Dëbimi i çamëve 1944 — dëshmi okulare (R. Elsie)</a>
       <a href="https://www.files.ethz.ch/isn/38679/2002_Apr_2.pdf" target="_blank" rel="noopener">Studim akademik mbi çështjen çame (ETH Zürich, PDF)</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>🔥 World War II</h2>
+    <p class="date">1939 – 1944</p>
+    <ul>
+      <li><strong>7 April 1939:</strong> after the rejection of the Italian ultimatum, about 22,000 Italian troops with 400 aircraft landed in Durrës, Vlora, Shëngjin and Sarandë. In Durrës, about 360–500 gendarmes and volunteers under Major Abaz Kupi and the naval sergeant <strong>Mujo Ulqinaku</strong> held the city for about 5 hours; Ulqinaku was killed at his machine gun. The casualties of that day <strong>are contested</strong>: the Italian side declared 12–25 killed; the historian Bernd Fischer estimates up to ~700 Italians and 700+ Albanians; Owen Pearson gives 160 Albanians killed. Zogu left with his family; on 12 April the crown was offered to Victor Emmanuel III.</li>
+      <li>In 1941, after the occupation of Yugoslavia and Greece, Italy united with Albania most of Kosovo, western Macedonia and parts of Montenegro. On 8 November 1941 the Communist Party of Albania was founded with the participation of Yugoslav envoys.</li>
+      <li><strong>The Peza Conference, 16 September 1942:</strong> the National Liberation Movement (LANÇ) was created with communists and non-communist nationalists; programme: war against the occupier, without determining the post-war regime. In November 1942 <strong>Balli Kombëtar</strong> was founded with the "Decalogue": war against the occupier, an ethnic and democratic Albania, against Zog and against communism.</li>
+      <li><strong>The Mukje Agreement, 1–2 August 1943</strong> — the text of the points approved by both sides: (1) immediate war against the occupier; (2) war for an independent and <strong>ethnic</strong> Albania, according to the principle of self-determination guaranteed by the Atlantic Charter; (3) a free and democratic Albania; (4) the Committee for the Salvation of Albania towards a provisional government; (5) the form of the regime to be decided by a <strong>Constituent Assembly</strong> elected by universal vote.</li>
+      <li><strong>Why Mukje was overturned:</strong> the Central Committee of the ACP rejected it within weeks — the documented essential reason: the point of Ethnic Albania included Kosovo, which clashed with the position of the Communist Party of Yugoslavia, whose envoys exerted direct pressure. The agreement was denounced at the Labinot Conference (September 1943); Abaz Kupi founded Legaliteti, and from autumn 1943 LANÇ and Balli passed into <strong>civil war</strong> in parallel with the war against the occupier. After the Italian capitulation (8 September 1943) Germany occupied the country while formally promising independence; part of Balli openly collaborated with the Germans against LANÇ, while LANÇ continued the war against the Germans.</li>
+      <li>The Congress of Përmet (24 May 1944) created the organs of the new power; on <strong>17 November 1944</strong> Tirana was liberated and on <strong>29 November 1944</strong> Shkodra — Liberation Day. The widely cited balance: about 28,000 Albanians killed, 12,600 wounded, 44,500 imprisoned or deported, about 60,000 houses destroyed.</li>
+    </ul>
+    <div class="debate">
+      <p><strong>Chameria 1944–45 — both documentations:</strong> Under the Axis occupation, part of the Muslim Chams collaborated with the Italians and Germans; Cham units took part in operations in which, according to the Greek documentation, over 1,200 Greek villagers were killed (including the executions of Paramythia, September 1943). On 27 June 1944 the EDES forces of General Zervas took Paramythia: Cham dead are estimated at ~300 (Baltsiotis) to ~600 (Vickers) in that district alone; the head of the British mission, Woodhouse, wrote that the expulsion took place "with the encouragement of the Allied mission". Expelled towards Albania: 14,000–35,000 according to the sources (Mazower: ~18,000); total killed 1,200–5,000 according to the range of sources; Greek courts sentenced 2,106 Chams to death in absentia. The Greek side presents the expulsion as punishment of a collaborating minority; the Albanian side as collective ethnic cleansing; historians stress that the participants in the violence were a minority within the Cham community. The Albanian Parliament declared 27 June a memorial day (1994).</p>
+    </div>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://archive.org/details/albaniawar45" target="_blank" rel="noopener">Bernd J. Fischer — Albania at War, 1939–1945 (book)</a>
+      <a href="https://bunkeratlas.com/history/wars/albanian-civil-war" target="_blank" rel="noopener">The text of the Mukje Agreement</a>
+      <a href="http://www.albanianhistory.net/1942_BalliKombetar/index.html" target="_blank" rel="noopener">Balli Kombëtar — The Ten-Point Programme, 1942 (text)</a>
+      <a href="http://www.albanianhistory.net/1944_Expulsion-of-the-Chams/index.html" target="_blank" rel="noopener">The expulsion of the Chams 1944 — an eyewitness account (R. Elsie)</a>
+      <a href="https://www.files.ethz.ch/isn/38679/2002_Apr_2.pdf" target="_blank" rel="noopener">Academic study on the Cham issue (ETH Zürich, PDF)</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>⛓️ Komunizmi</h2>
     <p class="date">1944 – 1991</p>
     <ul>
@@ -268,19 +509,43 @@
       <li><strong>Fundi:</strong> Enver Hoxha vdiq më 11 prill 1985; e pasoi Ramiz Alia. Më 2 korrik 1990 rreth 5.000 shqiptarë hynë në ambasadat perëndimore në Tiranë (Këshilli i Evropës). Protestat studentore të 8 dhjetorit 1990 detyruan lejimin e pluralizmit (11 dhjetor); më 20 shkurt 1991 u rrëzua shtatorja e Hoxhës. Eksodi detar: më 8 gusht 1991 anija «Vlora» hyri në Bari me rreth 10.000 vetë në bord.</li>
     </ul>
     <div class="debate">
-      <p><strong>Vlerësimet e kundërta:</strong> Dokumentimi i ISKK dhe AIDSSH përqendrohet te represioni. Njëkohësisht, burimet enciklopedike (Britannica) regjistrojnë rritjen e alfabetizimit (nga rreth 15% më 1946 në rreth 70% më 1950), industrializimin, elektrifikimin dhe zgjerimin e arsimit e shëndetësisë. Debati akademik e publik vazhdon mbi peshën relative të këtyre anëve dhe mbi drejtësinë tranzitore — ligji 7514/1991 shpalli pafajësinë e ish-të dënuarve politikë; kompensimi financiar ka mbetur i debatuar për dekada.</p>
+      <p><strong>Vlerësimet e kundërta:</strong> Dokumentimi i ISKK dhe AIDSSH përqendrohet te represioni. Njëkohësisht, burimet perëndimore (historia e Miranda Vickers-it dhe Fjalori Historik i Robert Elsie) regjistrojnë rritjen e alfabetizimit (nga rreth 15% më 1946 në rreth 70% më 1950), industrializimin, elektrifikimin dhe zgjerimin e arsimit e shëndetësisë. Debati akademik e publik vazhdon mbi peshën relative të këtyre anëve dhe mbi drejtësinë tranzitore — ligji 7514/1991 shpalli pafajësinë e ish-të dënuarve politikë; kompensimi financiar ka mbetur i debatuar për dekada.</p>
     </div>
     <div class="src"><div>📚 Literatura & dokumente</div>
       <a href="https://aidssh.al/qytetari/legjislacioni-qytetari/" target="_blank" rel="noopener">AIDSSH — dokumentet e ish-Sigurimit</a>
       <a href="https://iskk.gov.al/wp-content/uploads/2021/11/Raporti-Vjetor-ISKK-2016-1.pdf" target="_blank" rel="noopener">ISKK — Raporti 2016 (shifrat e represionit, PDF)</a>
       <a href="https://muzeuimemories.info/revolts/" target="_blank" rel="noopener">Muzeu i Memories — revoltat e Spaçit e Qafë-Barit</a>
-      <a href="https://bunkart.al/2/ekspozita_historike/police-and-sigurimi-during-dictatorship/burgjet-dhe-kampet-e-punes" target="_blank" rel="noopener">Bunk'Art — burgjet dhe kampet e punës</a>
-      <a href="https://assembly.coe.int/nw/xml/XRef/X2H-Xref-ViewHTML.asp?FileID=6888&lang=EN" target="_blank" rel="noopener">Këshilli i Evropës — raporti për eksodin 1990–91</a>
-      <a href="https://www.britannica.com/topic/history-of-Albania/Socialist-Albania" target="_blank" rel="noopener">Britannica — Shqipëria socialiste</a>
+      <a href="https://bunkart.al/2/" target="_blank" rel="noopener">Bunk'Art 2 — muzeu i Sigurimit, burgjeve dhe kampeve</a>
+      <a href="https://archive.org/details/elsiehistdicalb" target="_blank" rel="noopener">Robert Elsie — Fjalori Historik i Shqipërisë (kriza e ambasadave dhe eksodi)</a>
+      <a href="https://archive.org/details/albaniansmodernh0000vick_n3t7" target="_blank" rel="noopener">Miranda Vickers — The Albanians: A Modern History (libër)</a>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card lang-en">
+    <h2>⛓️ Communism</h2>
+    <p class="date">1944 – 1991</p>
+    <ul>
+      <li>The communists took power on 29 November 1944; the elections of 2 December 1945 were held with the single list of the Democratic Front (officially 93%). On 11 January 1946 the People's Republic was proclaimed. The agrarian reform of 1945 confiscated the large estates without compensation; in 1946 all industry was nationalised.</li>
+      <li><strong>The breaks with the allies:</strong> with Yugoslavia in 1948 (Minister Koçi Xoxe was executed in 1949 after a closed trial); with the USSR in 1961, after Hoxha openly attacked Khrushchev in Moscow; with China in 1978 — after which Albania was left without any ally. The 1976 Constitution (Article 26) expressly prohibited foreign credits.</li>
+      <li><strong>The figures of the repression, according to the Institute for the Study of the Crimes and Consequences of Communism (2016 report):</strong> 34,135 political prisoners; 6,027 executed by court decision; 984 dead in prisons; 59,009 persons interned/exiled in 1944–1990, with 7,022 dead from the conditions of internment. The different archival series vary slightly among themselves (complete statistics for 1945–46 are lacking); the original documents are preserved at <strong>AIDSSH</strong> — the Authority for Information on the Documents of the former State Security.</li>
+      <li><strong>The camps:</strong> Tepelena (the largest of the barbed-wire camps, 1945–1954, with women and children); <strong>Spaç</strong> (1968–1990, copper mine) — on 21 May 1973 the prisoners' revolt, the largest of the dictatorship, was bloodily suppressed and 4 prisoners were executed; <strong>Qafë-Bari</strong> (1982–1990) — the revolt of 20 May 1984 was suppressed with military force; the Burrel prison, where Pjetër Arbnori served most of his 28 years of imprisonment.</li>
+      <li><strong>Atheism 1967:</strong> after Hoxha's speech of 6 February 1967, <strong>2,169 religious buildings</strong> were closed or destroyed and Albania was proclaimed "the first atheist state in the world" — the 1976 Constitution (Article 37) sanctioned it. Of about 300 Catholic priests of before 1944, only about 30 survived into the 1990s. In 1967–1986 about <strong>173,000 bunkers</strong> were built.</li>
+      <li><strong>The end:</strong> Enver Hoxha died on 11 April 1985; he was succeeded by Ramiz Alia. On 2 July 1990 about 5,000 Albanians entered the Western embassies in Tirana (Council of Europe). The student protests of 8 December 1990 forced the permission of pluralism (11 December); on 20 February 1991 Hoxha's statue was toppled. The sea exodus: on 8 August 1991 the ship "Vlora" entered Bari with about 10,000 people on board.</li>
+    </ul>
+    <div class="debate">
+      <p><strong>The opposing assessments:</strong> The documentation of ISKK and AIDSSH concentrates on the repression. At the same time, Western sources (Miranda Vickers' history and Robert Elsie's Historical Dictionary) record the growth of literacy (from about 15% in 1946 to about 70% in 1950), industrialisation, electrification and the expansion of education and health care. The academic and public debate continues on the relative weight of these sides and on transitional justice — Law 7514/1991 declared the innocence of the former political convicts; financial compensation has remained debated for decades.</p>
+    </div>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://aidssh.al/qytetari/legjislacioni-qytetari/" target="_blank" rel="noopener">AIDSSH — the documents of the former Sigurimi</a>
+      <a href="https://iskk.gov.al/wp-content/uploads/2021/11/Raporti-Vjetor-ISKK-2016-1.pdf" target="_blank" rel="noopener">ISKK — 2016 Report (the repression figures, PDF)</a>
+      <a href="https://muzeuimemories.info/revolts/" target="_blank" rel="noopener">Museum of Memory — the revolts of Spaç and Qafë-Bari</a>
+      <a href="https://bunkart.al/2/" target="_blank" rel="noopener">Bunk'Art 2 — the museum of the Sigurimi, the prisons and the camps</a>
+      <a href="https://archive.org/details/elsiehistdicalb" target="_blank" rel="noopener">Robert Elsie — Historical Dictionary of Albania (the embassy crisis and the exodus)</a>
+      <a href="https://archive.org/details/albaniansmodernh0000vick_n3t7" target="_blank" rel="noopener">Miranda Vickers — The Albanians: A Modern History (book)</a>
+    </div>
+  </div>
+
+  <div class="card lang-sq">
     <h2>🕊️ Demokracia dhe Transformimi</h2>
     <p class="date">1991 – sot</p>
     <ul>
@@ -293,27 +558,61 @@
       <li><strong>Integrimi:</strong> Shqipëria bëhet anëtare e <strong>NATO-s më 1 prill 2009</strong>. Statusi i vendit kandidat për <strong>BE</strong>: 24 qershor 2014; Konferenca e Parë Ndërqeveritare që hapi negociatat: 19 korrik 2022; deri në nëntor 2025 u hapën të gjithë grupet e kapitujve (33 kapituj) sipas Parlamentit Evropian.</li>
     </ul>
     <div class="src"><div>📚 Literatura & dokumente</div>
-      <a href="https://www.imf.org/external/pubs/ft/fandd/2000/03/jarvis.htm" target="_blank" rel="noopener">FMN — skemat piramidale (Jarvis, 2000)</a>
+      <a href="https://www.elibrary.imf.org/view/journals/022/0037/001/article-A012-en.xml" target="_blank" rel="noopener">FMN (Finance & Development, 2000) — Jarvis, skemat piramidale</a>
       <a href="https://press.un.org/en/1997/19970328.sc6347.html" target="_blank" rel="noopener">OKB — Rezoluta 1101 dhe Operacioni Alba</a>
       <a href="https://www.nato.int/en/what-we-do/operations-and-missions/kosovo-air-campaign-march-june-1999?selectedLocale=uk" target="_blank" rel="noopener">NATO — fushata ajrore e Kosovës 1999</a>
       <a href="https://www.icty.org/en/sid/7765" target="_blank" rel="noopener">ICTY — aktakuza kundër Millosheviqit</a>
       <a href="https://www.hlc-rdc.org/en/dokumentovanje-i-pamcenje-2/31600-documents-undoubtedly-confirm-death-or-disappearance-of-13535-individuals-during-war-in-kosovo/" target="_blank" rel="noopener">Libri i Kujtesës i Kosovës — 13.535 viktima të dokumentuara</a>
       <a href="https://www.icj-cij.org/node/101885" target="_blank" rel="noopener">GJND — Opinioni për pavarësinë e Kosovës (2010)</a>
       <a href="https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10" target="_blank" rel="noopener">NATO — zgjerimi 2009</a>
-      <a href="https://www.europarl.europa.eu/ftu/pdf/en/FTU_5.5.2.pdf" target="_blank" rel="noopener">Parlamenti Evropian — Ballkani Perëndimor dhe BE</a>
+      <a href="https://www.europarl.europa.eu/factsheets/en/sheet/172/the-western-balkans" target="_blank" rel="noopener">Parlamenti Evropian — fleta e fakteve: Ballkani Perëndimor</a>
     </div>
   </div>
 
-  <div class="share">
-    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+  <div class="card lang-en">
+    <h2>🕊️ Democracy and Transformation</h2>
+    <p class="date">1991 – today</p>
+    <ul>
+      <li>The elections of <strong>22 March 1992</strong> were won by the Democratic Party; Sali Berisha became president on 9 April 1992. Albania entered the Council of Europe (1995) and adopted the new Constitution by referendum (22 November 1998).</li>
+      <li><strong>The pyramid schemes of 1996–97, according to the IMF:</strong> at their peak the liabilities reached almost half of GDP; about two-thirds of the population had invested; the losses were estimated at about 1 billion dollars. The IMF and the World Bank had warned early, but the public was warned only in October 1996.</li>
+      <li><strong>1997:</strong> after the bankruptcy of the schemes, the state collapsed in large parts of the country; the IMF estimates about <strong>2,000 killed</strong> in the unrest. On 28 March 1997 the ship "Kateri i Radës" sank in Otranto after colliding with the Italian corvette "Sibilla"; on the same day the UN Security Council adopted Resolution 1101 for <strong>Operation Alba</strong> — a multinational force led by Italy (April–August 1997). The June 1997 elections brought the Socialist Party to power.</li>
+      <li><strong>The Kosovo War:</strong> on 15 January 1999 in Reçak 45 Albanians were killed — the head of the OSCE mission, William Walker, called it a massacre; the Finnish forensic team reached similar conclusions; official Serbia disputes this characterisation. After the failure of Rambouillet, <strong>NATO intervened on 24 March 1999</strong> (78 days, over 38,000 sorties) — <strong>without Security Council authorisation</strong>: NATO justified it as a humanitarian intervention; Serbia, Russia and China called it illegal aggression; the legality is still debated in international law. Albania sheltered <strong>444,600 refugees</strong> (UNHCR).</li>
+      <li>On 27 May 1999 the <strong>ICTY</strong> announced the indictment against Milošević — the first against a sitting head of state during a conflict. The war closed with the Kumanovo Agreement and <strong>UN Resolution 1244</strong> (10 June 1999). The victims documented name-by-name by the Humanitarian Law Center ("Kosovo Memory Book", over 31,600 documents): <strong>13,535 persons killed or disappeared</strong> in 1998–2000 — 10,812 Albanians, 2,197 Serbs and 526 others; the much higher figures that circulated during the war were not supported by the post-war documentation.</li>
+      <li><strong>The independence of Kosovo, 17 February 2008.</strong> At Serbia's request, the <strong>International Court of Justice</strong> gave on 22 July 2010 the Advisory Opinion (10 votes in favour, 4 against): the declaration of independence <strong>did not violate international law, nor Resolution 1244</strong> — because international law does not prohibit declarations of independence. The Court did not pronounce on Kosovo's statehood as such; Serbia disputes the independence, over 100 states have recognised it.</li>
+      <li><strong>Integration:</strong> Albania became a <strong>NATO member on 1 April 2009</strong>. <strong>EU</strong> candidate-country status: 24 June 2014; the First Intergovernmental Conference that opened the negotiations: 19 July 2022; by November 2025 all chapter clusters (33 chapters) had been opened, according to the European Parliament.</li>
+    </ul>
+    <div class="src"><div>📚 Literature & documents</div>
+      <a href="https://www.elibrary.imf.org/view/journals/022/0037/001/article-A012-en.xml" target="_blank" rel="noopener">IMF (Finance & Development, 2000) — Jarvis, the pyramid schemes</a>
+      <a href="https://press.un.org/en/1997/19970328.sc6347.html" target="_blank" rel="noopener">UN — Resolution 1101 and Operation Alba</a>
+      <a href="https://www.nato.int/en/what-we-do/operations-and-missions/kosovo-air-campaign-march-june-1999?selectedLocale=uk" target="_blank" rel="noopener">NATO — the Kosovo air campaign 1999</a>
+      <a href="https://www.icty.org/en/sid/7765" target="_blank" rel="noopener">ICTY — the indictment against Milošević</a>
+      <a href="https://www.hlc-rdc.org/en/dokumentovanje-i-pamcenje-2/31600-documents-undoubtedly-confirm-death-or-disappearance-of-13535-individuals-during-war-in-kosovo/" target="_blank" rel="noopener">Kosovo Memory Book — 13,535 documented victims</a>
+      <a href="https://www.icj-cij.org/node/101885" target="_blank" rel="noopener">ICJ — the Opinion on Kosovo's independence (2010)</a>
+      <a href="https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10" target="_blank" rel="noopener">NATO — the 2009 enlargement</a>
+      <a href="https://www.europarl.europa.eu/factsheets/en/sheet/172/the-western-balkans" target="_blank" rel="noopener">European Parliament — fact sheet: the Western Balkans</a>
+    </div>
+  </div>
+
+  <div class="share lang-sq">
+    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje</div>
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">Facebook</a>
     <a href="https://wa.me/?text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar%20https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar&url=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html&text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/historia.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/historia.html');}this.textContent='U kopjua!';">🔗 Kopjo linkun</button>
+  </div>
+
+  <div class="share lang-en">
+    <div style="font-weight:bold;margin-bottom:8px">Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar%20https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar&url=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fhistoria.html&text=Historia%20e%20Shqip%C3%ABris%C3%AB%20%E2%80%94%20e%20Dokumentuar" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/historia.html');}this.textContent='Copied!';">🔗 Copy link</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/akademia.html">Akademia Politike & Gjeopolitike</a> · <a href="https://adsh-tv.org/bursat.html">Bursat Studentore</a></footer>
+<footer class="lang-sq">ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/akademia.html">Akademia Politike & Gjeopolitike</a> · <a href="https://adsh-tv.org/bursat.html">Bursat Studentore</a></footer>
+<footer class="lang-en">ADSH-TV — Assembly of the Albanian Diaspora · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/akademia.html">Political & Geopolitical Academy</a> · <a href="https://adsh-tv.org/bursat.html">Student Scholarships</a></footer>
 </body>
 </html>
