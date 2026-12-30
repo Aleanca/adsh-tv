@@ -204,7 +204,7 @@ html[data-lang="sq"] .lz-en{display:none!important}
     }
     if (CFG.email) {
       var fd = new FormData();
-      fd.append('_subject', 'Rezervim i ri — ' + CFG.name + ' (' + date + ' ' + time + ')');
+      fd.append('subject', 'Rezervim i ri — ' + CFG.name + ' (' + date + ' ' + time + ')');
       fd.append('_replyto', email);
       fd.append('form-name', 'rezervim-profesionisti');
       fd.append('profesionisti', CFG.name);
@@ -212,9 +212,10 @@ html[data-lang="sq"] .lz-en{display:none!important}
       fd.append('data-ora', when); fd.append('kohezgjatja-min', dur);
       fd.append('tema-e-diskutimit', topic); fd.append('mesazhi', msg);
       fd.append('linku-i-takimit', meetLink);
-      fetch('https://formsubmit.co/ajax/' + CFG.email, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+      fd.append('access_key', '96241f33-8df7-4852-8537-92efce212538');
+      fetch('https://api.web3forms.com/submit', {method:'POST', body:fd, headers:{'Accept':'application/json'}})
         .then(function(r){ return r.json(); })
-        .then(function(){ show('Rezervimi iu dërgua drejtpërdrejt ' + CFG.name + ' në email. / Your booking was sent directly to ' + CFG.name + ' by email.'); })
+        .then(function(){ show('Rezervimi u dërgua te Asambleja e Diasporës Shqiptare dhe do t’i përcillet ' + CFG.name + '. / Your booking was sent to the Assembly and will be forwarded to ' + CFG.name + '.'); })
         .catch(function(){ show('Linku u krijua, por dërgimi me email nuk u konfirmua — ju lutem kontaktoni ' + CFG.name + ' drejtpërdrejt me linkun më poshtë. / The link was created but email delivery was not confirmed — please contact ' + CFG.name + ' directly with the link below.'); });
     } else {
       show('Kopjoni mesazhin e rezervimit dhe dërgojani biznesit drejtpërdrejt. / Copy the booking message and send it directly to the business.');
@@ -234,12 +235,13 @@ html[data-lang="sq"] .lz-en{display:none!important}
   <div class="card" id="chat">
     <div class="body">
       <h2>Chat — Na shkruani këtu / Message us here</h2>
-      <p class="note">Shkruani mesazhin tuaj këtu, brenda faqes — mesazhi shkon drejtpërdrejt te Nationwide Premier Real Estate. / Write your message here, inside this page — it goes directly to Nationwide Premier Real Estate.</p>
+      <p class="note">Shkruani mesazhin tuaj këtu, brenda faqes — mesazhi vjen te Asambleja dhe i përcillet Nationwide Premier Real Estate. / Write your message here, inside this page — it comes to the Assembly and is forwarded to Nationwide Premier Real Estate.</p>
       <p>📧 Email: <a href="mailto:realestate@usconstructionprojects.org">realestate@usconstructionprojects.org</a></p>
-      <form action="https://formsubmit.co/realestate@usconstructionprojects.org" method="POST">
-        <input type="hidden" name="_subject" value="Mesazh nga profili — Nationwide Premier Real Estate">
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="96241f33-8df7-4852-8537-92efce212538">
+        <input type="hidden" name="subject" value="Mesazh nga profili — Nationwide Premier Real Estate">
         <input type="hidden" name="form-name" value="mesazh-profil-nationwide-premier">
-        <input type="hidden" name="_next" value="https://adsh-tv.org/profil-nationwide-premier-real-estate.html">
+        <input type="hidden" name="redirect" value="https://adsh-tv.org/profil-nationwide-premier-real-estate.html">
         <label for="ch-emri">Emri juaj / Your name *</label>
         <input id="ch-emri" name="emri" type="text" required>
         <label for="ch-kontakti">Email ose telefon / Email or phone *</label>

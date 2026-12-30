@@ -200,7 +200,7 @@ html[data-lang="sq"] .lz-en{display:none!important}
     }
     if (CFG.email) {
       var fd = new FormData();
-      fd.append('_subject', 'Rezervim i ri — ' + CFG.name + ' (' + date + ' ' + time + ')');
+      fd.append('subject', 'Rezervim i ri — ' + CFG.name + ' (' + date + ' ' + time + ')');
       fd.append('_replyto', email);
       fd.append('form-name', 'rezervim-profesionisti');
       fd.append('profesionisti', CFG.name);
@@ -208,9 +208,10 @@ html[data-lang="sq"] .lz-en{display:none!important}
       fd.append('data-ora', when); fd.append('kohezgjatja-min', dur);
       fd.append('tema-e-diskutimit', topic); fd.append('mesazhi', msg);
       fd.append('linku-i-takimit', meetLink);
-      fetch('https://formsubmit.co/ajax/' + CFG.email, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+      fd.append('access_key', '96241f33-8df7-4852-8537-92efce212538');
+      fetch('https://api.web3forms.com/submit', {method:'POST', body:fd, headers:{'Accept':'application/json'}})
         .then(function(r){ return r.json(); })
-        .then(function(){ show('Rezervimi iu dërgua drejtpërdrejt ' + CFG.name + ' në email. / Your booking was sent directly to ' + CFG.name + ' by email.'); })
+        .then(function(){ show('Rezervimi u dërgua te Asambleja e Diasporës Shqiptare dhe do t’i përcillet ' + CFG.name + '. / Your booking was sent to the Assembly and will be forwarded to ' + CFG.name + '.'); })
         .catch(function(){ show('Linku u krijua, por dërgimi me email nuk u konfirmua — ju lutem kontaktoni ' + CFG.name + ' drejtpërdrejt me linkun më poshtë. / The link was created but email delivery was not confirmed — please contact ' + CFG.name + ' directly with the link below.'); });
     } else {
       show('Dërgojeni rezervimin drejtpërdrejt në inbox-in e faqes me butonin më poshtë. / Send the booking directly to the page inbox with the button below.');
