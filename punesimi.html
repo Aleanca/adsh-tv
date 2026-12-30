@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punësimi Global — ADSH-TV</title>
+<meta name="description" content="Punësimi global i shqiptarëve: aplikoni për punë kudo që ndodheni, dhe sipërmarrësit ju kontaktojnë direkt në emailin tuaj për aplikimin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADSH-TV">
+<meta property="og:title" content="Punësimi Global — Asambleja e Diasporës Shqiptare">
+<meta property="og:description" content="Shqiptarët aplikojnë për punë në gjithë botën; sipërmarrësit i kontaktojnë direkt në email.">
+<meta property="og:url" content="https://adsh-tv.org/punesimi.html">
+<meta name="twitter:card" content="summary">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #0a1f33; color: #f5f1e6; }
+  header { text-align: center; padding: 34px 16px 6px; }
+  header .brand { color: #d8b25c; letter-spacing: .35em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: 34px; margin: 10px 0 6px; color: #fff; }
+  .sub { color: #e8e2d2; font-size: 16.5px; max-width: 700px; margin: 0 auto; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 10px 16px 40px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 22px; }
+  .card { background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 20px 22px; }
+  .card h2 { color: #ffd97a; font-size: 21px; margin: 0 0 8px; }
+  .card p { line-height: 1.6; color: #e8e2d2; margin: 6px 0; font-size: 15.5px; }
+  form label { display: block; margin: 14px 0 5px; font-weight: bold; color: #ffd97a; font-size: 15px; }
+  form input, form select, form textarea { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid #3c5a76; background: #0a1f33; color: #f5f1e6; font-size: 16px; font-family: inherit; }
+  form textarea { min-height: 90px; }
+  button { margin-top: 16px; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; cursor: pointer; width: 100%; }
+  .ok { display: none; background: #14532d; border: 1px solid #4ade80; color: #eafff1; border-radius: 10px; padding: 14px 16px; margin-top: 16px; line-height: 1.55; }
+  .share { margin-top: 30px; background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 16px 20px; text-align: center; }
+  .share a, .share button { display: inline-block; margin: 4px; padding: 9px 15px; border-radius: 8px; border: 1px solid #d8b25c; background: #0d2b45; color: #f5f1e6; text-decoration: none; font-size: 15px; cursor: pointer; }
+  .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
+  footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+  a { color: #ffd97a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1>💼 Punësimi Global</h1>
+  <p class="sub">Një treg pune vetëm për shqiptarët, kudo që ndodhen. Aplikoni një herë me profilin tuaj — dhe sipërmarrësit nga gjithë bota ju kontaktojnë <strong>direkt në emailin tuaj</strong> për aplikimin. Pa ndërmjetës, pa komisione.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="cols">
+    <div class="card">
+      <h2>🧑‍🔧 Kërkoj punë — apliko</h2>
+      <p>Plotëso aplikimin: profili yt (emri, profesioni, vendbanimi, përvoja dhe emaili) publikohet në listën e kandidatëve më poshtë, pas shqyrtimit — që çdo sipërmarrës të të shkruajë direkt në email.</p>
+      <form id="aplikimForm">
+        <label>Emri i plotë *</label>
+        <input name="Emri" required>
+        <label>Emaili yt * (këtu të kontaktojnë sipërmarrësit)</label>
+        <input type="email" name="Email" required>
+        <label>Telefoni</label>
+        <input name="Telefoni">
+        <label>Ku jeton (qytet, shtet) *</label>
+        <input name="Vendbanimi" required>
+        <label>Fusha / profesioni *</label>
+        <select name="Fusha">
+          <option>Ndërtim</option>
+          <option>IT & Teknologji</option>
+          <option>Mjekësi & Kujdes</option>
+          <option>Restorante & Kuzhinë</option>
+          <option>Transport & Logjistikë</option>
+          <option>Shërbime & Hoteleri</option>
+          <option>Pastrim & Mirëmbajtje</option>
+          <option>Bujqësi</option>
+          <option>Arsim</option>
+          <option>Prodhim & Fabrika</option>
+          <option>Tjetër</option>
+        </select>
+        <label>Përvoja (vite, punët e mëparshme)</label>
+        <textarea name="Perova" placeholder="p.sh. 8 vjet murator në Gjermani dhe Itali; flas shqip, italisht, pak gjermanisht"></textarea>
+        <label>Gjuhët që flet</label>
+        <input name="Gjuhet">
+        <label>Kur mund të fillosh?</label>
+        <input name="Disponueshmeria" placeholder="p.sh. Menjëherë / Pas 1 muaji">
+        <button type="submit">📨 Dërgo aplikimin</button>
+        <div class="ok" id="okAplikim">✅ Aplikimi u dërgua! Pas shqyrtimit, profili yt del në listën e kandidatëve dhe sipërmarrësit do të të kontaktojnë direkt në email.</div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🏢 Jam sipërmarrës — kam vend pune</h2>
+      <p>Kërkon punëtorë shqiptarë? Shfleto listën e kandidatëve më poshtë dhe kontaktoji direkt në emailin e tyre — ose shpall vendin tënd të punës këtu, që kandidatët të të gjejnë.</p>
+      <form id="vendPuneForm">
+        <label>Kompania / emri yt *</label>
+        <input name="Kompania" required>
+        <label>Emaili i kontaktit *</label>
+        <input type="email" name="Email" required>
+        <label>Vendi i punës (qytet, shtet) *</label>
+        <input name="Vendi" required>
+        <label>Pozicioni që kërkon *</label>
+        <input name="Pozicioni" required placeholder="p.sh. Murator, kuzhinier, shofer, infermier…">
+        <label>Përshkrimi i punës</label>
+        <textarea name="Pershkrimi" placeholder="Orari, kushtet, kërkesat, afati për aplikim…"></textarea>
+        <button type="submit">📨 Shpall vendin e punës</button>
+        <div class="ok" id="okVend">✅ Shpallja u dërgua! Pas shqyrtimit, vendi yt i punës del në listën më poshtë.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h2>📋 Kandidatët</h2>
+    <p>Kandidatët e miratuar do të dalin këtu me profesionin, vendbanimin dhe përvojën e tyre — secili me butonin «Kontakto me email», që sipërmarrësi t'i shkruajë direkt. Lista po ndërtohet: bëhu ndër të parët duke aplikuar më lart.</p>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h2>📢 Vende të lira pune</h2>
+    <p>Shpalljet e miratuara të sipërmarrësve do të dalin këtu me pozicionin, vendin dhe emailin e kontaktit. Nëse ke një vend pune për shqiptarët, shpalle më lart.</p>
+  </div>
+
+  <div class="share">
+    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV%20https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV&url=https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fpunesimi.html&text=Pun%C3%ABsimi%20Global%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/punesimi.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+  </div>
+
+</div>
+<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/#/profesionistet">Profesionistët</a></footer>
+
+<script>
+function dergo(formId, okId, subject) {
+  var f = document.getElementById(formId);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { _subject: subject, _template: 'table' };
+    new FormData(f).forEach(function (v, k) { data[k] = v; });
+    fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function () {
+      document.getElementById(okId).style.display = 'block';
+      f.querySelector('button').textContent = 'U dërgua ✓';
+    }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+  });
+}
+dergo('aplikimForm', 'okAplikim', 'Punësimi Global — aplikim i ri për punë');
+dergo('vendPuneForm', 'okVend', 'Punësimi Global — vend i ri pune nga sipërmarrësi');
+</script>
+</body>
+</html>
