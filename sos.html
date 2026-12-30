@@ -40,7 +40,7 @@
   <div id="status"></div>
 
   <div class="privacy" style="text-align:left">
-    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular, pa internet. Prek butonin më poshtë dhe dërgoje SMS-në te numri i Asamblesë që ke në kontaktet e tua — shkruaj kodin tënd dhe ku je.<br>
+    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular, pa internet. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd, me <b>numrat e të gjithë anëtarëve</b> si marrës, dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij.<br>
     <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">✉️ DËRGO SOS ME SMS</a>
     <div style="margin-top:10px">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
   </div>
@@ -50,13 +50,23 @@
 var params = new URLSearchParams(location.search);
 if (params.get('kodi')) document.getElementById('kodi').value = params.get('kodi');
 
+var ANETARET = {
+  '001': '+355692716539', '002': '+19293488729', '003': '+17814286605',
+  '004': '+17745027750', '005': '+16463538524', '006': '+12014633140',
+  '007': '+17817081712', '008': '+15163438957', '009': '+13478363568',
+  '010': '+17185360496', '011': '+447727172994', '012': '+16463538749',
+  '013': '+355692263950', '014': '+355684525709', '015': '+355692976434',
+  '016': '+355688758918', '017': '+393204483632', '018': '+15083355230'
+};
+
 document.getElementById('smsBtn').addEventListener('click', function (e) {
   e.preventDefault();
   var kodi = document.getElementById('kodi').value.trim() || '___';
   var msg = document.getElementById('mesazhi').value || '';
+  var marrsit = Object.keys(ANETARET).filter(function (k) { return k !== kodi; }).map(function (k) { return ANETARET[k]; }).join(',');
   function go(extra) {
     var body = 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ' + msg + ' ' + extra;
-    location.href = 'sms:?&body=' + encodeURIComponent(body);
+    location.href = 'sms:' + marrsit + '?&body=' + encodeURIComponent(body);
   }
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(function (pos) {
