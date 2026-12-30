@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS — Asambleja e Diasporës Shqiptare</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d2b45; color: #f5f1e6; font-family: Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 30px 18px 44px; text-align: center; }
+  .kick { color: #b9c2cc; letter-spacing: 3px; font-size: 11.5px; text-transform: uppercase; }
+  h1 { color: #d8b25c; font-size: 30px; margin: 10px 0 8px; }
+  p { color: #e8e2d2; font-size: 16px; line-height: 1.6; }
+  .privacy { background: #123453; border: 1px solid #d8b25c55; border-radius: 12px; padding: 13px 16px; margin: 18px 0; font-size: 14.5px; color: #b9c2cc; }
+  label { display: block; text-align: left; font-size: 14px; color: #b9c2cc; margin: 14px 0 5px; }
+  input, textarea { width: 100%; padding: 12px; border-radius: 9px; border: 1px solid #33506e; background: #102f4c; color: #f5f1e6; font-size: 16px; font-family: inherit; }
+  #sosBtn { margin-top: 22px; width: 100%; background: #c8102e; color: #fff; border: 0; border-radius: 14px; padding: 20px; font-size: 21px; font-weight: bold; cursor: pointer; }
+  #sosBtn:disabled { background: #6e4350; }
+  #status { margin-top: 18px; font-size: 16px; line-height: 1.6; min-height: 26px; }
+  .ok { color: #8fe388; } .err { color: #ff9d9d; }
+  a { color: #ffd97a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Asambleja e Diasporës Shqiptare</div>
+  <h1>🆘 SOS — Ndihmë urgjente</h1>
+  <p>Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë.</p>
+  <div class="privacy">🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe.</div>
+
+  <label>Kodi yt i anëtarit (p.sh. 005)</label>
+  <input type="text" id="kodi" inputmode="numeric" placeholder="001" maxlength="3">
+  <label>Çfarë ndodhi? (opsionale)</label>
+  <textarea id="mesazhi" rows="3" placeholder="Shkruaj shkurt nëse mundesh"></textarea>
+  <label>Numri yt i telefonit (opsionale, që të të marrim)</label>
+  <input type="tel" id="telefoni" placeholder="+1 ...">
+
+  <button id="sosBtn">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
+  <div id="status"></div>
+</div>
+
+<script>
+var params = new URLSearchParams(location.search);
+if (params.get('kodi')) document.getElementById('kodi').value = params.get('kodi');
+
+document.getElementById('sosBtn').addEventListener('click', function () {
+  var kodi = document.getElementById('kodi').value.trim();
+  var status = document.getElementById('status');
+  var btn = this;
+  if (!/^\d{3}$/.test(kodi)) { status.innerHTML = '<span class="err">Shkruaj kodin tënd të anëtarit me 3 shifra (p.sh. 005).</span>'; return; }
+  if (!navigator.geolocation) { status.innerHTML = '<span class="err">Pajisja jote nuk e mbështet ndarjen e vendndodhjes.</span>'; return; }
+  btn.disabled = true; btn.textContent = 'Po merret vendndodhja…';
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var lat = pos.coords.latitude.toFixed(6), lon = pos.coords.longitude.toFixed(6);
+    var maps = 'https://maps.google.com/?q=' + lat + ',' + lon;
+    var now = new Date().toLocaleString('sq-AL');
+    btn.textContent = 'Po dërgohet…';
+    fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë',
+        _template: 'table',
+        Kodi_i_anetarit: kodi,
+        Mesazhi: document.getElementById('mesazhi').value || '(pa mesazh)',
+        Telefoni: document.getElementById('telefoni').value || '(pa numër)',
+        Vendndodhja: maps,
+        Koha: now
+      })
+    }).then(function (r) {
+      if (r.ok) {
+        status.innerHTML = '<span class="ok">✅ SOS u dërgua! Asambleja mori vendndodhjen tënde dhe do të veprojë menjëherë. Nëse je në rrezik të drejtpërdrejtë, telefono edhe numrin e urgjencës së vendit ku je (SHBA: 911).</span>';
+        btn.textContent = '🆘 SOS U DËRGUA';
+      } else { throw new Error('send'); }
+    }).catch(function () {
+      status.innerHTML = '<span class="err">Dërgimi dështoi. Provo përsëri, ose ndaj vendndodhjen manualisht: </span><a href="' + maps + '" target="_blank">' + maps + '</a>';
+      btn.disabled = false; btn.textContent = '🆘 DËRGO SOS ME VENDNDODHJEN TIME';
+    });
+  }, function () {
+    status.innerHTML = '<span class="err">Vendndodhja nuk u mor. Lejo qasjen në vendndodhje në shfletuesin tënd dhe provo përsëri.</span>';
+    btn.disabled = false; btn.textContent = '🆘 DËRGO SOS ME VENDNDODHJEN TIME';
+  }, { enableHighAccuracy: true, timeout: 20000 });
+});
+</script>
+</body>
+</html>
