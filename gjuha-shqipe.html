@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gjuha Shqipe — Shkollat Shqipe në Botë | ADSH-TV</title>
+<title data-sq="Gjuha Shqipe — Shkollat Shqipe në Botë | ADSH-TV" data-en="The Albanian Language — Albanian Schools Worldwide | ADSH-TV">Gjuha Shqipe — Shkollat Shqipe në Botë | ADSH-TV</title>
 <meta name="description" content="Rrjeti i shkollave shqipe në mbarë botën: shkollat regjistrohen, ndajnë idetë e tyre dhe japin mësim shqip online brezave që nuk e dinë, përmes Google Meet dhe Zoom.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADSH-TV">
@@ -33,98 +33,104 @@
   .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
   a { color: #ffd97a; }
+  #langBar { position: fixed; top: 10px; right: 12px; z-index: 999; background: rgba(10,31,51,.92); border: 1px solid #d8b25c; border-radius: 20px; padding: 4px 10px; }
+  #langBar button { background: none; border: 0; color: #b9c2cc; font-size: 14px; font-weight: bold; cursor: pointer; padding: 2px 5px; width: auto; margin: 0; font-family: inherit; }
+  #langBar button:hover { background: none; color: #ffd97a; }
+  #langBar button.on { color: #ffd97a; text-decoration: underline; }
+  #langBar span { color: #7e8b99; font-size: 14px; }
 </style>
 </head>
 <body>
+<div id="langBar"><button type="button" id="btnSQ">SQ</button><span>|</span><button type="button" id="btnEN">EN</button></div>
 <header>
-  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>📚 Gjuha Shqipe</h1>
-  <p class="sub">Rrjeti i shkollave shqipe në mbarë botën. Shkollat regjistrohen këtu, ndajnë idetë dhe përvojat e tyre me njëra-tjetrën, dhe japin mësim shqip online — përmes Google Meet dhe Zoom — fëmijëve e brezave që nuk e dinë gjuhën e të parëve.</p>
+  <div class="brand" data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare" data-en="ADSH-TV · Assembly of the Albanian Diaspora">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="📚 Gjuha Shqipe" data-en="📚 The Albanian Language">📚 Gjuha Shqipe</h1>
+  <p class="sub" data-sq="Rrjeti i shkollave shqipe në mbarë botën. Shkollat regjistrohen këtu, ndajnë idetë dhe përvojat e tyre me njëra-tjetrën, dhe japin mësim shqip online — përmes Google Meet dhe Zoom — fëmijëve e brezave që nuk e dinë gjuhën e të parëve." data-en="The network of Albanian schools around the world. Schools register here, share their ideas and experiences with one another, and teach Albanian online — through Google Meet and Zoom — to the children and generations who do not know the language of their ancestors.">Rrjeti i shkollave shqipe në mbarë botën. Shkollat regjistrohen këtu, ndajnë idetë dhe përvojat e tyre me njëra-tjetrën, dhe japin mësim shqip online — përmes Google Meet dhe Zoom — fëmijëve e brezave që nuk e dinë gjuhën e të parëve.</p>
 </header>
 
 <div class="wrap">
 
   <div class="cols">
     <div class="card">
-      <h2>🏫 Për shkollat</h2>
-      <p>Ke një shkollë shqipe, kurs gjuhe apo mësues që jep shqip në diasporë? Regjistrohu me formularin më poshtë — profili i shkollës tënde del në drejtorinë e kësaj faqeje, që prindërit dhe nxënësit të të gjejnë.</p>
+      <h2 data-sq="🏫 Për shkollat" data-en="🏫 For schools">🏫 Për shkollat</h2>
+      <p data-sq="Ke një shkollë shqipe, kurs gjuhe apo mësues që jep shqip në diasporë? Regjistrohu me formularin më poshtë — profili i shkollës tënde del në drejtorinë e kësaj faqeje, që prindërit dhe nxënësit të të gjejnë." data-en="Do you have an Albanian school, a language course, or are you a teacher who teaches Albanian in the diaspora? Register with the form below — your school's profile will appear in this page's directory, so parents and students can find you.">Ke një shkollë shqipe, kurs gjuhe apo mësues që jep shqip në diasporë? Regjistrohu me formularin më poshtë — profili i shkollës tënde del në drejtorinë e kësaj faqeje, që prindërit dhe nxënësit të të gjejnë.</p>
     </div>
     <div class="card">
-      <h2>💡 Ndaj idenë tënde</h2>
-      <p>Çdo shkollë ka përvojën e vet: metoda, materiale, aktivitete që funksionojnë. Ndaje idenë tënde me shkollat e tjera — idetë më të mira i publikojmë këtu, që gjithë rrjeti të mësojë prej tyre.</p>
+      <h2 data-sq="💡 Ndaj idenë tënde" data-en="💡 Share your idea">💡 Ndaj idenë tënde</h2>
+      <p data-sq="Çdo shkollë ka përvojën e vet: metoda, materiale, aktivitete që funksionojnë. Ndaje idenë tënde me shkollat e tjera — idetë më të mira i publikojmë këtu, që gjithë rrjeti të mësojë prej tyre." data-en="Every school has its own experience: methods, materials, activities that work. Share your idea with the other schools — we publish the best ideas here, so the whole network can learn from them.">Çdo shkollë ka përvojën e vet: metoda, materiale, aktivitete që funksionojnë. Ndaje idenë tënde me shkollat e tjera — idetë më të mira i publikojmë këtu, që gjithë rrjeti të mësojë prej tyre.</p>
     </div>
     <div class="card">
-      <h2>🎓 Mësim online</h2>
-      <p>Mësimet jepen online me Google Meet ose Zoom: nxënësi rezervon orën, shkolla e konfirmon, dhe mësimi bëhet drejtpërdrejt, kudo që jeton nxënësi. Pa sallë, pa udhëtim — vetëm gjuha shqipe.</p>
+      <h2 data-sq="🎓 Mësim online" data-en="🎓 Online lessons">🎓 Mësim online</h2>
+      <p data-sq="Mësimet jepen online me Google Meet ose Zoom: nxënësi rezervon orën, shkolla e konfirmon, dhe mësimi bëhet drejtpërdrejt, kudo që jeton nxënësi. Pa sallë, pa udhëtim — vetëm gjuha shqipe." data-en="Lessons are held online with Google Meet or Zoom: the student books the time, the school confirms it, and the lesson takes place live, wherever the student lives. No classroom, no travel — just the Albanian language.">Mësimet jepen online me Google Meet ose Zoom: nxënësi rezervon orën, shkolla e konfirmon, dhe mësimi bëhet drejtpërdrejt, kudo që jeton nxënësi. Pa sallë, pa udhëtim — vetëm gjuha shqipe.</p>
     </div>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>🏫 Regjistro shkollën tënde</h2>
+    <h2 data-sq="🏫 Regjistro shkollën tënde" data-en="🏫 Register your school">🏫 Regjistro shkollën tënde</h2>
     <form id="shkollaForm">
-      <label>Emri i shkollës / kursit *</label>
+      <label data-sq="Emri i shkollës / kursit *" data-en="Name of the school / course *">Emri i shkollës / kursit *</label>
       <input name="Shkolla" required>
-      <label>Qyteti dhe shteti ku ndodhet *</label>
-      <input name="Qyteti_Shteti" required placeholder="p.sh. Brooklyn, New York, SHBA">
-      <label>Personi i kontaktit *</label>
+      <label data-sq="Qyteti dhe shteti ku ndodhet *" data-en="City and country where it is located *">Qyteti dhe shteti ku ndodhet *</label>
+      <input name="Qyteti_Shteti" required placeholder="p.sh. Brooklyn, New York, SHBA" data-sq-ph="p.sh. Brooklyn, New York, SHBA" data-en-ph="e.g. Brooklyn, New York, USA">
+      <label data-sq="Personi i kontaktit *" data-en="Contact person *">Personi i kontaktit *</label>
       <input name="Kontakti" required>
       <label>Email *</label>
       <input type="email" name="Email" required>
-      <label>Telefoni</label>
+      <label data-sq="Telefoni" data-en="Phone">Telefoni</label>
       <input name="Telefoni">
-      <label>Si jepni mësim?</label>
+      <label data-sq="Si jepni mësim?" data-en="How do you teach?">Si jepni mësim?</label>
       <select name="Menyra">
         <option>Online (Google Meet / Zoom)</option>
-        <option>Në sallë (fizikisht)</option>
-        <option>Të dyja</option>
+        <option data-sq="Në sallë (fizikisht)" data-en="In person (in a classroom)">Në sallë (fizikisht)</option>
+        <option data-sq="Të dyja" data-en="Both">Të dyja</option>
       </select>
-      <label>Grupmoshat që mësoni</label>
-      <input name="Grupmoshat" placeholder="p.sh. 5–8 vjeç, 9–12 vjeç, të rritur">
-      <label>Diçka tjetër që duhet ta dimë?</label>
+      <label data-sq="Grupmoshat që mësoni" data-en="Age groups you teach">Grupmoshat që mësoni</label>
+      <input name="Grupmoshat" placeholder="p.sh. 5–8 vjeç, 9–12 vjeç, të rritur" data-sq-ph="p.sh. 5–8 vjeç, 9–12 vjeç, të rritur" data-en-ph="e.g. ages 5–8, 9–12, adults">
+      <label data-sq="Diçka tjetër që duhet ta dimë?" data-en="Anything else we should know?">Diçka tjetër që duhet ta dimë?</label>
       <textarea name="Shenime"></textarea>
-      <button type="submit">📨 Dërgo regjistrimin</button>
-      <div class="ok" id="okShkolla">✅ Regjistrimi u dërgua! Asambleja do ta shqyrtojë dhe shkolla jote do të dalë në drejtori. Faleminderit që e mban gjallë gjuhën shqipe.</div>
+      <button type="submit" data-sq="📨 Dërgo regjistrimin" data-en="📨 Submit the registration">📨 Dërgo regjistrimin</button>
+      <div class="ok" id="okShkolla" data-sq="✅ Regjistrimi u dërgua! Asambleja do ta shqyrtojë dhe shkolla jote do të dalë në drejtori. Faleminderit që e mban gjallë gjuhën shqipe." data-en="✅ Registration sent! The Assembly will review it and your school will appear in the directory. Thank you for keeping the Albanian language alive.">✅ Regjistrimi u dërgua! Asambleja do ta shqyrtojë dhe shkolla jote do të dalë në drejtori. Faleminderit që e mban gjallë gjuhën shqipe.</div>
     </form>
   </div>
 
   <div class="cols">
     <div class="card">
-      <h2>💡 Ndaj një ide</h2>
+      <h2 data-sq="💡 Ndaj një ide" data-en="💡 Share an idea">💡 Ndaj një ide</h2>
       <form id="ideForm">
-        <label>Emri yt / shkolla</label>
+        <label data-sq="Emri yt / shkolla" data-en="Your name / school">Emri yt / shkolla</label>
         <input name="Emri">
         <label>Email</label>
         <input type="email" name="Email">
-        <label>Ideja jote *</label>
-        <textarea name="Ideja" required placeholder="Metodë, material, aktivitet — çfarë funksionon te shkolla jote?"></textarea>
-        <button type="submit">📨 Dërgo idenë</button>
-        <div class="ok" id="okIde">✅ Ideja u dërgua! Faleminderit — idetë e përzgjedhura i ndajmë me gjithë rrjetin e shkollave.</div>
+        <label data-sq="Ideja jote *" data-en="Your idea *">Ideja jote *</label>
+        <textarea name="Ideja" required placeholder="Metodë, material, aktivitet — çfarë funksionon te shkolla jote?" data-sq-ph="Metodë, material, aktivitet — çfarë funksionon te shkolla jote?" data-en-ph="Method, material, activity — what works at your school?"></textarea>
+        <button type="submit" data-sq="📨 Dërgo idenë" data-en="📨 Send the idea">📨 Dërgo idenë</button>
+        <div class="ok" id="okIde" data-sq="✅ Ideja u dërgua! Faleminderit — idetë e përzgjedhura i ndajmë me gjithë rrjetin e shkollave." data-en="✅ Idea sent! Thank you — we share the selected ideas with the whole school network.">✅ Ideja u dërgua! Faleminderit — idetë e përzgjedhura i ndajmë me gjithë rrjetin e shkollave.</div>
       </form>
     </div>
     <div class="card">
-      <h2>🎓 Kërko mësim shqip online</h2>
+      <h2 data-sq="🎓 Kërko mësim shqip online" data-en="🎓 Request online Albanian lessons">🎓 Kërko mësim shqip online</h2>
       <form id="mesimForm">
-        <label>Emri i prindit / nxënësit *</label>
+        <label data-sq="Emri i prindit / nxënësit *" data-en="Name of the parent / student *">Emri i prindit / nxënësit *</label>
         <input name="Emri" required>
         <label>Email *</label>
         <input type="email" name="Email" required>
-        <label>Telefoni</label>
+        <label data-sq="Telefoni" data-en="Phone">Telefoni</label>
         <input name="Telefoni">
-        <label>Mosha e nxënësit</label>
+        <label data-sq="Mosha e nxënësit" data-en="Student's age">Mosha e nxënësit</label>
         <input name="Mosha">
-        <label>Ku jetoni (qytet, shtet)</label>
+        <label data-sq="Ku jetoni (qytet, shtet)" data-en="Where you live (city, country)">Ku jetoni (qytet, shtet)</label>
         <input name="Vendbanimi">
-        <label>Çfarë kërkoni?</label>
-        <textarea name="Kerkesa" placeholder="p.sh. Mësim shqip për fëmijën 8 vjeç, fillestar, pasditeve"></textarea>
-        <button type="submit">📨 Dërgo kërkesën</button>
-        <div class="ok" id="okMesim">✅ Kërkesa u dërgua! Asambleja do t'ju lidhë me shkollën e duhur për mësim online.</div>
+        <label data-sq="Çfarë kërkoni?" data-en="What are you looking for?">Çfarë kërkoni?</label>
+        <textarea name="Kerkesa" placeholder="p.sh. Mësim shqip për fëmijën 8 vjeç, fillestar, pasditeve" data-sq-ph="p.sh. Mësim shqip për fëmijën 8 vjeç, fillestar, pasditeve" data-en-ph="e.g. Albanian lessons for my 8-year-old child, beginner, in the afternoons"></textarea>
+        <button type="submit" data-sq="📨 Dërgo kërkesën" data-en="📨 Send the request">📨 Dërgo kërkesën</button>
+        <div class="ok" id="okMesim" data-sq="✅ Kërkesa u dërgua! Asambleja do t'ju lidhë me shkollën e duhur për mësim online." data-en="✅ Request sent! The Assembly will connect you with the right school for online lessons.">✅ Kërkesa u dërgua! Asambleja do t'ju lidhë me shkollën e duhur për mësim online.</div>
       </form>
     </div>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>📖 Drejtoria e shkollave</h2>
-    <p>Drejtoria po ndërtohet: shkollat e regjistruara dhe të miratuara do të dalin këtu me emrin, qytetin dhe mënyrën e mësimit. Nëse ke një shkollë shqipe kudo në botë, regjistrohu më lart dhe bëhu ndër të parat në rrjet.</p>
+    <h2 data-sq="📖 Drejtoria e shkollave" data-en="📖 School directory">📖 Drejtoria e shkollave</h2>
+    <p data-sq="Drejtoria po ndërtohet: shkollat e regjistruara dhe të miratuara do të dalin këtu me emrin, qytetin dhe mënyrën e mësimit. Nëse ke një shkollë shqipe kudo në botë, regjistrohu më lart dhe bëhu ndër të parat në rrjet." data-en="The directory is being built: registered and approved schools will appear here with their name, city and teaching method. If you have an Albanian school anywhere in the world, register above and be among the first in the network.">Drejtoria po ndërtohet: shkollat e regjistruara dhe të miratuara do të dalin këtu me emrin, qytetin dhe mënyrën e mësimit. Nëse ke një shkollë shqipe kudo në botë, regjistrohu më lart dhe bëhu ndër të parat në rrjet.</p>
   </div>
 
   <div class="share">
@@ -133,12 +139,29 @@
     <a href="https://wa.me/?text=Gjuha%20Shqipe%20%E2%80%94%20Shkollat%20Shqipe%20n%C3%AB%20Bot%C3%AB%20https%3A%2F%2Fadsh-tv.org%2Fgjuha-shqipe.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Gjuha%20Shqipe%20%E2%80%94%20Shkollat%20Shqipe%20n%C3%AB%20Bot%C3%AB&url=https%3A%2F%2Fadsh-tv.org%2Fgjuha-shqipe.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fgjuha-shqipe.html&text=Gjuha%20Shqipe%20%E2%80%94%20Shkollat%20Shqipe%20n%C3%AB%20Bot%C3%AB" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/gjuha-shqipe.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/gjuha-shqipe.html');}this.textContent='U kopjua! / Copied!';" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/globi.html">Globi i Asamblesë</a></footer>
+<footer><span data-sq="ADSH-TV — Asambleja e Diasporës Shqiptare · " data-en="ADSH-TV — Assembly of the Albanian Diaspora · ">ADSH-TV — Asambleja e Diasporës Shqiptare · </span><a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/globi.html" data-sq="Globi i Asamblesë" data-en="The Assembly Globe">Globi i Asamblesë</a></footer>
 
+<script>
+var LANG = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = (l === 'en' ? 'en' : 'sq');
+  var els = document.querySelectorAll('[data-sq]');
+  for (var i = 0; i < els.length; i++) { els[i].innerHTML = els[i].getAttribute('data-' + l); }
+  var phs = document.querySelectorAll('[data-sq-ph]');
+  for (var j = 0; j < phs.length; j++) { phs[j].placeholder = phs[j].getAttribute('data-' + l + '-ph'); }
+  var bs = document.getElementById('btnSQ'), be = document.getElementById('btnEN');
+  if (bs && be) { bs.className = (l === 'sq' ? 'on' : ''); be.className = (l === 'en' ? 'on' : ''); }
+  if (typeof window.onLangApplied === 'function') { window.onLangApplied(); }
+}
+document.getElementById('btnSQ').addEventListener('click', function () { applyLang('sq'); });
+document.getElementById('btnEN').addEventListener('click', function () { applyLang('en'); });
+applyLang(LANG);
+</script>
 <script>
 function dergo(formId, okId, subject) {
   var f = document.getElementById(formId);
@@ -151,8 +174,8 @@ function dergo(formId, okId, subject) {
       body: JSON.stringify(data)
     }).then(function () {
       document.getElementById(okId).style.display = 'block';
-      f.querySelector('button').textContent = 'U dërgua ✓';
-    }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+      f.querySelector('button').textContent = (LANG === 'en' ? 'Sent ✓' : 'U dërgua ✓');
+    }).catch(function () { alert(LANG === 'en' ? 'Sending failed — please try again.' : 'Dërgimi nuk u krye — provo përsëri.'); });
   });
 }
 dergo('shkollaForm', 'okShkolla', 'Gjuha Shqipe — regjistrim shkolle');
