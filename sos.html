@@ -20,6 +20,11 @@
   #status { margin-top: 18px; font-size: 16px; line-height: 1.6; min-height: 26px; }
   .ok { color: #8fe388; } .err { color: #ff9d9d; }
   a { color: #ffd97a; }
+  .mrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #102f4c; border: 1px solid #33506e; border-radius: 9px; padding: 8px 10px; margin-top: 7px; }
+  .mrow .mk { font-size: 15px; color: #f5f1e6; }
+  .mrow a { display: inline-block; padding: 7px 12px; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: bold; margin-left: 5px; }
+  .mrow a.sms { background: #d8b25c; color: #0d2b45; }
+  .mrow a.wa { background: #14532d; color: #eafff1; border: 1px solid #4ade80; }
 </style>
 </head>
 <body>
@@ -37,19 +42,27 @@
   <p>Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë.</p>
   <div class="privacy">🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe.</div>
 
-  <label>Kodi yt i anëtarit (p.sh. 005)</label>
-  <input type="text" id="kodi" inputmode="numeric" placeholder="001" maxlength="3">
-  <label>Çfarë ndodhi? (opsionale)</label>
-  <textarea id="mesazhi" rows="3" placeholder="Shkruaj shkurt nëse mundesh"></textarea>
-  <label>Numri yt i telefonit (opsionale, që të të marrim)</label>
-  <input type="tel" id="telefoni" placeholder="+1 ...">
-
-  <button id="sosBtn">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
+  <form id="sosForm" action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
+    <input type="hidden" name="_subject" id="fSubject" value="SOS ADSH — kërkesë ndihme">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="fNext" value="https://adsh-tv.org/sos.html?u=1">
+    <label>Kodi yt i anëtarit (p.sh. 005)</label>
+    <input type="text" id="kodi" name="Kodi_i_anetarit" inputmode="numeric" placeholder="001" maxlength="3">
+    <label>Çfarë ndodhi? (opsionale)</label>
+    <textarea id="mesazhi" name="Mesazhi" rows="3" placeholder="Shkruaj shkurt nëse mundesh"></textarea>
+    <label>Numri yt i telefonit (opsionale, që të të marrim)</label>
+    <input type="tel" id="telefoni" name="Telefoni" placeholder="+1 ...">
+    <input type="hidden" name="Vendndodhja" id="fVendi" value="(pa vendndodhje)">
+    <input type="hidden" name="Koha" id="fKoha" value="">
+    <button type="button" id="sosBtn">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
+  </form>
   <div id="status"></div>
 
   <div class="privacy" style="text-align:left">
-    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular, pa internet. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd, me <b>numrat e të gjithë anëtarëve</b> si marrës, dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij.<br>
-    <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">✉️ DËRGO SOS ME SMS</a>
+    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular. Prek butonin më poshtë: SMS-ja hapet gati në telefonin tënd me <b>numrat e të gjithë anëtarëve</b> si marrës dhe niset <b>nga telefoni yt, me koston e planit tënd</b> — Asambleja nuk paguan asgjë. Meqë SMS-ja del me numrin tënd, kush e përdor për shaka identifikohet menjëherë nga numri i tij.<br>
+    <b>Kujdes praktik:</b> disa telefona (veçanërisht iPhone) dhe disa plane celulare e kufizojnë SMS-në në grup drejt numrave ndërkombëtarë — nëse dërgimi në grup dështon, përdor listën poshtë dhe dërgo <b>individualisht</b> anëtarëve më të afërt, ose me <b>WhatsApp</b> (falas mes shteteve, kur ke internet).<br>
+    <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">✉️ DËRGO SOS ME SMS (GRUP)</a>
+    <div id="listaAnetareve" style="margin-top:14px"></div>
     <div style="margin-top:10px">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
   </div>
 </div>
@@ -57,6 +70,9 @@
 <script>
 var params = new URLSearchParams(location.search);
 if (params.get('kodi')) document.getElementById('kodi').value = params.get('kodi');
+if (params.get('u') === '1') {
+  document.getElementById('status').innerHTML = '<span class="ok">✅ SOS u dërgua! Asambleja mori vendndodhjen tënde dhe do të veprojë menjëherë. Nëse je në rrezik të drejtpërdrejtë, telefono edhe numrin e urgjencës së vendit ku je (SHBA: 911, Europë: 112).</span>';
+}
 
 var ANETARET = {
   '001': '+355692716539', '002': '+19293488729', '003': '+17814286605',
@@ -67,59 +83,70 @@ var ANETARET = {
   '016': '+355688758918', '017': '+393204483632', '018': '+15083355230'
 };
 
-document.getElementById('smsBtn').addEventListener('click', function (e) {
-  e.preventDefault();
+function merrVendndodhjen(cb) {
+  if (!navigator.geolocation) { cb(''); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    cb('Vendndodhja: https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
+  }, function () { cb(''); }, { enableHighAccuracy: true, timeout: 8000 });
+}
+function tekstiSOS(extra) {
   var kodi = document.getElementById('kodi').value.trim() || '___';
   var msg = document.getElementById('mesazhi').value || '';
-  var marrsit = Object.keys(ANETARET).filter(function (k) { return k !== kodi; }).map(function (k) { return ANETARET[k]; }).join(',');
-  function go(extra) {
-    var body = 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ' + msg + ' ' + extra;
-    location.href = 'sms:' + marrsit + '?&body=' + encodeURIComponent(body);
-  }
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      go('Vendndodhja: https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
-    }, function () { go(''); }, { enableHighAccuracy: true, timeout: 8000 });
-  } else { go(''); }
+  return ('SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ' + msg + ' ' + (extra || '')).trim();
+}
+var eshteIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+document.getElementById('smsBtn').addEventListener('click', function (e) {
+  e.preventDefault();
+  var kodi = document.getElementById('kodi').value.trim();
+  var marrsit = Object.keys(ANETARET).filter(function (k) { return k !== kodi; }).map(function (k) { return ANETARET[k]; });
+  merrVendndodhjen(function (extra) {
+    var body = encodeURIComponent(tekstiSOS(extra));
+    if (eshteIOS) {
+      location.href = 'sms://open?addresses=' + marrsit.join(',') + '&body=' + body;
+    } else {
+      location.href = 'sms:' + marrsit.join(',') + '?body=' + body;
+    }
+  });
 });
+
+function ndertoListen() {
+  var kodi = document.getElementById('kodi').value.trim();
+  var box = document.getElementById('listaAnetareve');
+  box.innerHTML = '<div style="font-size:14px;color:#b9c2cc;margin-bottom:4px">Dërgo individualisht (prek një anëtar):</div>';
+  Object.keys(ANETARET).forEach(function (k) {
+    if (k === kodi) return;
+    var row = document.createElement('div');
+    row.className = 'mrow';
+    row.innerHTML = '<span class="mk">Anëtari ' + k + '</span><span></span>';
+    var aSms = document.createElement('a'); aSms.className = 'sms'; aSms.href = '#'; aSms.textContent = '✉️ SMS';
+    var aWa = document.createElement('a'); aWa.className = 'wa'; aWa.href = '#'; aWa.textContent = 'WhatsApp';
+    (function (num, a1, a2) {
+      a1.addEventListener('click', function (e) { e.preventDefault(); merrVendndodhjen(function (ex) { location.href = 'sms:' + num + (eshteIOS ? '&' : '?') + 'body=' + encodeURIComponent(tekstiSOS(ex)); }); });
+      a2.addEventListener('click', function (e) { e.preventDefault(); merrVendndodhjen(function (ex) { location.href = 'https://wa.me/' + num.replace('+', '') + '?text=' + encodeURIComponent(tekstiSOS(ex)); }); });
+    })(ANETARET[k], aSms, aWa);
+    row.querySelector('span:last-child').appendChild(aSms);
+    row.querySelector('span:last-child').appendChild(aWa);
+    box.appendChild(row);
+  });
+}
+ndertoListen();
+document.getElementById('kodi').addEventListener('change', ndertoListen);
 
 document.getElementById('sosBtn').addEventListener('click', function () {
   var kodi = document.getElementById('kodi').value.trim();
   var status = document.getElementById('status');
   var btn = this;
   if (!/^\d{3}$/.test(kodi)) { status.innerHTML = '<span class="err">Shkruaj kodin tënd të anëtarit me 3 shifra (p.sh. 005).</span>'; return; }
-  if (!navigator.geolocation) { status.innerHTML = '<span class="err">Pajisja jote nuk e mbështet ndarjen e vendndodhjes.</span>'; return; }
   btn.disabled = true; btn.textContent = 'Po merret vendndodhja…';
-  navigator.geolocation.getCurrentPosition(function (pos) {
-    var lat = pos.coords.latitude.toFixed(6), lon = pos.coords.longitude.toFixed(6);
-    var maps = 'https://maps.google.com/?q=' + lat + ',' + lon;
-    var now = new Date().toLocaleString('sq-AL');
+  document.getElementById('fSubject').value = 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë';
+  document.getElementById('fNext').value = 'https://adsh-tv.org/sos.html?u=1&kodi=' + kodi;
+  document.getElementById('fKoha').value = new Date().toLocaleString('sq-AL');
+  merrVendndodhjen(function (extra) {
+    if (extra) document.getElementById('fVendi').value = extra.replace('Vendndodhja: ', '');
     btn.textContent = 'Po dërgohet…';
-    fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë',
-        _template: 'table',
-        Kodi_i_anetarit: kodi,
-        Mesazhi: document.getElementById('mesazhi').value || '(pa mesazh)',
-        Telefoni: document.getElementById('telefoni').value || '(pa numër)',
-        Vendndodhja: maps,
-        Koha: now
-      })
-    }).then(function (r) {
-      if (r.ok) {
-        status.innerHTML = '<span class="ok">✅ SOS u dërgua! Asambleja mori vendndodhjen tënde dhe do të veprojë menjëherë. Nëse je në rrezik të drejtpërdrejtë, telefono edhe numrin e urgjencës së vendit ku je (SHBA: 911).</span>';
-        btn.textContent = '🆘 SOS U DËRGUA';
-      } else { throw new Error('send'); }
-    }).catch(function () {
-      status.innerHTML = '<span class="err">Dërgimi dështoi. Provo përsëri, ose ndaj vendndodhjen manualisht: </span><a href="' + maps + '" target="_blank">' + maps + '</a>';
-      btn.disabled = false; btn.textContent = '🆘 DËRGO SOS ME VENDNDODHJEN TIME';
-    });
-  }, function () {
-    status.innerHTML = '<span class="err">Vendndodhja nuk u mor. Lejo qasjen në vendndodhje në shfletuesin tënd dhe provo përsëri.</span>';
-    btn.disabled = false; btn.textContent = '🆘 DËRGO SOS ME VENDNDODHJEN TIME';
-  }, { enableHighAccuracy: true, timeout: 20000 });
+    document.getElementById('sosForm').submit();
+  });
 });
 </script>
 </body>
