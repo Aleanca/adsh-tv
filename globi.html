@@ -48,7 +48,7 @@
 <header>
   <div class="kick">Asambleja e Diasporës Shqiptare</div>
   <h1>🌍 Globi i Asamblesë</h1>
-  <p class="sub">Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale.</p>
+  <p class="sub">Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale. Fijet e arta i lidhin qytetet dhe shtetet me njëri-tjetrin, si telat e një harpe — rrjeti i Asamblesë i bashkon të gjithë.</p>
 </header>
 
 <div class="wrap">
@@ -154,6 +154,28 @@ function draw() {
     cx.beginPath();
     for (var la2 = -90; la2 <= 90; la2 += 4) { var q = proj(la2, lo2 - 180); if (q.z > 0) { if (la2 === -90) cx.moveTo(q.x, q.y); else cx.lineTo(q.x, q.y); } }
     cx.stroke();
+  }
+  // Fijet e harpës — harqe të arta që lidhin çdo qytet me çdo qytet tjetër
+  cx.lineWidth = 1;
+  for (var a = 0; a < pts.length; a++) {
+    for (var b = a + 1; b < pts.length; b++) {
+      var pa = proj(pts[a].lat, pts[a].lon), pb = proj(pts[b].lat, pts[b].lon);
+      if (pa.z <= 0.08 || pb.z <= 0.08) continue;
+      var mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2;
+      var dx = mx - CX, dy = my - CY, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      var dist = Math.sqrt((pa.x - pb.x) * (pa.x - pb.x) + (pa.y - pb.y) * (pa.y - pb.y));
+      var lift = dist * 0.22;
+      var qx = mx + dx / dl * lift, qy = my + dy / dl * lift;
+      cx.beginPath(); cx.moveTo(pa.x, pa.y); cx.quadraticCurveTo(qx, qy, pb.x, pb.y);
+      cx.strokeStyle = 'rgba(255,217,122,0.38)'; cx.stroke();
+      // puls drite që udhëton përgjatë fijes
+      var u = ((t / 2600 + (a * 7 + b * 13) % 10 / 10) % 1);
+      var iu = 1 - u;
+      var px = iu * iu * pa.x + 2 * iu * u * qx + u * u * pb.x;
+      var py = iu * iu * pa.y + 2 * iu * u * qy + u * u * pb.y;
+      cx.fillStyle = 'rgba(255,240,190,0.95)';
+      cx.beginPath(); cx.arc(px, py, 2.1, 0, 7); cx.fill();
+    }
   }
   pts.forEach(function (pt) {
     var p = proj(pt.lat, pt.lon);
