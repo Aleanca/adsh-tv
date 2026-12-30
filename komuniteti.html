@@ -226,9 +226,10 @@ html[data-lang="sq"] .lang-en{display:none!important}
       var msg=document.getElementById('appMsg');
       var data={};
       new FormData(af).forEach(function(v,k){ data[k]=v; });
-      data['_subject']='Aplikim Komuniteti — ADSH-TV';
+      data['subject']='Aplikim Komuniteti — ADSH-TV';
       data['Konfirmimi']='Konfirmoj se jam 18+ dhe pranoj rregullat e dhomes.';
-      fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+      data.access_key = '96241f33-8df7-4852-8537-92efce212538'; if (data._subject) { data.subject = data._subject; delete data._subject; } if (data['_subject']) { data.subject = data['_subject']; delete data['_subject']; } delete data._template; delete data._captcha;
+    fetch('https://api.web3forms.com/submit', {
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify(data)

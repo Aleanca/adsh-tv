@@ -135,7 +135,8 @@ f.addEventListener('submit', function (e) {
   e.preventDefault();
   var data = { _subject: 'Art e Kulturë — përvojë e re', _template: 'table' };
   new FormData(f).forEach(function (v, k) { data[k] = v; });
-  fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+  data.access_key = '96241f33-8df7-4852-8537-92efce212538'; if (data._subject) { data.subject = data._subject; delete data._subject; } if (data['_subject']) { data.subject = data['_subject']; delete data['_subject']; } delete data._template; delete data._captcha;
+    fetch('https://api.web3forms.com/submit', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(data)
   }).then(function () {
