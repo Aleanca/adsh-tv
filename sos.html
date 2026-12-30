@@ -38,11 +38,32 @@
 
   <button id="sosBtn">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
   <div id="status"></div>
+
+  <div class="privacy" style="text-align:left">
+    📵 <b>Pa internet?</b> SMS-ja punon vetëm me sinjal celular, pa internet. Prek butonin më poshtë dhe dërgoje SMS-në te numri i Asamblesë që ke në kontaktet e tua — shkruaj kodin tënd dhe ku je.<br>
+    <a id="smsBtn" href="#" style="display:inline-block;margin-top:10px;background:#d8b25c;color:#0d2b45;padding:11px 18px;border-radius:9px;font-weight:bold;text-decoration:none">✉️ DËRGO SOS ME SMS</a>
+    <div style="margin-top:10px">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
+  </div>
 </div>
 
 <script>
 var params = new URLSearchParams(location.search);
 if (params.get('kodi')) document.getElementById('kodi').value = params.get('kodi');
+
+document.getElementById('smsBtn').addEventListener('click', function (e) {
+  e.preventDefault();
+  var kodi = document.getElementById('kodi').value.trim() || '___';
+  var msg = document.getElementById('mesazhi').value || '';
+  function go(extra) {
+    var body = 'SOS ADSH — anëtari ' + kodi + ' kërkon ndihmë. ' + msg + ' ' + extra;
+    location.href = 'sms:?&body=' + encodeURIComponent(body);
+  }
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      go('Vendndodhja: https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
+    }, function () { go(''); }, { enableHighAccuracy: true, timeout: 8000 });
+  } else { go(''); }
+});
 
 document.getElementById('sosBtn').addEventListener('click', function () {
   var kodi = document.getElementById('kodi').value.trim();
