@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kanali i Kukullave — Televizioni i Fëmijëve, Vetëm Shqip, 24/7 | ADSH-TV</title>
+<title data-sq="Kanali i Kukullave — Televizioni i Fëmijëve, Vetëm Shqip, 24/7 | ADSH-TV" data-en="The Puppet Channel — Children's TV, Only in Albanian, 24/7 | ADSH-TV">Kanali i Kukullave — Televizioni i Fëmijëve, Vetëm Shqip, 24/7 | ADSH-TV</title>
 <meta name="description" content="Televizioni i fëmijëve shqiptarë: transmetim i vazhdueshëm 24/7, 365 ditë — kukulla, përralla dhe këngë shqip ORIGJINALE, jo të dubluara, nga prodhues shqiptarë.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADSH-TV">
@@ -48,14 +48,17 @@
   .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
   a { color: #ffd97a; }
+  .langsw { text-align: center; padding: 12px 16px 0; font-size: 15px; letter-spacing: .12em; }
+  .langsw a { color: #ffd97a; text-decoration: none; }
 </style>
 </head>
 <body>
+<div class="langsw"><a href="#" id="lgSQ" onclick="vendosGjuhen('sq');return false;">SQ</a> <span style="color:#7e8b99">|</span> <a href="#" id="lgEN" onclick="vendosGjuhen('en');return false;">EN</a></div>
 <header>
-  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>🧸 Kanali i Kukullave</h1>
-  <p class="sub">Televizioni i fëmijëve shqiptarë: transmetim i vazhdueshëm <strong>24 orë në ditë, 365 ditë të vitit</strong> — kukulla, përralla dhe këngë <strong>shqip origjinale, jo të dubluara</strong>, nga prodhues shqiptarë, që fëmijët e diasporës të rriten me gjuhën e të parëve.</p>
-  <div class="live">● LIVE — TRANSMETIM 24/7</div>
+  <div class="brand" data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare" data-en="ADSH-TV · Assembly of the Albanian Diaspora">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="🧸 Kanali i Kukullave" data-en="🧸 The Puppet Channel">🧸 Kanali i Kukullave</h1>
+  <p class="sub" data-sq="Televizioni i fëmijëve shqiptarë: transmetim i vazhdueshëm <strong>24 orë në ditë, 365 ditë të vitit</strong> — kukulla, përralla dhe këngë <strong>shqip origjinale, jo të dubluara</strong>, nga prodhues shqiptarë, që fëmijët e diasporës të rriten me gjuhën e të parëve." data-en="Albanian children's television: broadcasting continuously <strong>24 hours a day, 365 days a year</strong> — puppets, tales and songs in <strong>original Albanian, not dubbed</strong>, by Albanian producers, so that the children of the diaspora grow up with the language of their ancestors.">Televizioni i fëmijëve shqiptarë: transmetim i vazhdueshëm <strong>24 orë në ditë, 365 ditë të vitit</strong> — kukulla, përralla dhe këngë <strong>shqip origjinale, jo të dubluara</strong>, nga prodhues shqiptarë, që fëmijët e diasporës të rriten me gjuhën e të parëve.</p>
+  <div class="live" data-sq="● LIVE — TRANSMETIM 24/7" data-en="● LIVE — BROADCASTING 24/7">● LIVE — TRANSMETIM 24/7</div>
 </header>
 
 <div class="wrap">
@@ -63,10 +66,10 @@
   <div class="player" id="playerBox"><div id="ytplayer"></div></div>
 
   <div class="nowbar">
-    <div class="tani">📺 Tani në transmetim: <strong id="nowTitle">po ngarkohet…</strong> <span id="nowClock" style="color:#b9c4cf;font-size:13.5px"></span></div>
+    <div class="tani"><span data-sq="📺 Tani në transmetim:" data-en="📺 Now broadcasting:">📺 Tani në transmetim:</span> <strong id="nowTitle" data-sq="po ngarkohet…" data-en="loading…">po ngarkohet…</strong> <span id="nowClock" style="color:#b9c4cf;font-size:13.5px"></span></div>
     <div>
-      <button class="tvbtn" id="soundBtn" onclick="ndizZerin()">🔊 Ndiz zërin</button>
-      <button class="tvbtn alt" onclick="var b=document.getElementById('playerBox'); if(b.requestFullscreen){b.requestFullscreen();}">⛶ Ekran i plotë</button>
+      <button class="tvbtn" id="soundBtn" onclick="ndizZerin()" data-sq="🔊 Ndiz zërin" data-en="🔊 Turn sound on">🔊 Ndiz zërin</button>
+      <button class="tvbtn alt" onclick="var b=document.getElementById('playerBox'); if(b.requestFullscreen){b.requestFullscreen();}" data-sq="⛶ Ekran i plotë" data-en="⛶ Full screen">⛶ Ekran i plotë</button>
     </div>
     <div class="credit" id="nowCredit"></div>
   </div>
@@ -74,26 +77,26 @@
   <div class="grid" id="epg"></div>
 
   <div class="card">
-    <h2>ℹ️ Si funksionon kanali</h2>
-    <p>Programi ecën vetë sipas orës së ditës, si një televizion i vërtetë: çdo bllok ka orarin e vet dhe luajtësi kalon automatikisht nga njëri te tjetri, ditë e natë. Përmbajtja shfaqet përmes luajtësit zyrtar të YouTube dhe i përket prodhuesve të saj — emri i prodhuesit tregohet në çdo bllok. Prodhuesit e programit të sotëm: <strong>Planeti i Fëmijëve / Planeti TV</strong> (Prishtinë — prodhime origjinale për fëmijët e Kosovës, Shqipërisë e diasporës), <strong>Litika</strong>, <strong>Përralla Shqiptare</strong>, <strong>Arushi</strong>, <strong>Përralla për Fëmijë</strong> dhe <strong>Kukulla</strong> (Xhulio Vasiu). Nëse je prodhues dhe do që vepra jote të hiqet ose të shtohet në program, na shkruaj te kontakt@adsh-tv.org.</p>
+    <h2 data-sq="ℹ️ Si funksionon kanali" data-en="ℹ️ How the channel works">ℹ️ Si funksionon kanali</h2>
+    <p data-sq="Programi ecën vetë sipas orës së ditës, si një televizion i vërtetë: çdo bllok ka orarin e vet dhe luajtësi kalon automatikisht nga njëri te tjetri, ditë e natë. Përmbajtja shfaqet përmes luajtësit zyrtar të YouTube dhe i përket prodhuesve të saj — emri i prodhuesit tregohet në çdo bllok. Prodhuesit e programit të sotëm: <strong>Planeti i Fëmijëve / Planeti TV</strong> (Prishtinë — prodhime origjinale për fëmijët e Kosovës, Shqipërisë e diasporës), <strong>Litika</strong>, <strong>Përralla Shqiptare</strong>, <strong>Arushi</strong>, <strong>Përralla për Fëmijë</strong> dhe <strong>Kukulla</strong> (Xhulio Vasiu). Nëse je prodhues dhe do që vepra jote të hiqet ose të shtohet në program, na shkruaj te kontakt@adsh-tv.org." data-en="The program runs by itself according to the time of day, like a real television: each block has its own time slot and the player moves automatically from one to the next, day and night. The content is shown via the official YouTube player and belongs to its producers — the producer's name is shown in every block. The producers in today's program: <strong>Planeti i Fëmijëve / Planeti TV</strong> (Pristina — original productions for the children of Kosovo, Albania and the diaspora), <strong>Litika</strong>, <strong>Përralla Shqiptare</strong>, <strong>Arushi</strong>, <strong>Përralla për Fëmijë</strong> and <strong>Kukulla</strong> (Xhulio Vasiu). If you are a producer and want your work removed from or added to the program, write to us at kontakt@adsh-tv.org.">Programi ecën vetë sipas orës së ditës, si një televizion i vërtetë: çdo bllok ka orarin e vet dhe luajtësi kalon automatikisht nga njëri te tjetri, ditë e natë. Përmbajtja shfaqet përmes luajtësit zyrtar të YouTube dhe i përket prodhuesve të saj — emri i prodhuesit tregohet në çdo bllok. Prodhuesit e programit të sotëm: <strong>Planeti i Fëmijëve / Planeti TV</strong> (Prishtinë — prodhime origjinale për fëmijët e Kosovës, Shqipërisë e diasporës), <strong>Litika</strong>, <strong>Përralla Shqiptare</strong>, <strong>Arushi</strong>, <strong>Përralla për Fëmijë</strong> dhe <strong>Kukulla</strong> (Xhulio Vasiu). Nëse je prodhues dhe do që vepra jote të hiqet ose të shtohet në program, na shkruaj te kontakt@adsh-tv.org.</p>
   </div>
 
   <div class="card">
-    <h2>🎬 Ke një prodhim shqip origjinal për fëmijë?</h2>
-    <p>Kanali pranon vetëm prodhime origjinale në shqip: filma vizatimorë, seriale me kukulla, shfaqje teatri kukullash, përralla të animuara. Nëse je krijues, studio apo teatër kukullash dhe do që vepra jote të transmetohet këtu, na shkruaj — çdo prodhim shqyrtohet nga Asambleja para transmetimit.</p>
+    <h2 data-sq="🎬 Ke një prodhim shqip origjinal për fëmijë?" data-en="🎬 Do you have an original Albanian production for children?">🎬 Ke një prodhim shqip origjinal për fëmijë?</h2>
+    <p data-sq="Kanali pranon vetëm prodhime origjinale në shqip: filma vizatimorë, seriale me kukulla, shfaqje teatri kukullash, përralla të animuara. Nëse je krijues, studio apo teatër kukullash dhe do që vepra jote të transmetohet këtu, na shkruaj — çdo prodhim shqyrtohet nga Asambleja para transmetimit." data-en="The channel accepts only original productions in Albanian: cartoons, puppet series, puppet theatre shows, animated tales. If you are a creator, a studio or a puppet theatre and want your work broadcast here, write to us — every production is reviewed by the Assembly before broadcast.">Kanali pranon vetëm prodhime origjinale në shqip: filma vizatimorë, seriale me kukulla, shfaqje teatri kukullash, përralla të animuara. Nëse je krijues, studio apo teatër kukullash dhe do që vepra jote të transmetohet këtu, na shkruaj — çdo prodhim shqyrtohet nga Asambleja para transmetimit.</p>
     <form id="krijuesForm">
-      <label>Emri yt / studioja *</label>
+      <label data-sq="Emri yt / studioja *" data-en="Your name / studio *">Emri yt / studioja *</label>
       <input name="Emri" required>
-      <label>Email *</label>
+      <label data-sq="Email *" data-en="Email *">Email *</label>
       <input type="email" name="Email" required>
-      <label>Titulli i prodhimit *</label>
+      <label data-sq="Titulli i prodhimit *" data-en="Title of the production *">Titulli i prodhimit *</label>
       <input name="Titulli" required>
-      <label>Përshkrimi</label>
-      <textarea name="Pershkrimi" placeholder="Lloji (vizatimor / kukulla / teatër), numri i episodeve, kohëzgjatja, grupmosha…"></textarea>
-      <label>Link ku mund ta shohim (YouTube, Vimeo…)</label>
+      <label data-sq="Përshkrimi" data-en="Description">Përshkrimi</label>
+      <textarea name="Pershkrimi" placeholder="Lloji (vizatimor / kukulla / teatër), numri i episodeve, kohëzgjatja, grupmosha…" data-sq-ph="Lloji (vizatimor / kukulla / teatër), numri i episodeve, kohëzgjatja, grupmosha…" data-en-ph="Type (cartoon / puppets / theatre), number of episodes, duration, age group…"></textarea>
+      <label data-sq="Link ku mund ta shohim (YouTube, Vimeo…)" data-en="Link where we can watch it (YouTube, Vimeo…)">Link ku mund ta shohim (YouTube, Vimeo…)</label>
       <input name="Linku">
-      <button class="send" type="submit">📨 Dërgo prodhimin për shqyrtim</button>
-      <div class="ok" id="okKrijues">✅ U dërgua! Asambleja do ta shohë prodhimin dhe do t'ju kontaktojë. Faleminderit që krijoni në shqip për fëmijët tanë.</div>
+      <button class="send" type="submit" data-sq="📨 Dërgo prodhimin për shqyrtim" data-en="📨 Submit the production for review">📨 Dërgo prodhimin për shqyrtim</button>
+      <div class="ok" id="okKrijues" data-sq="✅ U dërgua! Asambleja do ta shohë prodhimin dhe do t'ju kontaktojë. Faleminderit që krijoni në shqip për fëmijët tanë." data-en="✅ Submitted! The Assembly will watch the production and contact you. Thank you for creating in Albanian for our children.">✅ U dërgua! Asambleja do ta shohë prodhimin dhe do t'ju kontaktojë. Faleminderit që krijoni në shqip për fëmijët tanë.</div>
     </form>
   </div>
 
@@ -103,24 +106,46 @@
     <a href="https://wa.me/?text=Kanali%20i%20Kukullave%20%E2%80%94%20TV%20p%C3%ABr%20F%C3%ABmij%C3%AB%2C%20Vet%C3%ABm%20Shqip%2024%2F7%20https%3A%2F%2Fadsh-tv.org%2Fkanali-kukulla.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Kanali%20i%20Kukullave%20%E2%80%94%20TV%20p%C3%ABr%20F%C3%ABmij%C3%AB%20Shqip%2024%2F7&url=https%3A%2F%2Fadsh-tv.org%2Fkanali-kukulla.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fkanali-kukulla.html&text=Kanali%20i%20Kukullave%20%E2%80%94%20TV%20p%C3%ABr%20F%C3%ABmij%C3%AB%20Shqip" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/kanali-kukulla.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/kanali-kukulla.html');}this.textContent='U kopjua! / Copied!';" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/gjuha-shqipe.html">Gjuha Shqipe</a></footer>
+<footer><span data-sq="ADSH-TV — Asambleja e Diasporës Shqiptare · " data-en="ADSH-TV — Assembly of the Albanian Diaspora · ">ADSH-TV — Asambleja e Diasporës Shqiptare · </span><a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/gjuha-shqipe.html" data-sq="Gjuha Shqipe" data-en="The Albanian Language">Gjuha Shqipe</a></footer>
 
 <script>
+var GJ = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function vendosGjuhen(g) {
+  GJ = g;
+  document.documentElement.lang = g;
+  document.querySelectorAll('[data-sq]').forEach(function (el) { el.innerHTML = g === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-sq'); });
+  document.querySelectorAll('[data-sq-ph]').forEach(function (el) { el.placeholder = g === 'en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-sq-ph'); });
+  document.getElementById('lgSQ').style.fontWeight = g === 'sq' ? 'bold' : 'normal';
+  document.getElementById('lgEN').style.fontWeight = g === 'en' ? 'bold' : 'normal';
+  document.getElementById('lgSQ').style.textDecoration = g === 'sq' ? 'underline' : 'none';
+  document.getElementById('lgEN').style.textDecoration = g === 'en' ? 'underline' : 'none';
+  if (typeof rifreskoGjuhen === 'function') rifreskoGjuhen();
+}
+vendosGjuhen(GJ);
+</script>
+<script>
 var PROGRAMI = [
-  { nga: 6,  deri: 8,  titulli: "🌅 Mëngjesi me Kukullat", desc: "Këngë zgjimi e mëngjesi dhe filma të animuar origjinalë për fillimin e ditës.", kush: "Planeti i Fëmijëve / Planeti TV (Prishtinë)", list: "UUQ1NtF-dLGwxeVOrta-tNUg" },
-  { nga: 8,  deri: 10, titulli: "🔤 Mësojmë Shqip", desc: "Shkronjat, numrat, ngjyrat dhe fjalët e para — duke luajtur.", kush: "Litika", list: "UUa1ZKUeIQS3BcyhzY0kqRgQ" },
-  { nga: 10, deri: 12, titulli: "📖 Ora e Përrallës", desc: "Përralla shqiptare të treguara në shqip: «Dheu është Flori», «E bija e Hënës dhe e Diellit» e të tjera.", kush: "Përralla Shqiptare", list: "UUXlzVn_uHIVPlR276UIso4g" },
-  { nga: 12, deri: 14, titulli: "🎵 Këngë për Fëmijë", desc: "Këngët origjinale të Planeti TV: kënga e alfabetit, kënga e planeteve, numërimi e këngë mësimore.", kush: "Planeti i Fëmijëve / Planeti TV (Prishtinë)", videos: ["qM1AX5998wI", "K9SmatHIRHc", "HoWvXnAyxtg", "5uFXfMIgPY8"] },
-  { nga: 14, deri: 16, titulli: "🎭 Teatri i Kukullave", desc: "Seriali me kukulla «Mullari Magjik» dhe «Anxhelo në Fshat» — prodhime origjinale në shqip.", kush: "Kukulla — Xhulio Vasiu", videos: ["fhb1mSTPPzQ", "6oACuIsu-gc"] },
-  { nga: 16, deri: 18, titulli: "🦊 Fabula dhe Përralla", desc: "Fabula e përralla klasike të treguara në shqip: Korbi dhe Dhelpra, Milingona dhe Karkaleci, Pjetri dhe Ujku.", kush: "Arushi | Bota Magjike e Fëmijëve", list: "UU8PmEIND_6xiJB0Thguo9tw" },
-  { nga: 18, deri: 20, titulli: "🎨 Këngë e Përralla të Mbrëmjes", desc: "Këngë shqipe për fëmijë dhe përralla të dashura të mbrëmjes.", kush: "Përralla për Fëmijë", list: "UU6RMnnWo7fIku9D6rGX3Q-g" },
-  { nga: 20, deri: 22, titulli: "🌙 Përralla për Gjumë", desc: "Tregime të qeta para gjumit, të treguara me zë të butë në shqip.", kush: "Përralla Shqiptare", list: "UUXlzVn_uHIVPlR276UIso4g" },
-  { nga: 22, deri: 30, titulli: "🌙 Nina Nana — Programi i Natës", desc: "Ninulla shqipe dhe përralla të qeta për natën e mirë, deri në mëngjes.", kush: "Arushi | Bota Magjike e Fëmijëve", list: "UU8PmEIND_6xiJB0Thguo9tw" }
+  { nga: 6,  deri: 8,  titulli: "🌅 Mëngjesi me Kukullat", titulliEn: "🌅 Morning with the Puppets", desc: "Këngë zgjimi e mëngjesi dhe filma të animuar origjinalë për fillimin e ditës.", descEn: "Wake-up and morning songs and original cartoons to start the day.", kush: "Planeti i Fëmijëve / Planeti TV (Prishtinë)", list: "UUQ1NtF-dLGwxeVOrta-tNUg" },
+  { nga: 8,  deri: 10, titulli: "🔤 Mësojmë Shqip", titulliEn: "🔤 Let's Learn Albanian", desc: "Shkronjat, numrat, ngjyrat dhe fjalët e para — duke luajtur.", descEn: "Letters, numbers, colours and first words — through play.", kush: "Litika", list: "UUa1ZKUeIQS3BcyhzY0kqRgQ" },
+  { nga: 10, deri: 12, titulli: "📖 Ora e Përrallës", titulliEn: "📖 Story Time", desc: "Përralla shqiptare të treguara në shqip: «Dheu është Flori», «E bija e Hënës dhe e Diellit» e të tjera.", descEn: "Albanian folk tales told in Albanian: 'The Earth Is Gold', 'The Daughter of the Moon and the Sun' and others.", kush: "Përralla Shqiptare", list: "UUXlzVn_uHIVPlR276UIso4g" },
+  { nga: 12, deri: 14, titulli: "🎵 Këngë për Fëmijë", titulliEn: "🎵 Songs for Children", desc: "Këngët origjinale të Planeti TV: kënga e alfabetit, kënga e planeteve, numërimi e këngë mësimore.", descEn: "Planeti TV's original songs: the alphabet song, the planets song, counting and learning songs.", kush: "Planeti i Fëmijëve / Planeti TV (Prishtinë)", videos: ["qM1AX5998wI", "K9SmatHIRHc", "HoWvXnAyxtg", "5uFXfMIgPY8"] },
+  { nga: 14, deri: 16, titulli: "🎭 Teatri i Kukullave", titulliEn: "🎭 The Puppet Theatre", desc: "Seriali me kukulla «Mullari Magjik» dhe «Anxhelo në Fshat» — prodhime origjinale në shqip.", descEn: "The puppet series 'Mullari Magjik' and 'Anxhelo në Fshat' — original productions in Albanian.", kush: "Kukulla — Xhulio Vasiu", videos: ["fhb1mSTPPzQ", "6oACuIsu-gc"] },
+  { nga: 16, deri: 18, titulli: "🦊 Fabula dhe Përralla", titulliEn: "🦊 Fables and Tales", desc: "Fabula e përralla klasike të treguara në shqip: Korbi dhe Dhelpra, Milingona dhe Karkaleci, Pjetri dhe Ujku.", descEn: "Classic fables and tales told in Albanian: The Crow and the Fox, The Ant and the Grasshopper, Peter and the Wolf.", kush: "Arushi | Bota Magjike e Fëmijëve", list: "UU8PmEIND_6xiJB0Thguo9tw" },
+  { nga: 18, deri: 20, titulli: "🎨 Këngë e Përralla të Mbrëmjes", titulliEn: "🎨 Evening Songs and Tales", desc: "Këngë shqipe për fëmijë dhe përralla të dashura të mbrëmjes.", descEn: "Albanian songs for children and beloved evening tales.", kush: "Përralla për Fëmijë", list: "UU6RMnnWo7fIku9D6rGX3Q-g" },
+  { nga: 20, deri: 22, titulli: "🌙 Përralla për Gjumë", titulliEn: "🌙 Bedtime Tales", desc: "Tregime të qeta para gjumit, të treguara me zë të butë në shqip.", descEn: "Calm stories before sleep, told in a gentle voice in Albanian.", kush: "Përralla Shqiptare", list: "UUXlzVn_uHIVPlR276UIso4g" },
+  { nga: 22, deri: 30, titulli: "🌙 Nina Nana — Programi i Natës", titulliEn: "🌙 Nina Nana — Night Program", desc: "Ninulla shqipe dhe përralla të qeta për natën e mirë, deri në mëngjes.", descEn: "Albanian lullabies and calm tales for a good night, until morning.", kush: "Arushi | Bota Magjike e Fëmijëve", list: "UU8PmEIND_6xiJB0Thguo9tw" }
 ];
+function titulliB(b) { return GJ === 'en' ? b.titulliEn : b.titulli; }
+function descB(b) { return GJ === 'en' ? b.descEn : b.desc; }
+function kreditiB(b) {
+  return GJ === 'en'
+    ? "Producer: " + b.kush + " · Content © the producers — shown via the official YouTube player."
+    : "Prodhuesi: " + b.kush + " · Përmbajtja © prodhuesit — shfaqet përmes luajtësit zyrtar të YouTube.";
+}
 function bllokuAktual() {
   var h = new Date().getHours();
   for (var i = 0; i < PROGRAMI.length; i++) {
@@ -132,28 +157,40 @@ function bllokuAktual() {
   return 0;
 }
 var idxAktual = -1, yt = null;
+function perditesoTitullin() {
+  if (idxAktual < 0) return;
+  var b = PROGRAMI[idxAktual];
+  document.getElementById('nowTitle').textContent = titulliB(b);
+  document.getElementById('nowCredit').textContent = kreditiB(b);
+  var blocks = document.querySelectorAll('#epg .block');
+  blocks.forEach(function (el, j) { el.classList.toggle('now', j === idxAktual); });
+}
 function ngarkoBllokun(i) {
   idxAktual = i;
-  var b = PROGRAMI[i];
-  document.getElementById('nowTitle').textContent = b.titulli;
-  document.getElementById('nowCredit').textContent = "Prodhuesi: " + b.kush + " · Përmbajtja © prodhuesit — shfaqet përmes luajtësit zyrtar të YouTube.";
-  var blocks = document.querySelectorAll('#epg .block');
-  blocks.forEach(function (el, j) { el.classList.toggle('now', j === i); });
+  perditesoTitullin();
   if (!yt) return;
+  var b = PROGRAMI[i];
   if (b.videos) { yt.loadPlaylist(b.videos); }
   else { yt.loadPlaylist({ list: b.list, listType: 'playlist' }); }
 }
 function ndizZerin() {
-  if (yt) { yt.unMute(); yt.setVolume(80); document.getElementById('soundBtn').textContent = '🔊 Zëri u ndez'; }
+  if (yt) { yt.unMute(); yt.setVolume(80); document.getElementById('soundBtn').textContent = GJ === 'en' ? '🔊 Sound is on' : '🔊 Zëri u ndez'; }
 }
 var epg = document.getElementById('epg');
-PROGRAMI.forEach(function (b) {
-  var ora = (b.nga % 24) + ":00 – " + (b.deri % 24) + ":00";
-  var d = document.createElement('div');
-  d.className = 'block';
-  d.innerHTML = '<div class="ora">' + ora + '</div><h3>' + b.titulli + '</h3><p>' + b.desc + '</p><p class="kush">' + b.kush + '</p>';
-  epg.appendChild(d);
-});
+function ndertoEPG() {
+  epg.innerHTML = '';
+  PROGRAMI.forEach(function (b) {
+    var ora = (b.nga % 24) + ":00 – " + (b.deri % 24) + ":00";
+    var d = document.createElement('div');
+    d.className = 'block';
+    d.innerHTML = '<div class="ora">' + ora + '</div><h3>' + titulliB(b) + '</h3><p>' + descB(b) + '</p><p class="kush">' + b.kush + '</p>';
+    epg.appendChild(d);
+  });
+  var blocks = document.querySelectorAll('#epg .block');
+  blocks.forEach(function (el, j) { el.classList.toggle('now', j === idxAktual); });
+}
+function rifreskoGjuhen() { ndertoEPG(); perditesoTitullin(); }
+ndertoEPG();
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
@@ -167,7 +204,9 @@ setInterval(function () {
   var i = bllokuAktual();
   if (i !== idxAktual) ngarkoBllokun(i);
   var d = new Date();
-  document.getElementById('nowClock').textContent = "· ora " + d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+  document.getElementById('nowClock').textContent = GJ === 'en'
+    ? "· " + d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})
+    : "· ora " + d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
 }, 20000);
 var f = document.getElementById('krijuesForm');
 f.addEventListener('submit', function (e) {
@@ -179,8 +218,8 @@ f.addEventListener('submit', function (e) {
     body: JSON.stringify(data)
   }).then(function () {
     document.getElementById('okKrijues').style.display = 'block';
-    f.querySelector('button').textContent = 'U dërgua ✓';
-  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+    f.querySelector('button').textContent = GJ === 'en' ? 'Sent ✓' : 'U dërgua ✓';
+  }).catch(function () { alert(GJ === 'en' ? 'The submission failed — please try again.' : 'Dërgimi nuk u krye — provo përsëri.'); });
 });
 </script>
 </body>
