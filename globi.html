@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Globi i Asamblesë — ADSH-TV</title>
+<title data-sq="Globi i Asamblesë — ADSH-TV" data-en="The Assembly Globe — ADSH-TV">Globi i Asamblesë — ADSH-TV</title>
 <meta name="description" content="Globi i Asamblesë së Diasporës Shqiptare: qytetet ku jetojnë anëtarët tanë, të ndezura si drita, me numrin e anëtarëve në çdo zonë. Kontaktet bëhen vetëm me trokitje në Asamble.">
 <meta property="og:title" content="Globi i Asamblesë — ADSH-TV">
 <meta property="og:description" content="Çdo anëtar, një dritë në glob. Shih ku jetojnë anëtarët e Asamblesë së Diasporës Shqiptare dhe trokit për kontakt në zonën tënde.">
@@ -42,13 +42,19 @@
   .share a { display: inline-block; margin: 3px 5px; padding: 9px 18px; border-radius: 9px; background: #0d2b45; border: 1px solid #33506e; color: #f5f1e6; text-decoration: none; font-size: 15px; }
   .share a:hover { border-color: #d8b25c; color: #ffd97a; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+  #langBar { position: fixed; top: 10px; right: 12px; z-index: 999; background: rgba(10,31,51,.92); border: 1px solid #d8b25c; border-radius: 20px; padding: 4px 10px; }
+  #langBar button { background: none; border: 0; color: #b9c2cc; font-size: 14px; font-weight: bold; cursor: pointer; padding: 2px 5px; width: auto; margin: 0; font-family: inherit; }
+  #langBar button:hover { background: none; color: #ffd97a; }
+  #langBar button.on { color: #ffd97a; text-decoration: underline; }
+  #langBar span { color: #7e8b99; font-size: 14px; }
 </style>
 </head>
 <body>
+<div id="langBar"><button type="button" id="btnSQ">SQ</button><span>|</span><button type="button" id="btnEN">EN</button></div>
 <header>
-  <div class="kick">Asambleja e Diasporës Shqiptare</div>
-  <h1>🌍 Globi i Asamblesë</h1>
-  <p class="sub">Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale. Fijet e arta i lidhin qytetet dhe shtetet me njëri-tjetrin, si telat e një harpe — rrjeti i Asamblesë i bashkon të gjithë.</p>
+  <div class="kick" data-sq="Asambleja e Diasporës Shqiptare" data-en="Assembly of the Albanian Diaspora">Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="🌍 Globi i Asamblesë" data-en="🌍 The Assembly Globe">🌍 Globi i Asamblesë</h1>
+  <p class="sub" data-sq="Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale. Fijet e arta i lidhin qytetet dhe shtetet me njëri-tjetrin, si telat e një harpe — rrjeti i Asamblesë i bashkon të gjithë." data-en="Every membership card issued lights a light in the city where the member lives. Here you can see where our members live and how many there are in each area — with no personal data at all. Golden threads connect the cities and countries to one another, like the strings of a harp — the Assembly's network brings everyone together.">Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale. Fijet e arta i lidhin qytetet dhe shtetet me njëri-tjetrin, si telat e një harpe — rrjeti i Asamblesë i bashkon të gjithë.</p>
 </header>
 
 <div class="wrap">
@@ -57,59 +63,59 @@
   </div>
 
   <div class="stats">
-    <div class="stat"><b>18</b><span>anëtarë me kartë</span></div>
-    <div class="stat"><b>7</b><span>zona në glob</span></div>
-    <div class="stat"><b>4</b><span>shtete</span></div>
+    <div class="stat"><b>18</b><span data-sq="anëtarë me kartë" data-en="members with a card">anëtarë me kartë</span></div>
+    <div class="stat"><b>7</b><span data-sq="zona në glob" data-en="areas on the globe">zona në glob</span></div>
+    <div class="stat"><b>4</b><span data-sq="shtete" data-en="countries">shtete</span></div>
   </div>
 
-  <h2>Anëtarët sipas zonës</h2>
+  <h2 data-sq="Anëtarët sipas zonës" data-en="Members by area">Anëtarët sipas zonës</h2>
   <table>
-    <tr><th>Zona</th><th class="n">Anëtarë</th></tr>
-    <tr><td><span class="dot"></span>New York, SHBA</td><td class="n">4</td></tr>
-    <tr><td><span class="dot"></span>Tiranë, Shqipëri</td><td class="n">4</td></tr>
-    <tr><td><span class="dot"></span>Massachusetts, SHBA</td><td class="n">3</td></tr>
-    <tr><td><span class="dot"></span>Dibër, Shqipëri</td><td class="n">1</td></tr>
-    <tr><td><span class="dot"></span>New Jersey, SHBA</td><td class="n">1</td></tr>
-    <tr><td><span class="dot"></span>Angli</td><td class="n">1</td></tr>
-    <tr><td><span class="dot"></span>Itali</td><td class="n">1</td></tr>
-    <tr><td><span class="dot"></span>SHBA (shteti në plotësim në regjistër)</td><td class="n">3</td></tr>
+    <tr><th data-sq="Zona" data-en="Area">Zona</th><th class="n" data-sq="Anëtarë" data-en="Members">Anëtarë</th></tr>
+    <tr><td><span class="dot"></span><span data-sq="New York, SHBA" data-en="New York, USA">New York, SHBA</span></td><td class="n">4</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="Tiranë, Shqipëri" data-en="Tirana, Albania">Tiranë, Shqipëri</span></td><td class="n">4</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="Massachusetts, SHBA" data-en="Massachusetts, USA">Massachusetts, SHBA</span></td><td class="n">3</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="Dibër, Shqipëri" data-en="Dibër, Albania">Dibër, Shqipëri</span></td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="New Jersey, SHBA" data-en="New Jersey, USA">New Jersey, SHBA</span></td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="Angli" data-en="England">Angli</span></td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="Itali" data-en="Italy">Itali</span></td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span><span data-sq="SHBA (shteti në plotësim në regjistër)" data-en="USA (state being completed in the register)">SHBA (shteti në plotësim në regjistër)</span></td><td class="n">3</td></tr>
   </table>
-  <p class="note">Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë.</p>
+  <p class="note" data-sq="Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë." data-en="The numbers come from the register of membership cards issued up to 30 December 2026 and are updated with every new card. The globe lights up the areas with a complete city/country in the register; members' names and contacts are never published.">Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë.</p>
 
-  <h2>🔔 Trokit në Asamble</h2>
-  <p class="note" style="margin-top:0">Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre.</p>
+  <h2 data-sq="🔔 Trokit në Asamble" data-en="🔔 Knock on the Assembly">🔔 Trokit në Asamble</h2>
+  <p class="note" style="margin-top:0" data-sq="Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre." data-en="Looking to get in touch with Albanians in one of these areas? Don't look for private contacts — knock on the Assembly. Fill in the form and the Assembly will forward your request to the members of that area; contact is made only with their consent.">Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre.</p>
   <form action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
     <input type="hidden" name="_subject" value="Trokitje ne Asamble — Globi (kerkese kontakti)">
     <input type="hidden" name="_template" value="table">
-    <label>Emri juaj</label>
+    <label data-sq="Emri juaj" data-en="Your name">Emri juaj</label>
     <input type="text" name="Emri" required>
-    <label>Email-i juaj</label>
+    <label data-sq="Email-i juaj" data-en="Your email">Email-i juaj</label>
     <input type="email" name="Email" required>
-    <label>Zona që kërkon</label>
+    <label data-sq="Zona që kërkon" data-en="The area you are looking for">Zona që kërkon</label>
     <select name="Zona" required>
-      <option value="">— Zgjidh zonën —</option>
-      <option>New York, SHBA</option>
-      <option>Tiranë, Shqipëri</option>
-      <option>Massachusetts, SHBA</option>
-      <option>Dibër, Shqipëri</option>
-      <option>New Jersey, SHBA</option>
-      <option>Angli</option>
-      <option>Itali</option>
-      <option>SHBA (tjetër)</option>
-      <option>Zonë tjetër (ende pa anëtarë)</option>
+      <option value="" data-sq="— Zgjidh zonën —" data-en="— Choose the area —">— Zgjidh zonën —</option>
+      <option data-sq="New York, SHBA" data-en="New York, USA">New York, SHBA</option>
+      <option data-sq="Tiranë, Shqipëri" data-en="Tirana, Albania">Tiranë, Shqipëri</option>
+      <option data-sq="Massachusetts, SHBA" data-en="Massachusetts, USA">Massachusetts, SHBA</option>
+      <option data-sq="Dibër, Shqipëri" data-en="Dibër, Albania">Dibër, Shqipëri</option>
+      <option data-sq="New Jersey, SHBA" data-en="New Jersey, USA">New Jersey, SHBA</option>
+      <option data-sq="Angli" data-en="England">Angli</option>
+      <option data-sq="Itali" data-en="Italy">Itali</option>
+      <option data-sq="SHBA (tjetër)" data-en="USA (other)">SHBA (tjetër)</option>
+      <option data-sq="Zonë tjetër (ende pa anëtarë)" data-en="Another area (no members yet)">Zonë tjetër (ende pa anëtarë)</option>
     </select>
-    <label>Mesazhi — për çfarë e kërkon kontaktin?</label>
+    <label data-sq="Mesazhi — për çfarë e kërkon kontaktin?" data-en="Message — what do you need the contact for?">Mesazhi — për çfarë e kërkon kontaktin?</label>
     <textarea name="Mesazhi" rows="4" required></textarea>
-    <button type="submit">Trokit në Asamble</button>
+    <button type="submit" data-sq="Trokit në Asamble" data-en="Knock on the Assembly">Trokit në Asamble</button>
   </form>
 
-  <div class="share"><span class="sh-label">SHPËRNDAJE:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20shih%20ku%20jetojn%C3%AB%20an%C3%ABtar%C3%ABt%20e%20Asambles%C3%ABs%C3%AB%20s%C3%AB%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20%C3%A7do%20an%C3%ABtar%2C%20nj%C3%AB%20drit%C3%AB%20n%C3%AB%20glob&url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html&text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a><a href="#" id="copyLink">Kopjo linkun</a></div>
+  <div class="share"><span class="sh-label" data-sq="SHPËRNDAJE:" data-en="SHARE:">SHPËRNDAJE:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20shih%20ku%20jetojn%C3%AB%20an%C3%ABtar%C3%ABt%20e%20Asambles%C3%ABs%C3%AB%20s%C3%AB%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20%C3%A7do%20an%C3%ABtar%2C%20nj%C3%AB%20drit%C3%AB%20n%C3%AB%20glob&url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html&text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a><a href="#" id="copyLink" data-sq="Kopjo linkun" data-en="Copy link">Kopjo linkun</a></div>
 <script>
 document.getElementById('copyLink').addEventListener('click', function (e) {
   e.preventDefault();
   var url = 'https://adsh-tv.org/globi.html';
   var a = this;
-  function done() { a.textContent = 'U kopjua ✓'; setTimeout(function () { a.textContent = 'Kopjo linkun'; }, 2000); }
+  function done() { a.textContent = (LANG === 'en' ? 'Copied ✓' : 'U kopjua ✓'); setTimeout(function () { a.textContent = (LANG === 'en' ? 'Copy link' : 'Kopjo linkun'); }, 2000); }
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); }
   else {
     var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta);
@@ -119,19 +125,36 @@ document.getElementById('copyLink').addEventListener('click', function (e) {
 });
 </script>
 
-  <a class="back" href="https://adsh-tv.org/">← Kthehu te faqja kryesore</a>
+  <a class="back" href="https://adsh-tv.org/" data-sq="← Kthehu te faqja kryesore" data-en="← Back to the home page">← Kthehu te faqja kryesore</a>
 </div>
-<footer>ADSH-TV · Asambleja e Diasporës Shqiptare · adsh-tv.org</footer>
+<footer data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare · adsh-tv.org" data-en="ADSH-TV · Assembly of the Albanian Diaspora · adsh-tv.org">ADSH-TV · Asambleja e Diasporës Shqiptare · adsh-tv.org</footer>
 
 <script>
+var LANG = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = (l === 'en' ? 'en' : 'sq');
+  var els = document.querySelectorAll('[data-sq]');
+  for (var i = 0; i < els.length; i++) { els[i].innerHTML = els[i].getAttribute('data-' + l); }
+  var phs = document.querySelectorAll('[data-sq-ph]');
+  for (var j = 0; j < phs.length; j++) { phs[j].placeholder = phs[j].getAttribute('data-' + l + '-ph'); }
+  var bs = document.getElementById('btnSQ'), be = document.getElementById('btnEN');
+  if (bs && be) { bs.className = (l === 'sq' ? 'on' : ''); be.className = (l === 'en' ? 'on' : ''); }
+  if (typeof window.onLangApplied === 'function') { window.onLangApplied(); }
+}
+document.getElementById('btnSQ').addEventListener('click', function () { applyLang('sq'); });
+document.getElementById('btnEN').addEventListener('click', function () { applyLang('en'); });
+applyLang(LANG);
+</script>
+<script>
 var pts = [
-  { name: "New York, SHBA", lat: 40.71, lon: -74.00, n: 4 },
-  { name: "Massachusetts, SHBA", lat: 42.30, lon: -71.80, n: 3 },
-  { name: "New Jersey, SHBA", lat: 40.20, lon: -74.70, n: 1 },
-  { name: "Tiranë, Shqipëri", lat: 41.33, lon: 19.83, n: 4 },
-  { name: "Dibër, Shqipëri", lat: 41.68, lon: 20.43, n: 1 },
-  { name: "Angli (UK)", lat: 51.50, lon: -0.13, n: 1 },
-  { name: "Itali", lat: 41.90, lon: 12.50, n: 1 }
+  { name: "New York, SHBA", nameEn: "New York, USA", lat: 40.71, lon: -74.00, n: 4 },
+  { name: "Massachusetts, SHBA", nameEn: "Massachusetts, USA", lat: 42.30, lon: -71.80, n: 3 },
+  { name: "New Jersey, SHBA", nameEn: "New Jersey, USA", lat: 40.20, lon: -74.70, n: 1 },
+  { name: "Tiranë, Shqipëri", nameEn: "Tirana, Albania", lat: 41.33, lon: 19.83, n: 4 },
+  { name: "Dibër, Shqipëri", nameEn: "Dibër, Albania", lat: 41.68, lon: 20.43, n: 1 },
+  { name: "Angli (UK)", nameEn: "England (UK)", lat: 51.50, lon: -0.13, n: 1 },
+  { name: "Itali", nameEn: "Italy", lat: 41.90, lon: 12.50, n: 1 }
 ];
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
 var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
@@ -187,7 +210,7 @@ function draw() {
     cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, r * 2.6, 0, 7); cx.fill();
     cx.fillStyle = '#ffd97a'; cx.beginPath(); cx.arc(p.x, p.y, Math.max(3, r * 0.55), 0, 7); cx.fill();
     if (p.z > 0.35) {
-      var label = pt.name + ' · ' + pt.n;
+      var label = (LANG === 'en' ? pt.nameEn : pt.name) + ' · ' + pt.n;
       cx.font = 'bold 16px Georgia';
       var tw = cx.measureText(label).width;
       var lx = Math.min(p.x + r + 7, W - tw - 14), ly = p.y + 5;
