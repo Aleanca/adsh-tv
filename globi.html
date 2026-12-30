@@ -125,12 +125,12 @@ document.getElementById('copyLink').addEventListener('click', function (e) {
 
 <script>
 var pts = [
-  { name: "New York", lat: 40.71, lon: -74.00, n: 4 },
-  { name: "Massachusetts", lat: 42.30, lon: -71.80, n: 3 },
-  { name: "New Jersey", lat: 40.20, lon: -74.70, n: 1 },
-  { name: "Tiranë", lat: 41.33, lon: 19.83, n: 4 },
-  { name: "Dibër", lat: 41.68, lon: 20.43, n: 1 },
-  { name: "Angli", lat: 51.50, lon: -0.13, n: 1 },
+  { name: "New York, SHBA", lat: 40.71, lon: -74.00, n: 4 },
+  { name: "Massachusetts, SHBA", lat: 42.30, lon: -71.80, n: 3 },
+  { name: "New Jersey, SHBA", lat: 40.20, lon: -74.70, n: 1 },
+  { name: "Tiranë, Shqipëri", lat: 41.33, lon: 19.83, n: 4 },
+  { name: "Dibër, Shqipëri", lat: 41.68, lon: 20.43, n: 1 },
+  { name: "Angli (UK)", lat: 51.50, lon: -0.13, n: 1 },
   { name: "Itali", lat: 41.90, lon: 12.50, n: 1 }
 ];
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
@@ -186,7 +186,18 @@ function draw() {
     g.addColorStop(0, 'rgba(255,217,122,0.85)'); g.addColorStop(1, 'rgba(255,217,122,0)');
     cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, r * 2.6, 0, 7); cx.fill();
     cx.fillStyle = '#ffd97a'; cx.beginPath(); cx.arc(p.x, p.y, Math.max(3, r * 0.55), 0, 7); cx.fill();
-    cx.fillStyle = '#f5f1e6'; cx.font = 'bold 13px Georgia'; cx.fillText(pt.name + ' · ' + pt.n, p.x + r + 5, p.y + 4);
+    if (p.z > 0.35) {
+      var label = pt.name + ' · ' + pt.n;
+      cx.font = 'bold 16px Georgia';
+      var tw = cx.measureText(label).width;
+      var lx = Math.min(p.x + r + 7, W - tw - 14), ly = p.y + 5;
+      cx.fillStyle = 'rgba(6,20,36,0.72)';
+      cx.fillRect(lx - 5, ly - 15, tw + 10, 21);
+      cx.strokeStyle = 'rgba(216,178,92,0.55)'; cx.lineWidth = 1;
+      cx.strokeRect(lx - 5, ly - 15, tw + 10, 21);
+      cx.fillStyle = '#fff3cf';
+      cx.fillText(label, lx, ly);
+    }
   });
   rot += 0.0016; t += 16;
   requestAnimationFrame(draw);
