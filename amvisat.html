@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amvisat — Ditari i Ditës dhe Gatimet e Familjes | ADSH-TV</title>
+<meta name="description" content="Amvisat në shtëpi ndajnë me gjithë webin si e kalojnë ditën dhe çfarë gatimesh gatuajnë për familjen atë ditë — me histori dhe video.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADSH-TV">
+<meta property="og:title" content="Amvisat — Ditari i Ditës dhe Gatimet e Familjes">
+<meta property="og:description" content="Dita e amvisës dhe gatimi i ditës për familjen — ndaje historinë tënde me video.">
+<meta property="og:url" content="https://adsh-tv.org/amvisat.html">
+<meta name="twitter:card" content="summary">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #0a1f33; color: #f5f1e6; }
+  header { text-align: center; padding: 34px 16px 6px; }
+  header .brand { color: #d8b25c; letter-spacing: .35em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: 34px; margin: 10px 0 6px; color: #fff; }
+  .sub { color: #e8e2d2; font-size: 16.5px; max-width: 700px; margin: 0 auto; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 10px 16px 40px; }
+  .card { background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
+  .card h2 { color: #ffd97a; font-size: 21px; margin: 0 0 8px; }
+  .card p { line-height: 1.6; color: #e8e2d2; margin: 6px 0; font-size: 15.5px; }
+  form label { display: block; margin: 14px 0 5px; font-weight: bold; color: #ffd97a; font-size: 15px; }
+  form input, form textarea { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid #3c5a76; background: #0a1f33; color: #f5f1e6; font-size: 16px; font-family: inherit; }
+  form textarea { min-height: 100px; }
+  button { margin-top: 16px; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; cursor: pointer; width: 100%; }
+  .ok { display: none; background: #14532d; border: 1px solid #4ade80; color: #eafff1; border-radius: 10px; padding: 14px 16px; margin-top: 16px; line-height: 1.55; }
+  .share { margin-top: 30px; background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 16px 20px; text-align: center; }
+  .share a, .share button { display: inline-block; margin: 4px; padding: 9px 15px; border-radius: 8px; border: 1px solid #d8b25c; background: #0d2b45; color: #f5f1e6; text-decoration: none; font-size: 15px; cursor: pointer; }
+  .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
+  footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+  a { color: #ffd97a; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1>🏡 Amvisat — Ditari i Ditës</h1>
+  <p class="sub">Zemra e shtëpisë është amvisa. Këtu çdo amvisë ndan me gjithë webin si e kaloi ditën dhe çfarë gatimi gatoi atë ditë për familjen — me histori dhe me video, ashtu siç ndodh në shtëpitë shqiptare kudo në botë.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>📖 Ndaj ditën tënde</h2>
+    <p>Na trego ditën tënde: si nisi, çfarë bëre, dhe mbi të gjitha — çfarë gatove sot për familjen. Nëse ke filmuar gatimin ose ditën, na dërgo linkun e videos (YouTube, TikTok, Facebook) — ose dërgoje videon me email te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a> me të njëjtin titull. Pas shqyrtimit, ditari yt del në galerinë e kësaj faqeje me emrin tënd.</p>
+    <form id="amvisaForm">
+      <label>Emri yt *</label>
+      <input name="Emri" required>
+      <label>Email *</label>
+      <input type="email" name="Email" required>
+      <label>Ku jeton (qytet, shtet)</label>
+      <input name="Vendbanimi">
+      <label>Si e kalove ditën? *</label>
+      <textarea name="Dita" required placeholder="Nga mëngjesi te darka: pazari, fëmijët, puna e shtëpisë, një vizitë, një gëzim i ditës…"></textarea>
+      <label>Çfarë gatove sot për familjen? *</label>
+      <input name="Gatimi" required placeholder="p.sh. Tavë kosi, byrek me spinaq, fasule me pastërma…">
+      <label>Receta me pak fjalë</label>
+      <textarea name="Receta" placeholder="Përbërësit kryesorë dhe mënyra e gatimit, që edhe amvisat e tjera ta provojnë."></textarea>
+      <label>Linku i videos (nëse ke filmuar)</label>
+      <input name="Video" placeholder="YouTube / TikTok / Facebook…">
+      <button type="submit">📨 Dërgo ditarin e ditës</button>
+      <div class="ok" id="okAmvisa">✅ Ditari u dërgua! Pas shqyrtimit, dita dhe gatimi yt dalin në galerinë e amvisave. Faleminderit që e ndan shtëpinë tënde me ne.</div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>🍲 Ditarët e amvisave</h2>
+    <p>Galeria po ndërtohet: ditët dhe gatimet e para të amvisave shqiptare në botë — me recetat dhe videot e tyre — do të dalin këtu. Bëhu ndër të parat duke ndarë ditën tënde më lart.</p>
+  </div>
+
+  <div class="share">
+    <div style="font-weight:bold;margin-bottom:8px">Shpërndaje / Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/?text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes%20https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes&url=https%3A%2F%2Fadsh-tv.org%2Famvisat.html" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Famvisat.html&text=Amvisat%20%E2%80%94%20Ditari%20i%20Dit%C3%ABs%20dhe%20Gatimet%20e%20Familjes" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/amvisat.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+  </div>
+
+</div>
+<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/arte-kultura.html">Art, Kulturë e Tradita</a> · <a href="https://adsh-tv.org/artizanale.html">Punime Artizanale</a></footer>
+
+<script>
+var f = document.getElementById('amvisaForm');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = { _subject: 'Amvisat — ditar i ri dite', _template: 'table' };
+  new FormData(f).forEach(function (v, k) { data[k] = v; });
+  fetch('https://formsubmit.co/ajax/rproperty425@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function () {
+    document.getElementById('okAmvisa').style.display = 'block';
+    f.querySelector('button').textContent = 'U dërgua ✓';
+  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+});
+</script>
+</body>
+</html>
