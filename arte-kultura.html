@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Art, Kulturë e Tradita — ADSH-TV</title>
+<title data-sq="Art, Kulturë e Tradita — ADSH-TV" data-en="Art, Culture and Traditions — ADSH-TV">Art, Kulturë e Tradita — ADSH-TV</title>
 <meta name="description" content="Arti, kultura, traditat, doket e zakonet shqiptare: njerëz nga gjithë diaspora ndajnë përvojat e tyre me të gjithë ata që hyjnë në web për t'i parë.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADSH-TV">
@@ -33,65 +33,71 @@
   .share button { background: #d8b25c; color: #0d2b45; font-weight: bold; }
   footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
   a { color: #ffd97a; }
+  #langBar { position: fixed; top: 10px; right: 12px; z-index: 999; background: rgba(10,31,51,.92); border: 1px solid #d8b25c; border-radius: 20px; padding: 4px 10px; }
+  #langBar button { background: none; border: 0; color: #b9c2cc; font-size: 14px; font-weight: bold; cursor: pointer; padding: 2px 5px; width: auto; margin: 0; font-family: inherit; }
+  #langBar button:hover { background: none; color: #ffd97a; }
+  #langBar button.on { color: #ffd97a; text-decoration: underline; }
+  #langBar span { color: #7e8b99; font-size: 14px; }
 </style>
 </head>
 <body>
+<div id="langBar"><button type="button" id="btnSQ">SQ</button><span>|</span><button type="button" id="btnEN">EN</button></div>
 <header>
-  <div class="brand">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
-  <h1>🎭 Art, Kulturë e Tradita</h1>
-  <p class="sub">Arti, kultura, traditat, doket e zakonet tona — mbajtur gjallë nga vetë njerëzit. Këtu çdo shqiptar, kudo në botë, ndan përvojën e tij me të gjithë ata që hyjnë në web për ta parë: një këngë e vjetër, një veshje kombëtare, një zakon dasme, një recetë e gjyshes, një punim me dorë.</p>
+  <div class="brand" data-sq="ADSH-TV · Asambleja e Diasporës Shqiptare" data-en="ADSH-TV · Assembly of the Albanian Diaspora">ADSH-TV · Asambleja e Diasporës Shqiptare</div>
+  <h1 data-sq="🎭 Art, Kulturë e Tradita" data-en="🎭 Art, Culture and Traditions">🎭 Art, Kulturë e Tradita</h1>
+  <p class="sub" data-sq="Arti, kultura, traditat, doket e zakonet tona — mbajtur gjallë nga vetë njerëzit. Këtu çdo shqiptar, kudo në botë, ndan përvojën e tij me të gjithë ata që hyjnë në web për ta parë: një këngë e vjetër, një veshje kombëtare, një zakon dasme, një recetë e gjyshes, një punim me dorë." data-en="Our art, culture, traditions, customs and habits — kept alive by the people themselves. Here every Albanian, anywhere in the world, shares their experience with everyone who comes to the web to see it: an old song, a national costume, a wedding custom, a grandmother's recipe, a handmade work.">Arti, kultura, traditat, doket e zakonet tona — mbajtur gjallë nga vetë njerëzit. Këtu çdo shqiptar, kudo në botë, ndan përvojën e tij me të gjithë ata që hyjnë në web për ta parë: një këngë e vjetër, një veshje kombëtare, një zakon dasme, një recetë e gjyshes, një punim me dorë.</p>
 </header>
 
 <div class="wrap">
 
   <div class="cols">
     <div class="card">
-      <h2>🎨 Arti</h2>
-      <p>Pikturë, skulpturë, fotografi, muzikë, punime me dorë — artistë shqiptarë në diasporë ndajnë krijimet dhe rrugën e tyre.</p>
+      <h2 data-sq="🎨 Arti" data-en="🎨 Art">🎨 Arti</h2>
+      <p data-sq="Pikturë, skulpturë, fotografi, muzikë, punime me dorë — artistë shqiptarë në diasporë ndajnë krijimet dhe rrugën e tyre." data-en="Painting, sculpture, photography, music, handmade works — Albanian artists in the diaspora share their creations and their journey.">Pikturë, skulpturë, fotografi, muzikë, punime me dorë — artistë shqiptarë në diasporë ndajnë krijimet dhe rrugën e tyre.</p>
     </div>
     <div class="card">
-      <h2>🏛️ Kultura</h2>
-      <p>Letërsi, teatër, film, histori — përvoja dhe tregime që e mbajnë kulturën shqiptare të gjallë larg atdheut.</p>
+      <h2 data-sq="🏛️ Kultura" data-en="🏛️ Culture">🏛️ Kultura</h2>
+      <p data-sq="Letërsi, teatër, film, histori — përvoja dhe tregime që e mbajnë kulturën shqiptare të gjallë larg atdheut." data-en="Literature, theatre, film, history — experiences and stories that keep Albanian culture alive far from the homeland.">Letërsi, teatër, film, histori — përvoja dhe tregime që e mbajnë kulturën shqiptare të gjallë larg atdheut.</p>
     </div>
     <div class="card">
-      <h2>🧶 Traditat, doket e zakonet</h2>
-      <p>Dasmat, festat, veshjet kombëtare, gatimet tradicionale, mikpritja dhe besa — zakonet që na dallojnë, të treguara nga ata që i jetojnë ende.</p>
+      <h2 data-sq="🧶 Traditat, doket e zakonet" data-en="🧶 Traditions, customs and habits">🧶 Traditat, doket e zakonet</h2>
+      <p data-sq="Dasmat, festat, veshjet kombëtare, gatimet tradicionale, mikpritja dhe besa — zakonet që na dallojnë, të treguara nga ata që i jetojnë ende." data-en="Weddings, celebrations, national costumes, traditional dishes, hospitality and besa — the customs that set us apart, told by those who still live them.">Dasmat, festat, veshjet kombëtare, gatimet tradicionale, mikpritja dhe besa — zakonet që na dallojnë, të treguara nga ata që i jetojnë ende.</p>
     </div>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>✍️ Ndaj përvojën tënde</h2>
-    <p>Tregoje përvojën tënde — të gjithë ata që hyjnë në web do ta shohin. Përvojat e përzgjedhura publikohen këtu me emrin tënd, pas shqyrtimit nga Asambleja. Foto për përvojën tënde mund t'i dërgosh edhe me email te <a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a>, me të njëjtin titull.</p>
+    <h2 data-sq="✍️ Ndaj përvojën tënde" data-en="✍️ Share your experience">✍️ Ndaj përvojën tënde</h2>
+    <p><span data-sq="Tregoje përvojën tënde — të gjithë ata që hyjnë në web do ta shohin. Përvojat e përzgjedhura publikohen këtu me emrin tënd, pas shqyrtimit nga Asambleja. Foto për përvojën tënde mund t'i dërgosh edhe me email te " data-en="Tell your experience — everyone who visits the web will see it. Selected experiences are published here under your name, after review by the Assembly. You can also send photos for your experience by email to ">Tregoje përvojën tënde — të gjithë ata që hyjnë në web do ta shohin. Përvojat e përzgjedhura publikohen këtu me emrin tënd, pas shqyrtimit nga Asambleja. Foto për përvojën tënde mund t'i dërgosh edhe me email te </span><a href="mailto:kontakt@adsh-tv.org">kontakt@adsh-tv.org</a><span data-sq=", me të njëjtin titull." data-en=", with the same title.">, me të njëjtin titull.</span></p>
     <form id="pervojaForm">
-      <label>Emri yt *</label>
+      <label data-sq="Emri yt *" data-en="Your name *">Emri yt *</label>
       <input name="Emri" required>
       <label>Email *</label>
       <input type="email" name="Email" required>
-      <label>Ku jeton (qytet, shtet)</label>
+      <label data-sq="Ku jeton (qytet, shtet)" data-en="Where you live (city, country)">Ku jeton (qytet, shtet)</label>
       <input name="Vendbanimi">
-      <label>Kategoria *</label>
+      <label data-sq="Kategoria *" data-en="Category *">Kategoria *</label>
       <select name="Kategoria">
-        <option>Art</option>
-        <option>Kulturë</option>
-        <option>Tradita</option>
-        <option>Doke e zakone</option>
-        <option>Gatim tradicional</option>
-        <option>Veshje kombëtare</option>
-        <option>Punime me dorë</option>
-        <option>Tjetër</option>
+        <option data-sq="Art" data-en="Art">Art</option>
+        <option data-sq="Kulturë" data-en="Culture">Kulturë</option>
+        <option data-sq="Tradita" data-en="Tradition">Tradita</option>
+        <option data-sq="Doke e zakone" data-en="Customs and habits">Doke e zakone</option>
+        <option data-sq="Gatim tradicional" data-en="Traditional cooking">Gatim tradicional</option>
+        <option data-sq="Veshje kombëtare" data-en="National costume">Veshje kombëtare</option>
+        <option data-sq="Punime me dorë" data-en="Handmade works">Punime me dorë</option>
+        <option data-sq="Tjetër" data-en="Other">Tjetër</option>
       </select>
-      <label>Titulli i përvojës *</label>
+      <label data-sq="Titulli i përvojës *" data-en="Title of the experience *">Titulli i përvojës *</label>
       <input name="Titulli" required>
-      <label>Përvoja jote *</label>
-      <textarea name="Perova" required placeholder="Tregoje me fjalët e tua: çfarë bën, nga e ke mësuar, pse është e rëndësishme për ty…"></textarea>
-      <button type="submit">📨 Dërgo përvojën</button>
-      <div class="ok" id="okPerova">✅ Përvoja u dërgua! Faleminderit që e ndan me të gjithë — pas shqyrtimit, ajo do të dalë këtu me emrin tënd.</div>
+      <label data-sq="Përvoja jote *" data-en="Your experience *">Përvoja jote *</label>
+      <textarea name="Perova" required placeholder="Tregoje me fjalët e tua: çfarë bën, nga e ke mësuar, pse është e rëndësishme për ty…" data-sq-ph="Tregoje me fjalët e tua: çfarë bën, nga e ke mësuar, pse është e rëndësishme për ty…" data-en-ph="Tell it in your own words: what you do, where you learned it, why it is important to you…"></textarea>
+      <button type="submit" data-sq="📨 Dërgo përvojën" data-en="📨 Send the experience">📨 Dërgo përvojën</button>
+      <div class="ok" id="okPerova" data-sq="✅ Përvoja u dërgua! Faleminderit që e ndan me të gjithë — pas shqyrtimit, ajo do të dalë këtu me emrin tënd." data-en="✅ Experience sent! Thank you for sharing it with everyone — after review, it will appear here under your name.">✅ Përvoja u dërgua! Faleminderit që e ndan me të gjithë — pas shqyrtimit, ajo do të dalë këtu me emrin tënd.</div>
     </form>
   </div>
 
   <div class="card" style="margin-top:22px">
-    <h2>📖 Përvojat e ndara</h2>
-    <p>Kjo hapësirë po mbushet: përvojat e para nga diaspora do të dalin këtu — art, kulturë, tradita, doke e zakone, të treguara nga vetë njerëzit. Ndaje tënden me formularin më lart dhe bëhu ndër të parët.</p>
+    <h2 data-sq="📖 Përvojat e ndara" data-en="📖 Shared experiences">📖 Përvojat e ndara</h2>
+    <p data-sq="Kjo hapësirë po mbushet: përvojat e para nga diaspora do të dalin këtu — art, kulturë, tradita, doke e zakone, të treguara nga vetë njerëzit. Ndaje tënden me formularin më lart dhe bëhu ndër të parët." data-en="This space is filling up: the first experiences from the diaspora will appear here — art, culture, traditions, customs and habits, told by the people themselves. Share yours with the form above and be among the first.">Kjo hapësirë po mbushet: përvojat e para nga diaspora do të dalin këtu — art, kulturë, tradita, doke e zakone, të treguara nga vetë njerëzit. Ndaje tënden me formularin më lart dhe bëhu ndër të parët.</p>
   </div>
 
   <div class="share">
@@ -100,12 +106,29 @@
     <a href="https://wa.me/?text=Art%2C%20Kultur%C3%AB%20e%20Tradita%20%E2%80%94%20ADSH-TV%20https%3A%2F%2Fadsh-tv.org%2Farte-kultura.html" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://twitter.com/intent/tweet?text=Art%2C%20Kultur%C3%AB%20e%20Tradita%20%E2%80%94%20ADSH-TV&url=https%3A%2F%2Fadsh-tv.org%2Farte-kultura.html" target="_blank" rel="noopener">X</a>
     <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Farte-kultura.html&text=Art%2C%20Kultur%C3%AB%20e%20Tradita%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a>
-    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/arte-kultura.html');}this.textContent='U kopjua! / Copied!';">🔗 Kopjo linkun</button>
+    <button type="button" onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://adsh-tv.org/arte-kultura.html');}this.textContent='U kopjua! / Copied!';" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
   </div>
 
 </div>
-<footer>ADSH-TV — Asambleja e Diasporës Shqiptare · <a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/gjuha-shqipe.html">Gjuha Shqipe</a> · <a href="https://adsh-tv.org/globi.html">Globi i Asamblesë</a></footer>
+<footer><span data-sq="ADSH-TV — Asambleja e Diasporës Shqiptare · " data-en="ADSH-TV — Assembly of the Albanian Diaspora · ">ADSH-TV — Asambleja e Diasporës Shqiptare · </span><a href="https://adsh-tv.org/">adsh-tv.org</a> · <a href="https://adsh-tv.org/gjuha-shqipe.html" data-sq="Gjuha Shqipe" data-en="The Albanian Language">Gjuha Shqipe</a> · <a href="https://adsh-tv.org/globi.html" data-sq="Globi i Asamblesë" data-en="The Assembly Globe">Globi i Asamblesë</a></footer>
 
+<script>
+var LANG = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = (l === 'en' ? 'en' : 'sq');
+  var els = document.querySelectorAll('[data-sq]');
+  for (var i = 0; i < els.length; i++) { els[i].innerHTML = els[i].getAttribute('data-' + l); }
+  var phs = document.querySelectorAll('[data-sq-ph]');
+  for (var j = 0; j < phs.length; j++) { phs[j].placeholder = phs[j].getAttribute('data-' + l + '-ph'); }
+  var bs = document.getElementById('btnSQ'), be = document.getElementById('btnEN');
+  if (bs && be) { bs.className = (l === 'sq' ? 'on' : ''); be.className = (l === 'en' ? 'on' : ''); }
+  if (typeof window.onLangApplied === 'function') { window.onLangApplied(); }
+}
+document.getElementById('btnSQ').addEventListener('click', function () { applyLang('sq'); });
+document.getElementById('btnEN').addEventListener('click', function () { applyLang('en'); });
+applyLang(LANG);
+</script>
 <script>
 var f = document.getElementById('pervojaForm');
 f.addEventListener('submit', function (e) {
@@ -117,8 +140,8 @@ f.addEventListener('submit', function (e) {
     body: JSON.stringify(data)
   }).then(function () {
     document.getElementById('okPerova').style.display = 'block';
-    f.querySelector('button').textContent = 'U dërgua ✓';
-  }).catch(function () { alert('Dërgimi nuk u krye — provo përsëri.'); });
+    f.querySelector('button').textContent = (LANG === 'en' ? 'Sent ✓' : 'U dërgua ✓');
+  }).catch(function () { alert(LANG === 'en' ? 'Sending failed — please try again.' : 'Dërgimi nuk u krye — provo përsëri.'); });
 });
 </script>
 </body>
