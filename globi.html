@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Globi i Asamblesë — ADSH-TV</title>
+<meta name="description" content="Globi i Asamblesë së Diasporës Shqiptare: qytetet ku jetojnë anëtarët tanë, të ndezura si drita, me numrin e anëtarëve në çdo zonë. Kontaktet bëhen vetëm me trokitje në Asamble.">
+<meta property="og:title" content="Globi i Asamblesë — ADSH-TV">
+<meta property="og:description" content="Çdo anëtar, një dritë në glob. Shih ku jetojnë anëtarët e Asamblesë së Diasporës Shqiptare dhe trokit për kontakt në zonën tënde.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adsh-tv.org/globi.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d2b45; color: #f5f1e6; font-family: Georgia, 'Times New Roman', serif; }
+  header { text-align: center; padding: 34px 16px 6px; }
+  .kick { color: #b9c2cc; letter-spacing: 3px; font-size: 12px; text-transform: uppercase; }
+  h1 { color: #d8b25c; font-size: 34px; margin: 8px 0 6px; }
+  .sub { color: #e8e2d2; font-size: 16px; max-width: 640px; margin: 0 auto; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 10px 16px 40px; }
+  .globeBox { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; justify-content: center; margin-top: 14px; }
+  canvas { background: radial-gradient(circle at 35% 35%, #17456b, #0d2b45 70%); border-radius: 50%; max-width: 92vw; height: auto; }
+  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px 0 4px; }
+  .stat { background: #123453; border: 1px solid #d8b25c55; border-radius: 12px; padding: 12px 20px; text-align: center; min-width: 130px; }
+  .stat b { color: #d8b25c; font-size: 26px; display: block; }
+  .stat span { color: #b9c2cc; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #102f4c; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 14px; text-align: left; font-size: 15.5px; border-bottom: 1px solid #ffffff14; }
+  th { color: #d8b25c; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  td.n { text-align: right; color: #d8b25c; font-weight: bold; font-size: 17px; }
+  th.n { text-align: right; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ffd97a; box-shadow: 0 0 8px #d8b25c; margin-right: 9px; vertical-align: middle; }
+  .note { color: #b9c2cc; font-size: 14px; line-height: 1.6; margin-top: 14px; }
+  h2 { color: #d8b25c; font-size: 22px; margin: 30px 0 8px; }
+  form { background: #102f4c; border: 1px solid #d8b25c44; border-radius: 14px; padding: 20px; margin-top: 10px; }
+  label { display: block; font-size: 14px; color: #b9c2cc; margin: 12px 0 5px; }
+  input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid #33506e; background: #0d2b45; color: #f5f1e6; font-size: 15.5px; font-family: inherit; }
+  button { margin-top: 16px; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; cursor: pointer; width: 100%; }
+  button:hover { background: #e8c876; }
+  .back { display: inline-block; margin-top: 26px; color: #d8b25c; text-decoration: none; font-size: 15.5px; }
+  footer { text-align: center; color: #7e8b99; font-size: 13px; padding: 0 16px 34px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Asambleja e Diasporës Shqiptare</div>
+  <h1>🌍 Globi i Asamblesë</h1>
+  <p class="sub">Çdo kartë anëtarësie e lëshuar ndez një dritë në qytetin ku anëtari banon. Këtu sheh ku jetojnë anëtarët tanë dhe sa janë në çdo zonë — pa asnjë të dhënë personale.</p>
+</header>
+
+<div class="wrap">
+  <div class="globeBox">
+    <canvas id="globe" width="460" height="460"></canvas>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>18</b><span>anëtarë me kartë</span></div>
+    <div class="stat"><b>7</b><span>zona në glob</span></div>
+    <div class="stat"><b>4</b><span>shtete</span></div>
+  </div>
+
+  <h2>Anëtarët sipas zonës</h2>
+  <table>
+    <tr><th>Zona</th><th class="n">Anëtarë</th></tr>
+    <tr><td><span class="dot"></span>New York, SHBA</td><td class="n">4</td></tr>
+    <tr><td><span class="dot"></span>Tiranë, Shqipëri</td><td class="n">4</td></tr>
+    <tr><td><span class="dot"></span>Massachusetts, SHBA</td><td class="n">3</td></tr>
+    <tr><td><span class="dot"></span>Dibër, Shqipëri</td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span>New Jersey, SHBA</td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span>Angli</td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span>Itali</td><td class="n">1</td></tr>
+    <tr><td><span class="dot"></span>SHBA (shteti në plotësim në regjistër)</td><td class="n">3</td></tr>
+  </table>
+  <p class="note">Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë.</p>
+
+  <h2>🔔 Trokit në Asamble</h2>
+  <p class="note" style="margin-top:0">Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre.</p>
+  <form action="https://formsubmit.co/rproperty425@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Trokitje ne Asamble — Globi (kerkese kontakti)">
+    <input type="hidden" name="_template" value="table">
+    <label>Emri juaj</label>
+    <input type="text" name="Emri" required>
+    <label>Email-i juaj</label>
+    <input type="email" name="Email" required>
+    <label>Zona që kërkon</label>
+    <select name="Zona" required>
+      <option value="">— Zgjidh zonën —</option>
+      <option>New York, SHBA</option>
+      <option>Tiranë, Shqipëri</option>
+      <option>Massachusetts, SHBA</option>
+      <option>Dibër, Shqipëri</option>
+      <option>New Jersey, SHBA</option>
+      <option>Angli</option>
+      <option>Itali</option>
+      <option>SHBA (tjetër)</option>
+      <option>Zonë tjetër (ende pa anëtarë)</option>
+    </select>
+    <label>Mesazhi — për çfarë e kërkon kontaktin?</label>
+    <textarea name="Mesazhi" rows="4" required></textarea>
+    <button type="submit">Trokit në Asamble</button>
+  </form>
+
+  <a class="back" href="https://adsh-tv.org/">← Kthehu te faqja kryesore</a>
+</div>
+<footer>ADSH-TV · Asambleja e Diasporës Shqiptare · adsh-tv.org</footer>
+
+<script>
+var pts = [
+  { name: "New York", lat: 40.71, lon: -74.00, n: 4 },
+  { name: "Massachusetts", lat: 42.30, lon: -71.80, n: 3 },
+  { name: "New Jersey", lat: 40.20, lon: -74.70, n: 1 },
+  { name: "Tiranë", lat: 41.33, lon: 19.83, n: 4 },
+  { name: "Dibër", lat: 41.68, lon: 20.43, n: 1 },
+  { name: "Angli", lat: 51.50, lon: -0.13, n: 1 },
+  { name: "Itali", lat: 41.90, lon: 12.50, n: 1 }
+];
+var cv = document.getElementById('globe'), cx = cv.getContext('2d');
+var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
+var rot = -0.5, t = 0;
+function proj(lat, lon) {
+  var la = lat * Math.PI / 180, lo = (lon + rot * 57.2958) * Math.PI / 180;
+  var x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
+  return { x: CX + x * R, y: CY - y * R, z: z };
+}
+function draw() {
+  cx.clearRect(0, 0, W, H);
+  cx.beginPath(); cx.arc(CX, CY, R, 0, 7); cx.strokeStyle = '#d8b25c'; cx.lineWidth = 1.6; cx.stroke();
+  cx.strokeStyle = 'rgba(184,198,214,0.28)'; cx.lineWidth = 1;
+  for (var la = -60; la <= 60; la += 20) {
+    cx.beginPath();
+    for (var lo = -180; lo <= 180; lo += 4) { var p = proj(la, lo); if (p.z > 0) { if (lo === -180) cx.moveTo(p.x, p.y); else cx.lineTo(p.x, p.y); } }
+    cx.stroke();
+  }
+  for (var lo2 = 0; lo2 < 360; lo2 += 20) {
+    cx.beginPath();
+    for (var la2 = -90; la2 <= 90; la2 += 4) { var q = proj(la2, lo2 - 180); if (q.z > 0) { if (la2 === -90) cx.moveTo(q.x, q.y); else cx.lineTo(q.x, q.y); } }
+    cx.stroke();
+  }
+  pts.forEach(function (pt) {
+    var p = proj(pt.lat, pt.lon);
+    if (p.z <= 0.05) return;
+    var pulse = 1 + 0.25 * Math.sin(t / 600 + pt.lon);
+    var r = (4 + pt.n * 1.6) * pulse;
+    var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.6);
+    g.addColorStop(0, 'rgba(255,217,122,0.85)'); g.addColorStop(1, 'rgba(255,217,122,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, r * 2.6, 0, 7); cx.fill();
+    cx.fillStyle = '#ffd97a'; cx.beginPath(); cx.arc(p.x, p.y, Math.max(3, r * 0.55), 0, 7); cx.fill();
+    cx.fillStyle = '#f5f1e6'; cx.font = 'bold 13px Georgia'; cx.fillText(pt.name + ' · ' + pt.n, p.x + r + 5, p.y + 4);
+  });
+  rot += 0.0016; t += 16;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
