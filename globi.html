@@ -103,7 +103,21 @@
     <button type="submit">Trokit në Asamble</button>
   </form>
 
-  <div class="share"><span class="sh-label">SHPËRNDAJE:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20shih%20ku%20jetojn%C3%AB%20an%C3%ABtar%C3%ABt%20e%20Asambles%C3%ABs%C3%AB%20s%C3%AB%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20%C3%A7do%20an%C3%ABtar%2C%20nj%C3%AB%20drit%C3%AB%20n%C3%AB%20glob&url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html&text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a></div>
+  <div class="share"><span class="sh-label">SHPËRNDAJE:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20shih%20ku%20jetojn%C3%AB%20an%C3%ABtar%C3%ABt%20e%20Asambles%C3%ABs%C3%AB%20s%C3%AB%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20%C3%A7do%20an%C3%ABtar%2C%20nj%C3%AB%20drit%C3%AB%20n%C3%AB%20glob&url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html" target="_blank" rel="noopener">X</a><a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fglobi.html&text=Globi%20i%20Asambles%C3%ABs%C3%AB%20%E2%80%94%20ADSH-TV" target="_blank" rel="noopener">Telegram</a><a href="#" id="copyLink">Kopjo linkun</a></div>
+<script>
+document.getElementById('copyLink').addEventListener('click', function (e) {
+  e.preventDefault();
+  var url = 'https://adsh-tv.org/globi.html';
+  var a = this;
+  function done() { a.textContent = 'U kopjua ✓'; setTimeout(function () { a.textContent = 'Kopjo linkun'; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); }
+  else {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
 
   <a class="back" href="https://adsh-tv.org/">← Kthehu te faqja kryesore</a>
 </div>
