@@ -63,6 +63,9 @@
     <button type="button" id="sosBtn" data-sq="🆘 DËRGO SOS ME VENDNDODHJEN TIME" data-en="🆘 SEND SOS WITH MY LOCATION">🆘 DËRGO SOS ME VENDNDODHJEN TIME</button>
   </form>
   <div id="status"></div>
+  <a href="https://adsh-tv.org/globi.html" style="display:block;margin-top:14px;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;border-radius:10px;padding:13px;font-size:16px;font-weight:bold;text-decoration:none;text-align:center" data-sq="🌍 GLOBI I ASAMBLESËS — shih llampat live" data-en="🌍 THE ASSEMBLY GLOBE — see the lamps live">🌍 GLOBI I ASAMBLESËS — shih llampat live</a>
+  <div id="locStatus" style="margin-top:12px;font-size:15px"></div>
+  <button type="button" id="locBtn" style="display:none;margin-top:8px;width:100%;background:#d8b25c;color:#0d2b45;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer">📍 AKTIVIZO VENDNDODHJEN</button>
 
   <div class="privacy" style="text-align:left">
     <span data-sq="📲 <b>Në rrjetet sociale (WhatsApp, Viber, Signal, Telegram)?</b> Prek butonin: teksti i SOS-it, bashkë me vendndodhjen tënde të atij çasti, <b>kopjohet</b> — pastaj hape grupin e Asamblesë në aplikacionin që përdor dhe <b>ngjite (paste)</b> mesazhin aty. U arrin të gjithë anëtarëve të grupit, falas, në çdo shtet." data-en="📲 <b>On social networks (WhatsApp, Viber, Signal, Telegram)?</b> Tap the button: the SOS text, together with your location at that moment, is <b>copied</b> — then open the Assembly group in the app you use and <b>paste</b> the message there. It reaches all group members, free of charge, in any country.">📲 <b>Në rrjetet sociale (WhatsApp, Viber, Signal, Telegram)?</b> Prek butonin: teksti i SOS-it, bashkë me vendndodhjen tënde të atij çasti, <b>kopjohet</b> — pastaj hape grupin e Asamblesë në aplikacionin që përdor dhe <b>ngjite (paste)</b> mesazhin aty. U arrin të gjithë anëtarëve të grupit, falas, në çdo shtet.</span><br>
@@ -119,9 +122,9 @@ function parashtesaVendi() { return (LANG === 'en' ? 'Location: ' : 'Vendndodhja
 function merrVendndodhjen(cb) {
   if (!navigator.geolocation) { cb(''); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
-    window.__sosLat = pos.coords.latitude; window.__sosLon = pos.coords.longitude;
+    window.__sosLat = pos.coords.latitude; window.__sosLon = pos.coords.longitude; window.__sosLocTime = Date.now();
     cb(parashtesaVendi() + 'https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
-  }, function () { cb(''); }, { enableHighAccuracy: true, timeout: 8000 });
+  }, function () { cb(''); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 function tekstiSOS(extra) {
   var kodi = document.getElementById('kodi').value.trim() || '___';
@@ -188,11 +191,34 @@ function ndertoListen() {
 }
 ndertoListen();
 document.getElementById('kodi').addEventListener('change', ndertoListen);
+var locState = 'checking';
+function locText() {
+  if (locState === 'on') return (LANG === 'en' ? '📍 Your location is ON ✓ — it will be sent with your SOS: ' : '📍 Vendndodhja jote është AKTIVE ✓ — do të dërgohet me SOS-in: ') + 'https://maps.google.com/?q=' + window.__sosLat.toFixed(6) + ',' + window.__sosLon.toFixed(6);
+  if (locState === 'off') return LANG === 'en' ? '📍 Your location is NOT on ✗ — tap the gold button below and choose \u201cAllow\u201d, so your SOS arrives with your exact location.' : '📍 Vendndodhja jote NUK është aktive ✗ — prek butonin e artë më poshtë dhe zgjidh «Lejo», që SOS-i yt të mbërrijë me vendndodhjen e saktë.';
+  return LANG === 'en' ? '📍 Checking your location…' : '📍 Po kontrollohet vendndodhja jote…';
+}
+function renderLoc() {
+  var el = document.getElementById('locStatus');
+  if (el) el.innerHTML = locText();
+  var b = document.getElementById('locBtn');
+  if (b) { b.style.display = (locState === 'off') ? 'block' : 'none'; b.textContent = (LANG === 'en' ? '📍 TURN ON MY LOCATION' : '📍 AKTIVIZO VENDNDODHJEN'); }
+}
+function primeLocation() {
+  if (!navigator.geolocation) { locState = 'off'; renderLoc(); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    window.__sosLat = pos.coords.latitude; window.__sosLon = pos.coords.longitude; window.__sosLocTime = Date.now();
+    locState = 'on'; renderLoc();
+  }, function () { if (locState !== 'on') { locState = 'off'; renderLoc(); } }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+document.getElementById('locBtn').addEventListener('click', function () { locState = 'checking'; renderLoc(); primeLocation(); });
+
 window.onLangApplied = function () {
+  renderLoc();
   ndertoListen();
   if (params.get('u') === '1') { shfaqBannerin(); }
 };
 
+var sosArmed = false;
 document.getElementById('sosBtn').addEventListener('click', function () {
   var kodi = document.getElementById('kodi').value.trim();
   var status = document.getElementById('status');
@@ -205,6 +231,14 @@ document.getElementById('sosBtn').addEventListener('click', function () {
   document.getElementById('fNext').value = 'https://adsh-tv.org/sos.html?u=1&kodi=' + kodi;
   document.getElementById('fKoha').value = new Date().toLocaleString(LANG === 'en' ? 'en-US' : 'sq-AL');
   merrVendndodhjen(function (extra) {
+    if (extra) { locState = 'on'; renderLoc(); }
+    if (!extra && !sosArmed) {
+      sosArmed = true;
+      btn.disabled = false;
+      btn.textContent = (LANG === 'en' ? '⚠️ SEND SOS WITHOUT LOCATION' : '⚠️ DËRGO SOS PA VENDNDODHJE');
+      status.innerHTML = '<span class="err">' + (LANG === 'en' ? 'Your location could not be taken. Check Settings \u2192 Privacy &amp; Security \u2192 Location Services \u2192 Safari Websites \u2192 \u201cWhile Using\u201d, then tap the red button again \u2014 or tap it once more to send the SOS without a location (members will see only your area).' : 'Vendndodhja nuk u mor. Kontrollo Settings \u2192 Privacy &amp; Security \u2192 Location Services \u2192 Safari Websites \u2192 «While Using», pastaj prek përsëri butonin e kuq \u2014 ose preke edhe një herë për ta dërguar SOS-in pa vendndodhje (anëtarët do shohin vetëm zonën tënde).') + '</span>';
+      return;
+    }
     if (extra) { document.getElementById('fVendi').value = extra.replace(parashtesaVendi(), ''); }
     else { document.getElementById('fVendi').value = (LANG === 'en' ? '(no location)' : '(pa vendndodhje)'); }
     btn.textContent = (LANG === 'en' ? 'Sending…' : 'Po dërgohet…');
@@ -218,6 +252,8 @@ document.getElementById('sosBtn').addEventListener('click', function () {
     document.getElementById('sosForm').submit();
   });
 });
+primeLocation();
+renderLoc();
 </script>
 </body>
 </html>
