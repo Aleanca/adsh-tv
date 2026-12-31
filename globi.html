@@ -188,14 +188,42 @@ function fetchSOS() {
     .then(function (r) { return r.json(); })
     .then(function (j) {
       var now = Date.now();
-      sosAlerts = (j.alerts || []).filter(function (a) { return !a.skadon || new Date(a.skadon).getTime() > now; });
-      renderSosBanner(); sosSoundCheck();
+      fileAlerts = (j.alerts || []).filter(function (a) { return !a.skadon || new Date(a.skadon).getTime() > now; });
+      mergeSos();
     })
     .catch(function () {});
 }
 window.onLangApplied = function () { renderSosBanner(); renderSndBtn(); };
 fetchSOS();
 setInterval(fetchSOS, 30000);
+var fileAlerts = [], liveAlerts = [];
+function mergeSos() {
+  var byKodi = {};
+  fileAlerts.forEach(function (a) { byKodi[a.kodi] = a; });
+  liveAlerts.forEach(function (a) { byKodi[a.kodi] = a; });
+  sosAlerts = Object.keys(byKodi).map(function (k) { return byKodi[k]; });
+  renderSosBanner(); sosSoundCheck();
+}
+function nearestZone(lat, lon) {
+  var best = null, bd = 1e18;
+  pts.forEach(function (p) { var d = (p.lat - lat) * (p.lat - lat) + (p.lon - lon) * (p.lon - lon); if (d < bd) { bd = d; best = p; } });
+  return best;
+}
+function fetchLive() {
+  fetch('https://adsh-sos.rproperty425.workers.dev/alerts?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var now = Date.now();
+      liveAlerts = (j.alerts || []).filter(function (a) { return a.lat !== null && a.lon !== null && a.lat !== undefined && (!a.skadon || new Date(a.skadon).getTime() > now); }).map(function (a) {
+        if (!a.zona) { var z = nearestZone(a.lat, a.lon); if (z) { a.zona = z.name; a.zonaEn = z.nameEn; } }
+        return a;
+      });
+      mergeSos();
+    })
+    .catch(function () {});
+}
+fetchLive();
+setInterval(fetchLive, 15000);
 var sndOn = false, audioCtx = null, sirenOsc = null, sirenGain = null, sirenTimer = null;
 function startSiren() {
   if (sirenOsc) return;

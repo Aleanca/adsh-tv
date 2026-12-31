@@ -119,6 +119,7 @@ function parashtesaVendi() { return (LANG === 'en' ? 'Location: ' : 'Vendndodhja
 function merrVendndodhjen(cb) {
   if (!navigator.geolocation) { cb(''); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
+    window.__sosLat = pos.coords.latitude; window.__sosLon = pos.coords.longitude;
     cb(parashtesaVendi() + 'https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6));
   }, function () { cb(''); }, { enableHighAccuracy: true, timeout: 8000 });
 }
@@ -207,6 +208,13 @@ document.getElementById('sosBtn').addEventListener('click', function () {
     if (extra) { document.getElementById('fVendi').value = extra.replace(parashtesaVendi(), ''); }
     else { document.getElementById('fVendi').value = (LANG === 'en' ? '(no location)' : '(pa vendndodhje)'); }
     btn.textContent = (LANG === 'en' ? 'Sending…' : 'Po dërgohet…');
+    try {
+      var payload = JSON.stringify({ kodi: kodi, lat: (window.__sosLat != null ? window.__sosLat : null), lon: (window.__sosLon != null ? window.__sosLon : null) });
+      var blob = new Blob([payload], { type: 'application/json' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('https://adsh-sos.rproperty425.workers.dev/sos', blob))) {
+        fetch('https://adsh-sos.rproperty425.workers.dev/sos', { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
     document.getElementById('sosForm').submit();
   });
 });
