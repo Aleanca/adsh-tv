@@ -460,6 +460,18 @@ function alertPoint(a) {
   var m = memberByKodi[a.kodi];
   return m ? { lat: m.lat, lon: m.lon } : null;
 }
+
+var LAND_B64 = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/P//xAAAAAAAAAAAAAAAAAAAAAf+H///AAfwAAAAHAAAAAAAAAACAA8D///wABAAAAAAEAAAAAAAAAAfP/AD//4AAAAAMAB/8AHQAAAAAA8basAf/8AAAAAMAH///gAAAADgAB+M/wB//AAAHABBv/////+AIH///xB2OAf/AAAP/Ajv////////5f////+B8P8AQAP/f//////////AH/////YeB8A4AH3///////////gH/////AYAOAAAHz//////////3wAfD///gHgAAAAB+H/////////GAABgD//8B/AAAAADP////////wDAACAA///8f4AAADDj////////wBwAAAAD///v/gAADx//////////gYAAAAA/////4AAAP//////////0AAAAAAF///+jAAAA//////////8AAAAAAA////4AAAAP/9/v/////+QAAAAAAP///6AAAAD9+D3//////AAAAAAAD///8AAAAPyngc//////CAAAAAAA///+AAAADwlv/v////7AgAAAAAAH///AAAAA8CJ/5////8IQAAAAAAB///wAAAAA+AB//////icAAAAAAAH//wAAAAB/gA//////4YAAAAAAABf/4AAAAA//ev//////AAAAAAAAAP+BAAAAAP///9/////wAAAAAAAAB/AYAAAAP///fj////4AAAAAAAAAXwAAAAAH///39B///9AAAAAAAAAA8DgAAAB///+/8P+/8AAAAAAEAAAPGGAAAAf///n+B/P4AAAAAAAAAAA/BAAAAH///9/APB+BAAAAAAAAAAC8AAAAB////PADgXwQAAAAAAAAAAHAAAAAf///7AA4B8CAAAAAAAAAAAQYAAAH////MAGAXAAAAAAAAAAAACv4AAA////+ABAEAEAAAAAAAAAAAH/AAAH////gAAAAAAAAAAAAAAAAB/+AAAkf//wAAAoMAAAAAAAAAAAAf/gAAAB//4AAAEHAAAAAAAAAAAAP/4AAAAf/8AAABj2gAAAAAAAAAAD//wAAAH/+AAAAM5CAAAAAAAAAAB///gAAB//AAAABCQfAAAAAAAAAAf//8AAAP/wAAAAIAF6AAAAAAAAAD///AAAD/8AAAAAIAJAAAAAAAAAAf//wAAA//gAAAAAAAIAAAAAAAAAH//4AAAP/4AAAAAAMQAAAAAAAAAA//+AAAD/+IAAAAAfEAAAAAAAAAAD//gAAA//OAAAAAP/gAAAAAAAAAA//wAAAP/BgAAAAH/4AAAAAAAAAAP/8AAAB/wwAAAAH//AQAAAAAAAAD/8AAAAf8MAAAAD//4AAAAAAAAAA/8AAAAH+AAAAAA///AAAAAAAAAAP/AAAAA/gAAAAAP//wAAAAAAAAAD/gAAAAPwAAAAAB//8AAAAAAAAAA/wAAAAD4AAAAAAeH/AAAAAAAAAAfwAAAAAAAAAAAAEAfgAAAAAAAAAH8AAAAAAAAAAAAAADwAAAAAAAAAB8AAAAAAAAAAAAAAAAAGAAAAAAAAeAAAAAAAAAAAAAAADADAAAAAAAAHgAAAAAAAAAAAAAAAABgAAAAAAADwAAAAAAAAAAAAAAAAAwAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+var LAND = (function () {
+  var bin = atob(LAND_B64), pts = [], k = 0;
+  for (var i = 0; i < 65; i++) {
+    var la = 84 - i * 2.2;
+    for (var j = 0; j < 164; j++, k++) {
+      if ((bin.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1) pts.push([la, -180 + j * 2.2]);
+    }
+  }
+  return pts;
+})();
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
 var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
 var rot = -0.5, t = 0;
@@ -471,7 +483,14 @@ function proj(lat, lon) {
 function draw() {
   cx.clearRect(0, 0, W, H);
   cx.beginPath(); cx.arc(CX, CY, R, 0, 7); cx.strokeStyle = '#d8b25c'; cx.lineWidth = 1.6; cx.stroke();
-  cx.strokeStyle = 'rgba(184,198,214,0.28)'; cx.lineWidth = 1;
+  // Kontinentet me pika drite — toka vizatohet me pika, si globi i rrjetit botëror
+  for (var li = 0; li < LAND.length; li++) {
+    var lp = proj(LAND[li][0], LAND[li][1]);
+    if (lp.z <= 0.02) continue;
+    cx.fillStyle = 'rgba(168,216,255,' + (0.35 + lp.z * 0.6).toFixed(3) + ')';
+    cx.beginPath(); cx.arc(lp.x, lp.y, 1.3 + lp.z * 1.2, 0, 7); cx.fill();
+  }
+  cx.strokeStyle = 'rgba(184,198,214,0.13)'; cx.lineWidth = 1;
   for (var la = -60; la <= 60; la += 20) {
     cx.beginPath();
     for (var lo = -180; lo <= 180; lo += 4) { var p = proj(la, lo); if (p.z > 0) { if (lo === -180) cx.moveTo(p.x, p.y); else cx.lineTo(p.x, p.y); } }
