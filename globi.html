@@ -47,6 +47,8 @@
   #langBar button:hover { background: none; color: #ffd97a; }
   #langBar button.on { color: #ffd97a; text-decoration: underline; }
   #langBar span { color: #7e8b99; font-size: 14px; }
+  #sosBanner { display: none; background: #7a0d18; border: 2px solid #ff3b30; color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; text-align: center; font-size: 17px; font-weight: bold; animation: sosPulse 1.2s ease-in-out infinite; }
+  @keyframes sosPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,59,48,.45); } 50% { box-shadow: 0 0 24px 5px rgba(255,59,48,.85); } }
 </style>
 </head>
 <body>
@@ -58,6 +60,7 @@
 </header>
 
 <div class="wrap">
+  <div id="sosBanner" role="alert"></div>
   <div class="globeBox">
     <canvas id="globe" width="460" height="460"></canvas>
   </div>
@@ -81,6 +84,7 @@
     <tr><td><span class="dot"></span><span data-sq="SHBA (shteti në plotësim në regjistër)" data-en="USA (state being completed in the register)">SHBA (shteti në plotësim në regjistër)</span></td><td class="n">3</td></tr>
   </table>
   <p class="note" data-sq="Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë." data-en="The numbers come from the register of membership cards issued up to 30 December 2026 and are updated with every new card. The globe lights up the areas with a complete city/country in the register; members' names and contacts are never published.">Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë.</p>
+  <p class="note" data-sq="🚨 Nëse një anëtar shtyp butonin SOS, llampa e zonës së tij ndizet e kuqe këtu, fijet e harpës kthehen të kuqe drejt tij dhe alarmi qëndron ndezur derisa Asambleja ta mbyllë. Në glob publikohen vetëm kodi i anëtarit dhe zona — emri, telefoni dhe vendndodhja e saktë i shkojnë vetëm Asamblesë." data-en="🚨 If a member presses the SOS button, the lamp of their area lights up red here, the harp strings turn red toward them and the alarm stays on until the Assembly closes it. Only the member's code and area are published on the globe — the name, phone and exact location go only to the Assembly.">🚨 Nëse një anëtar shtyp butonin SOS, llampa e zonës së tij ndizet e kuqe këtu, fijet e harpës kthehen të kuqe drejt tij dhe alarmi qëndron ndezur derisa Asambleja ta mbyllë. Në glob publikohen vetëm kodi i anëtarit dhe zona — emri, telefoni dhe vendndodhja e saktë i shkojnë vetëm Asamblesë.</p>
 
   <h2 data-sq="🔔 Trokit në Asamble" data-en="🔔 Knock on the Assembly">🔔 Trokit në Asamble</h2>
   <p class="note" style="margin-top:0" data-sq="Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre." data-en="Looking to get in touch with Albanians in one of these areas? Don't look for private contacts — knock on the Assembly. Fill in the form and the Assembly will forward your request to the members of that area; contact is made only with their consent.">Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre.</p>
@@ -157,6 +161,33 @@ var pts = [
   { name: "Angli (UK)", nameEn: "England (UK)", lat: 51.50, lon: -0.13, n: 1 },
   { name: "Itali", nameEn: "Italy", lat: 41.90, lon: 12.50, n: 1 }
 ];
+var sosAlerts = [];
+function renderSosBanner() {
+  var b = document.getElementById('sosBanner');
+  if (!b) return;
+  if (!sosAlerts.length) { b.style.display = 'none'; b.innerHTML = ''; return; }
+  var parts = sosAlerts.map(function (a) {
+    var zona = (LANG === 'en' ? (a.zonaEn || a.zona) : a.zona);
+    var ora = '';
+    if (a.koha) { try { ora = new Date(a.koha).toLocaleTimeString(LANG === 'en' ? 'en-US' : 'sq-AL', { hour: '2-digit', minute: '2-digit' }); } catch (e) {} }
+    return (LANG === 'en' ? 'Member ' : 'Anëtari ') + a.kodi + ' \u2022 ' + zona + (ora ? ' \u2022 ' + ora : '');
+  });
+  b.innerHTML = '\uD83D\uDEA8 ' + (LANG === 'en' ? 'ACTIVE SOS \u2014 help needed: ' : 'SOS AKTIV \u2014 kërkohet ndihmë: ') + parts.join(' &nbsp;|&nbsp; ');
+  b.style.display = 'block';
+}
+function fetchSOS() {
+  fetch('sos-live.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var now = Date.now();
+      sosAlerts = (j.alerts || []).filter(function (a) { return !a.skadon || new Date(a.skadon).getTime() > now; });
+      renderSosBanner();
+    })
+    .catch(function () {});
+}
+window.onLangApplied = function () { renderSosBanner(); };
+fetchSOS();
+setInterval(fetchSOS, 30000);
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
 var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
 var rot = -0.5, t = 0;
@@ -221,6 +252,44 @@ function draw() {
       cx.strokeRect(lx - 5, ly - 15, tw + 10, 21);
       cx.fillStyle = '#fff3cf';
       cx.fillText(label, lx, ly);
+    }
+  });
+  // SOS — llampa e kuqe pulsuese dhe fijet e kuqe të harpës drejt zonës në nevojë
+  sosAlerts.forEach(function (a) {
+    var target = null;
+    for (var i2 = 0; i2 < pts.length; i2++) { if (Math.abs(pts[i2].lat - a.lat) < 0.01 && Math.abs(pts[i2].lon - a.lon) < 0.01) { target = pts[i2]; break; } }
+    if (!target) target = { lat: a.lat, lon: a.lon, name: a.zona, nameEn: a.zonaEn || a.zona, n: 1 };
+    var tp = proj(target.lat, target.lon);
+    pts.forEach(function (pt2) {
+      if (pt2 === target) return;
+      var p2 = proj(pt2.lat, pt2.lon);
+      if (tp.z <= 0.08 || p2.z <= 0.08) return;
+      var mx2 = (tp.x + p2.x) / 2, my2 = (tp.y + p2.y) / 2;
+      var dx2 = mx2 - CX, dy2 = my2 - CY, dl2 = Math.sqrt(dx2 * dx2 + dy2 * dy2) || 1;
+      var dist2 = Math.sqrt((tp.x - p2.x) * (tp.x - p2.x) + (tp.y - p2.y) * (tp.y - p2.y));
+      var lift2 = dist2 * 0.22;
+      cx.beginPath(); cx.moveTo(p2.x, p2.y); cx.quadraticCurveTo(mx2 + dx2 / dl2 * lift2, my2 + dy2 / dl2 * lift2, tp.x, tp.y);
+      cx.strokeStyle = 'rgba(255,59,48,0.75)'; cx.lineWidth = 1.6; cx.stroke();
+    });
+    if (tp.z > 0.05) {
+      var rp = 10 + 5 * Math.sin(t / 180);
+      var rg = cx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, rp * 3.2);
+      rg.addColorStop(0, 'rgba(255,59,48,0.95)'); rg.addColorStop(1, 'rgba(255,59,48,0)');
+      cx.fillStyle = rg; cx.beginPath(); cx.arc(tp.x, tp.y, rp * 3.2, 0, 7); cx.fill();
+      cx.fillStyle = '#ff3b30'; cx.beginPath(); cx.arc(tp.x, tp.y, Math.max(6, rp * 0.62), 0, 7); cx.fill();
+      cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(tp.x, tp.y, 2.6, 0, 7); cx.fill();
+      if (tp.z > 0.35) {
+        var lab = '\uD83D\uDEA8 SOS \u2022 ' + a.kodi;
+        cx.font = 'bold 16px Georgia';
+        var tw2 = cx.measureText(lab).width;
+        var lx2 = Math.min(tp.x + rp + 9, W - tw2 - 14), ly2 = tp.y - 14;
+        cx.fillStyle = 'rgba(90,4,10,0.88)';
+        cx.fillRect(lx2 - 5, ly2 - 15, tw2 + 10, 21);
+        cx.strokeStyle = '#ff3b30'; cx.lineWidth = 1.2;
+        cx.strokeRect(lx2 - 5, ly2 - 15, tw2 + 10, 21);
+        cx.fillStyle = '#ffffff';
+        cx.fillText(lab, lx2, ly2);
+      }
     }
   });
   rot += 0.0016; t += 16;
