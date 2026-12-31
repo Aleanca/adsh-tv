@@ -1,3 +1,5 @@
 {
-  "alerts": []
+  "alerts": [
+    {"kodi": "TEST", "zona": "New York, SHBA", "zonaEn": "New York, USA", "lat": 40.6892, "lon": -74.0445, "harta": "https://www.google.com/maps?q=40.6892,-74.0445", "koha": "2026-12-30T19:25:00-05:00", "skadon": "2026-12-30T23:59:00-05:00"}
+  ]
 }
