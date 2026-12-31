@@ -227,15 +227,6 @@ function fetchLive() {
 }
 fetchLive();
 setInterval(fetchLive, 15000);
-(function () {
-  var tk = new URLSearchParams(location.search).get('test');
-  if (tk && /^\d{3}$/.test(tk) && memberByKodi[tk]) {
-    var m = memberByKodi[tk];
-    var z = nearestZone(m.lat, m.lon);
-    testAlerts = [{ kodi: tk, lat: null, lon: null, zona: z ? z.name : '', zonaEn: z ? z.nameEn : '', koha: new Date().toISOString(), skadon: new Date(Date.now() + 3600000).toISOString() }];
-    mergeSos();
-  }
-})();
 var sndOn = false, audioCtx = null, sirenOsc = null, sirenGain = null, sirenTimer = null;
 function startSiren() {
   if (sirenOsc) return;
@@ -243,31 +234,61 @@ function startSiren() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     sirenOsc = audioCtx.createOscillator(); sirenGain = audioCtx.createGain();
-    sirenOsc.type = 'sine'; sirenGain.gain.value = 0.05;
+    sirenOsc.type = 'triangle'; sirenGain.gain.value = 0.06;
     sirenOsc.connect(sirenGain); sirenGain.connect(audioCtx.destination);
-    var hi = true; sirenOsc.frequency.value = 960; sirenOsc.start();
-    sirenTimer = setInterval(function () { hi = !hi; if (sirenOsc) sirenOsc.frequency.setValueAtTime(hi ? 960 : 640, audioCtx.currentTime); }, 380);
+    var t0 = audioCtx.currentTime;
+    sirenOsc.frequency.setValueAtTime(1050, t0);
+    sirenOsc.start();
+    sirenTimer = setInterval(function () {
+      if (!sirenOsc || !audioCtx) return;
+      var el = (audioCtx.currentTime - t0) * 1000;
+      sirenOsc.frequency.setValueAtTime(1050 + 400 * Math.sin(2 * Math.PI * el / 5200), audioCtx.currentTime);
+    }, 50);
   } catch (e) {}
 }
 function stopSiren() {
   if (sirenTimer) { clearInterval(sirenTimer); sirenTimer = null; }
   if (sirenOsc) { try { sirenOsc.stop(); } catch (e) {} try { sirenOsc.disconnect(); } catch (e) {} sirenOsc = null; }
 }
-function sosSoundCheck() { if (sndOn && sosAlerts.length) startSiren(); if (!sosAlerts.length) stopSiren(); }
+var notifiedKodi = {};
+function sosNotify() {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    sosAlerts.forEach(function (a) {
+      if (notifiedKodi[a.kodi]) return;
+      notifiedKodi[a.kodi] = true;
+      new Notification(LANG === 'en' ? '\uD83D\uDEA8 ACTIVE SOS' : '\uD83D\uDEA8 SOS AKTIV', { body: (LANG === 'en' ? 'Member ' : 'An\u00ebtari ') + a.kodi + ' \u2022 ' + (LANG === 'en' ? (a.zonaEn || a.zona || '') : (a.zona || '')) });
+    });
+    Object.keys(notifiedKodi).forEach(function (k) { if (!sosAlerts.some(function (a) { return a.kodi === k; })) delete notifiedKodi[k]; });
+  } catch (e) {}
+}
+function sosSoundCheck() {
+  if (sndOn && sosAlerts.length) startSiren();
+  if (!sosAlerts.length) stopSiren();
+  sosNotify();
+  var b = document.getElementById('sndBtn');
+  if (b) b.style.boxShadow = (!sndOn && sosAlerts.length) ? '0 0 0 3px #ff3b30, 0 0 18px rgba(255,59,48,0.8)' : '';
+}
 function renderSndBtn() {
   var b = document.getElementById('sndBtn'); if (!b) return;
-  b.textContent = sndOn ? (LANG === 'en' ? '\uD83D\uDD15 Sound alarm ON \u2014 tap to mute' : '\uD83D\uDD15 Alarmi me zë AKTIV \u2014 preke për ta fikur') : (LANG === 'en' ? '\uD83D\uDD14 Enable the sound alarm' : '\uD83D\uDD14 Aktivizo alarmin me zë');
+  b.textContent = sndOn ? (LANG === 'en' ? '\uD83D\uDD15 Siren ON \u2014 tap to mute' : '\uD83D\uDD15 Sirena AKTIVE \u2014 preke për ta fikur') : (LANG === 'en' ? '\uD83D\uDD14 Enable the siren and notifications' : '\uD83D\uDD14 Aktivizo sirenën dhe njoftimet');
 }
 document.getElementById('sndBtn').addEventListener('click', function () {
   sndOn = !sndOn;
   if (sndOn) {
+    if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} }
     sosSoundCheck();
     if (!sosAlerts.length) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         var o = audioCtx.createOscillator(), gn = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.value = 880; gn.gain.value = 0.05;
-        o.connect(gn); gn.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.25);
+        o.type = 'triangle'; gn.gain.value = 0.06;
+        o.connect(gn); gn.connect(audioCtx.destination);
+        var tt = audioCtx.currentTime;
+        o.frequency.setValueAtTime(700, tt);
+        o.frequency.linearRampToValueAtTime(1400, tt + 0.8);
+        o.frequency.linearRampToValueAtTime(700, tt + 1.6);
+        o.start(); o.stop(tt + 1.65);
       } catch (e) {}
     }
   } else { stopSiren(); }
@@ -436,6 +457,15 @@ function draw() {
   requestAnimationFrame(draw);
 }
 draw();
+(function () {
+  var tk = new URLSearchParams(location.search).get('test');
+  if (tk && /^\d{3}$/.test(tk) && memberByKodi[tk]) {
+    var m = memberByKodi[tk];
+    var z = nearestZone(m.lat, m.lon);
+    testAlerts = [{ kodi: tk, lat: null, lon: null, zona: z ? z.name : '', zonaEn: z ? z.nameEn : '', koha: new Date().toISOString(), skadon: new Date(Date.now() + 3600000).toISOString() }];
+    mergeSos();
+  }
+})();
 </script>
 </body>
 </html>
