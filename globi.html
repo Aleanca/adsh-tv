@@ -47,8 +47,10 @@
   #langBar button:hover { background: none; color: #ffd97a; }
   #langBar button.on { color: #ffd97a; text-decoration: underline; }
   #langBar span { color: #7e8b99; font-size: 14px; }
-  #sosBanner { display: none; background: #7a0d18; border: 2px solid #ff3b30; color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; text-align: center; font-size: 17px; font-weight: bold; animation: sosPulse 1.2s ease-in-out infinite; }
-  @keyframes sosPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,59,48,.45); } 50% { box-shadow: 0 0 24px 5px rgba(255,59,48,.85); } }
+  #sosBanner { display: none; background: #a3121f; border: 2px solid #ff3b30; color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; text-align: center; font-size: 17px; font-weight: bold; animation: sosFlash 0.9s steps(1) infinite; }
+  @keyframes sosFlash { 0%, 49% { background: #a3121f; box-shadow: 0 0 24px 5px rgba(255,59,48,.9); } 50%, 100% { background: #4d060d; box-shadow: none; } }
+  #sndBtn { display: block; margin: 12px auto 0; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15.5px; font-weight: bold; cursor: pointer; width: auto; font-family: inherit; }
+  #sndBtn:hover { background: #e8c876; }
 </style>
 </head>
 <body>
@@ -61,6 +63,7 @@
 
 <div class="wrap">
   <div id="sosBanner" role="alert"></div>
+  <button type="button" id="sndBtn">🔔 Aktivizo alarmin me zë</button>
   <div class="globeBox">
     <canvas id="globe" width="460" height="460"></canvas>
   </div>
@@ -181,13 +184,51 @@ function fetchSOS() {
     .then(function (j) {
       var now = Date.now();
       sosAlerts = (j.alerts || []).filter(function (a) { return !a.skadon || new Date(a.skadon).getTime() > now; });
-      renderSosBanner();
+      renderSosBanner(); sosSoundCheck();
     })
     .catch(function () {});
 }
-window.onLangApplied = function () { renderSosBanner(); };
+window.onLangApplied = function () { renderSosBanner(); renderSndBtn(); };
 fetchSOS();
 setInterval(fetchSOS, 30000);
+var sndOn = false, audioCtx = null, sirenOsc = null, sirenGain = null, sirenTimer = null;
+function startSiren() {
+  if (sirenOsc) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    sirenOsc = audioCtx.createOscillator(); sirenGain = audioCtx.createGain();
+    sirenOsc.type = 'sine'; sirenGain.gain.value = 0.05;
+    sirenOsc.connect(sirenGain); sirenGain.connect(audioCtx.destination);
+    var hi = true; sirenOsc.frequency.value = 960; sirenOsc.start();
+    sirenTimer = setInterval(function () { hi = !hi; if (sirenOsc) sirenOsc.frequency.setValueAtTime(hi ? 960 : 640, audioCtx.currentTime); }, 380);
+  } catch (e) {}
+}
+function stopSiren() {
+  if (sirenTimer) { clearInterval(sirenTimer); sirenTimer = null; }
+  if (sirenOsc) { try { sirenOsc.stop(); } catch (e) {} try { sirenOsc.disconnect(); } catch (e) {} sirenOsc = null; }
+}
+function sosSoundCheck() { if (sndOn && sosAlerts.length) startSiren(); if (!sosAlerts.length) stopSiren(); }
+function renderSndBtn() {
+  var b = document.getElementById('sndBtn'); if (!b) return;
+  b.textContent = sndOn ? (LANG === 'en' ? '\uD83D\uDD15 Sound alarm ON \u2014 tap to mute' : '\uD83D\uDD15 Alarmi me zë AKTIV \u2014 preke për ta fikur') : (LANG === 'en' ? '\uD83D\uDD14 Enable the sound alarm' : '\uD83D\uDD14 Aktivizo alarmin me zë');
+}
+document.getElementById('sndBtn').addEventListener('click', function () {
+  sndOn = !sndOn;
+  if (sndOn) {
+    sosSoundCheck();
+    if (!sosAlerts.length) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = 880; gn.gain.value = 0.05;
+        o.connect(gn); gn.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.25);
+      } catch (e) {}
+    }
+  } else { stopSiren(); }
+  renderSndBtn();
+});
+renderSndBtn();
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
 var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
 var rot = -0.5, t = 0;
@@ -272,11 +313,12 @@ function draw() {
       cx.strokeStyle = 'rgba(255,59,48,0.75)'; cx.lineWidth = 1.6; cx.stroke();
     });
     if (tp.z > 0.05) {
-      var rp = 10 + 5 * Math.sin(t / 180);
+      var flashOn = (Math.floor(t / 450) % 2) === 0;
+      var rp = flashOn ? 13 : 6;
       var rg = cx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, rp * 3.2);
-      rg.addColorStop(0, 'rgba(255,59,48,0.95)'); rg.addColorStop(1, 'rgba(255,59,48,0)');
+      rg.addColorStop(0, flashOn ? 'rgba(255,59,48,0.95)' : 'rgba(255,59,48,0.22)'); rg.addColorStop(1, 'rgba(255,59,48,0)');
       cx.fillStyle = rg; cx.beginPath(); cx.arc(tp.x, tp.y, rp * 3.2, 0, 7); cx.fill();
-      cx.fillStyle = '#ff3b30'; cx.beginPath(); cx.arc(tp.x, tp.y, Math.max(6, rp * 0.62), 0, 7); cx.fill();
+      cx.fillStyle = flashOn ? '#ff3b30' : '#8c1712'; cx.beginPath(); cx.arc(tp.x, tp.y, Math.max(6, rp * 0.62), 0, 7); cx.fill();
       cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(tp.x, tp.y, 2.6, 0, 7); cx.fill();
       if (tp.z > 0.35) {
         var lab = '\uD83D\uDEA8 SOS \u2022 ' + a.kodi;
