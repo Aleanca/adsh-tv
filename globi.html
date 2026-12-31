@@ -88,7 +88,7 @@
     <tr><td><span class="dot"></span><span data-sq="SHBA (shteti në plotësim në regjistër)" data-en="USA (state being completed in the register)">SHBA (shteti në plotësim në regjistër)</span></td><td class="n">3</td></tr>
   </table>
   <p class="note" data-sq="Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë." data-en="The numbers come from the register of membership cards issued up to 30 December 2026 and are updated with every new card. The globe lights up the areas with a complete city/country in the register; members' names and contacts are never published.">Numrat dalin nga regjistri i kartave të anëtarësisë të lëshuara deri më 30 dhjetor 2026 dhe përditësohen me çdo kartë të re. Në glob ndizen zonat me qytet/shtet të plotë në regjistër; emrat dhe kontaktet e anëtarëve nuk publikohen kurrë.</p>
-  <p class="note" data-sq="🚨 Nëse një anëtar shtyp butonin SOS, llampa ndizet e kuqe në vendndodhjen e tij, fijet e harpës kthehen të kuqe drejt tij dhe në shiritin e alarmit del linku i hartës me vendndodhjen e saktë — anëtari e ndan vetë vendndodhjen në çastin e SOS-it, që të gjendet sa më shpejt. Alarmi qëndron ndezur derisa Asambleja ta mbyllë. Emri dhe telefoni i anëtarit nuk publikohen kurrë." data-en="🚨 If a member presses the SOS button, the lamp lights up red at their location, the harp strings turn red toward them and the alarm banner shows a map link with the exact location — the member shares their own location at the moment of the SOS, so they can be found as fast as possible. The alarm stays on until the Assembly closes it. The member's name and phone are never published.">🚨 Nëse një anëtar shtyp butonin SOS, llampa ndizet e kuqe në vendndodhjen e tij, fijet e harpës kthehen të kuqe drejt tij dhe në shiritin e alarmit del linku i hartës me vendndodhjen e saktë — anëtari e ndan vetë vendndodhjen në çastin e SOS-it, që të gjendet sa më shpejt. Alarmi qëndron ndezur derisa Asambleja ta mbyllë. Emri dhe telefoni i anëtarit nuk publikohen kurrë.</p>
+  <p class="note" data-sq="Llampat e vogla të arta janë anëtarët — nga një për secilin, në zonën ku banon; kur njëri shtyp SOS, llampa e tij ndizet e kuqe. 🚨 Nëse një anëtar shtyp butonin SOS, llampa ndizet e kuqe në vendndodhjen e tij, fijet e harpës kthehen të kuqe drejt tij dhe në shiritin e alarmit del linku i hartës me vendndodhjen e saktë — anëtari e ndan vetë vendndodhjen në çastin e SOS-it, që të gjendet sa më shpejt. Alarmi qëndron ndezur derisa Asambleja ta mbyllë. Emri dhe telefoni i anëtarit nuk publikohen kurrë." data-en="The small gold lamps are the members — one for each, in the area where they live; when one of them presses SOS, their lamp lights up red. 🚨 If a member presses the SOS button, the lamp lights up red at their location, the harp strings turn red toward them and the alarm banner shows a map link with the exact location — the member shares their own location at the moment of the SOS, so they can be found as fast as possible. The alarm stays on until the Assembly closes it. The member's name and phone are never published.">Llampat e vogla të arta janë anëtarët — nga një për secilin, në zonën ku banon; kur njëri shtyp SOS, llampa e tij ndizet e kuqe. 🚨 Nëse një anëtar shtyp butonin SOS, llampa ndizet e kuqe në vendndodhjen e tij, fijet e harpës kthehen të kuqe drejt tij dhe në shiritin e alarmit del linku i hartës me vendndodhjen e saktë — anëtari e ndan vetë vendndodhjen në çastin e SOS-it, që të gjendet sa më shpejt. Alarmi qëndron ndezur derisa Asambleja ta mbyllë. Emri dhe telefoni i anëtarit nuk publikohen kurrë.</p>
 
   <h2 data-sq="🔔 Trokit në Asamble" data-en="🔔 Knock on the Assembly">🔔 Trokit në Asamble</h2>
   <p class="note" style="margin-top:0" data-sq="Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre." data-en="Looking to get in touch with Albanians in one of these areas? Don't look for private contacts — knock on the Assembly. Fill in the form and the Assembly will forward your request to the members of that area; contact is made only with their consent.">Kërkon kontakt me shqiptarë në një nga këto zona? Mos kërko kontakte private — trokit në Asamble. Plotëso formularin dhe Asambleja ta përcjell kërkesën te anëtarët e asaj zone; kontakti bëhet vetëm me pëlqimin e tyre.</p>
@@ -196,12 +196,15 @@ function fetchSOS() {
 window.onLangApplied = function () { renderSosBanner(); renderSndBtn(); };
 fetchSOS();
 setInterval(fetchSOS, 30000);
-var fileAlerts = [], liveAlerts = [];
+var fileAlerts = [], liveAlerts = [], testAlerts = [];
 function mergeSos() {
   var byKodi = {};
   fileAlerts.forEach(function (a) { byKodi[a.kodi] = a; });
   liveAlerts.forEach(function (a) { byKodi[a.kodi] = a; });
   sosAlerts = Object.keys(byKodi).map(function (k) { return byKodi[k]; });
+  testAlerts.forEach(function (a) { sosAlerts.push(a); });
+  sosKodiSet = {};
+  sosAlerts.forEach(function (a) { sosKodiSet[a.kodi] = true; });
   renderSosBanner(); sosSoundCheck();
 }
 function nearestZone(lat, lon) {
@@ -214,8 +217,8 @@ function fetchLive() {
     .then(function (r) { return r.json(); })
     .then(function (j) {
       var now = Date.now();
-      liveAlerts = (j.alerts || []).filter(function (a) { return a.lat !== null && a.lon !== null && a.lat !== undefined && (!a.skadon || new Date(a.skadon).getTime() > now); }).map(function (a) {
-        if (!a.zona) { var z = nearestZone(a.lat, a.lon); if (z) { a.zona = z.name; a.zonaEn = z.nameEn; } }
+      liveAlerts = (j.alerts || []).filter(function (a) { return (!a.skadon || new Date(a.skadon).getTime() > now) && ((a.lat !== null && a.lon !== null && a.lat !== undefined) || memberByKodi[a.kodi]); }).map(function (a) {
+        if (!a.zona) { var base = (a.lat !== null && a.lat !== undefined) ? a : memberByKodi[a.kodi]; if (base) { var z = nearestZone(base.lat, base.lon); if (z) { a.zona = z.name; a.zonaEn = z.nameEn; } } }
         return a;
       });
       mergeSos();
@@ -224,6 +227,15 @@ function fetchLive() {
 }
 fetchLive();
 setInterval(fetchLive, 15000);
+(function () {
+  var tk = new URLSearchParams(location.search).get('test');
+  if (tk && /^\d{3}$/.test(tk) && memberByKodi[tk]) {
+    var m = memberByKodi[tk];
+    var z = nearestZone(m.lat, m.lon);
+    testAlerts = [{ kodi: tk, lat: null, lon: null, zona: z ? z.name : '', zonaEn: z ? z.nameEn : '', koha: new Date().toISOString(), skadon: new Date(Date.now() + 3600000).toISOString() }];
+    mergeSos();
+  }
+})();
 var sndOn = false, audioCtx = null, sirenOsc = null, sirenGain = null, sirenTimer = null;
 function startSiren() {
   if (sirenOsc) return;
@@ -262,6 +274,35 @@ document.getElementById('sndBtn').addEventListener('click', function () {
   renderSndBtn();
 });
 renderSndBtn();
+var MEMBERS = [
+  {k:'001',lat:41.68,lon:20.43},
+  {k:'013',lat:41.33,lon:19.08},
+  {k:'014',lat:41.88,lon:19.83},
+  {k:'015',lat:41.33,lon:20.58},
+  {k:'016',lat:40.78,lon:19.83},
+  {k:'005',lat:40.71,lon:-74.75},
+  {k:'008',lat:41.233,lon:-74.232},
+  {k:'009',lat:41.033,lon:-73.393},
+  {k:'012',lat:40.387,lon:-73.393},
+  {k:'019',lat:40.187,lon:-74.232},
+  {k:'003',lat:42.3,lon:-72.55},
+  {k:'004',lat:42.776,lon:-71.425},
+  {k:'018',lat:41.824,lon:-71.425},
+  {k:'006',lat:40.2,lon:-74.7},
+  {k:'011',lat:51.5,lon:-0.13},
+  {k:'017',lat:41.9,lon:12.5},
+  {k:'002',lat:39.8,lon:-100.7},
+  {k:'007',lat:41.186,lon:-97.4},
+  {k:'010',lat:38.414,lon:-97.4}
+];
+var memberByKodi = {};
+MEMBERS.forEach(function (m) { memberByKodi[m.k] = m; });
+var sosKodiSet = {};
+function alertPoint(a) {
+  if (a.lat !== null && a.lat !== undefined && a.lon !== null && a.lon !== undefined) return { lat: a.lat, lon: a.lon };
+  var m = memberByKodi[a.kodi];
+  return m ? { lat: m.lat, lon: m.lon } : null;
+}
 var cv = document.getElementById('globe'), cx = cv.getContext('2d');
 var W = cv.width, H = cv.height, R = W / 2 - 14, CX = W / 2, CY = H / 2;
 var rot = -0.5, t = 0;
@@ -328,11 +369,35 @@ function draw() {
       cx.fillText(label, lx, ly);
     }
   });
+  // Llampa individuale për çdo anëtar — e artë; e kuqe te shtresa SOS kur ai ka alarm aktiv
+  MEMBERS.forEach(function (m) {
+    if (sosKodiSet[m.k]) return;
+    var mp = proj(m.lat, m.lon);
+    if (mp.z <= 0.05) return;
+    cx.fillStyle = 'rgba(255,217,122,0.25)';
+    cx.beginPath(); cx.arc(mp.x, mp.y, 6.5, 0, 7); cx.fill();
+    cx.fillStyle = '#ffd97a';
+    cx.beginPath(); cx.arc(mp.x, mp.y, 3.1, 0, 7); cx.fill();
+    cx.strokeStyle = 'rgba(6,20,36,0.85)'; cx.lineWidth = 1;
+    cx.beginPath(); cx.arc(mp.x, mp.y, 3.1, 0, 7); cx.stroke();
+  });
   // SOS — llampa e kuqe pulsuese dhe fijet e kuqe të harpës drejt zonës në nevojë
   sosAlerts.forEach(function (a) {
+    var ap = alertPoint(a);
+    if (!ap) return;
     var target = null;
-    for (var i2 = 0; i2 < pts.length; i2++) { if (Math.abs(pts[i2].lat - a.lat) < 0.01 && Math.abs(pts[i2].lon - a.lon) < 0.01) { target = pts[i2]; break; } }
-    if (!target) target = { lat: a.lat, lon: a.lon, name: a.zona, nameEn: a.zonaEn || a.zona, n: 1 };
+    for (var i2 = 0; i2 < pts.length; i2++) { if (Math.abs(pts[i2].lat - ap.lat) < 0.01 && Math.abs(pts[i2].lon - ap.lon) < 0.01) { target = pts[i2]; break; } }
+    if (!target) target = { lat: ap.lat, lon: ap.lon, name: a.zona, nameEn: a.zonaEn || a.zona, n: 1 };
+    var home = memberByKodi[a.kodi];
+    if (home && (Math.abs(home.lat - ap.lat) > 0.05 || Math.abs(home.lon - ap.lon) > 0.05)) {
+      var hp = proj(home.lat, home.lon);
+      if (hp.z > 0.05) {
+        var fOn2 = (Math.floor(t / 450) % 2) === 0;
+        cx.fillStyle = fOn2 ? 'rgba(255,59,48,0.95)' : 'rgba(255,59,48,0.25)';
+        cx.beginPath(); cx.arc(hp.x, hp.y, fOn2 ? 5.5 : 3.5, 0, 7); cx.fill();
+        cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(hp.x, hp.y, 1.8, 0, 7); cx.fill();
+      }
+    }
     var tp = proj(target.lat, target.lon);
     pts.forEach(function (pt2) {
       if (pt2 === target) return;
