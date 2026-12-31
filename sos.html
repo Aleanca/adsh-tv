@@ -230,6 +230,20 @@ window.onLangApplied = function () {
   if (params.get('u') === '1') { shfaqBannerin(); }
 };
 
+function sosChirp() {
+  try {
+    var ac = new (window.AudioContext || window.webkitAudioContext)();
+    var o = ac.createOscillator(), gn = ac.createGain();
+    o.type = 'triangle'; gn.gain.value = 0.08;
+    o.connect(gn); gn.connect(ac.destination);
+    var tt = ac.currentTime;
+    o.frequency.setValueAtTime(880, tt);
+    o.frequency.setValueAtTime(660, tt + 0.18);
+    o.frequency.setValueAtTime(880, tt + 0.36);
+    o.start(); o.stop(tt + 0.55);
+    setTimeout(function () { try { ac.close(); } catch (e) {} }, 800);
+  } catch (e) {}
+}
 var sosArmed = false;
 document.getElementById('sosBtn').addEventListener('click', function () {
   var kodi = document.getElementById('kodi').value.trim();
@@ -261,6 +275,7 @@ document.getElementById('sosBtn').addEventListener('click', function () {
         fetch('https://adsh-sos.rproperty425.workers.dev/sos', { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(function () {});
       }
     } catch (e) {}
+    sosChirp();
     document.getElementById('sosForm').submit();
   });
 });
@@ -408,6 +423,10 @@ document.getElementById('sndBtn').addEventListener('click', function () {
   renderSndBtn();
 });
 renderSndBtn();
+document.addEventListener('pointerdown', function armOnce() {
+  document.removeEventListener('pointerdown', armOnce);
+  if (!sndOn) { sndOn = true; renderSndBtn(); sosSoundCheck(); }
+});
 var MEMBERS = [
   {k:'001',lat:41.68,lon:20.43},
   {k:'013',lat:41.33,lon:19.08},

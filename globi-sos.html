@@ -295,6 +295,10 @@ document.getElementById('sndBtn').addEventListener('click', function () {
   renderSndBtn();
 });
 renderSndBtn();
+document.addEventListener('pointerdown', function armOnce() {
+  document.removeEventListener('pointerdown', armOnce);
+  if (!sndOn) { sndOn = true; renderSndBtn(); sosSoundCheck(); }
+});
 var MEMBERS = [
   {k:'001',lat:41.68,lon:20.43},
   {k:'013',lat:41.33,lon:19.08},
