@@ -34,31 +34,20 @@
   @keyframes sosFlash { 0%, 49% { background: #a3121f; box-shadow: 0 0 24px 5px rgba(255,59,48,.9); }
   #sndBtn { display: block; margin: 12px auto 0; background: #d8b25c; color: #0d2b45; border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15.5px; font-weight: bold; cursor: pointer; width: auto; font-family: inherit; }
   #sndBtn:hover { background: #e8c876; }
-  canvas { background: radial-gradient(circle at 35% 35%, #17456b, #0d2b45 70%); border-radius: 50%; max-width: 92vw; height: auto; }
-  .globeBox { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; justify-content: center; margin-top: 14px; }
+  canvas { background: radial-gradient(circle at 35% 35%, #17456b, #0d2b45 70%); border-radius: 50%; display: block; margin: 0 auto; width: min(460px, 92vw); height: auto; }
+  .globeBox { display: block; text-align: center; margin-top: 14px; }
 </style>
 </head>
 <body>
 <div id="langBar"><button type="button" id="btnSQ">SQ</button><span>|</span><button type="button" id="btnEN">EN</button></div>
 <div class="wrap">
+  <a href="https://adsh-tv.org/" data-sq="← Kthehu te faqja kryesore" data-en="← Back to the main page" style="display:inline-block;color:#d8b25c;font-weight:bold;margin:2px 0 10px">← Kthehu te faqja kryesore</a>
   <div class="kick" data-sq="Asambleja e Diasporës Shqiptare" data-en="Assembly of the Albanian Diaspora">Asambleja e Diasporës Shqiptare</div>
-  <div style="background:#132f4d;border:1px solid #d8b25c;border-radius:12px;padding:14px 16px;margin-bottom:18px">
-    <div style="font-weight:bold;margin-bottom:10px">Shpërndaje / Share</div>
-    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Facebook</a>
-    <a href="https://wa.me/?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">WhatsApp</a>
-    <a href="https://twitter.com/intent/tweet?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare&url=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">X</a>
-    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fsos.html&text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Telegram</a>
-    <button type="button" onclick="var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u);}this.textContent='U kopjua! / Copied!';" style="display:inline-block;background:#d8b25c;color:#0d2b45;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin:3px;cursor:pointer" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
-  </div>
-  <div class="card" style="text-align:center">
-  <div id="sosBanner" role="alert"></div>
-  <button type="button" id="sndBtn">🔔 Aktivizo sirenën dhe njoftimet</button>
-  <p style="font-size:13.5px;opacity:.85;text-align:center;margin:8px auto 0;max-width:460px" data-sq="Kur vjen një SOS, sirena bie <b>pa ndalim</b>, me ton të lartë, derisa alarmi të mbyllet — jo vetëm pak sekonda. Tingulli që dëgjon kur e aktivizon është vetëm prova." data-en="When an SOS arrives, the siren sounds <b>non-stop</b>, at a high tone, until the alert is closed — not just a few seconds. The sound you hear when you enable it is only the test.">Kur vjen një SOS, sirena bie <b>pa ndalim</b>, me ton të lartë, derisa alarmi të mbyllet — jo vetëm pak sekonda. Tingulli që dëgjon kur e aktivizon është vetëm prova.</p>
+    <div id="sosBanner" role="alert"></div>
   <div class="globeBox">
     <canvas id="globe" width="460" height="460"></canvas>
   </div>
   <p style="font-size:14px;opacity:.85;text-align:center" data-sq="Globi SOS: çdo llampë e artë është një anëtar në qytetin ku banon. Kur një anëtar shtyp butonin SOS, llampa e tij ndizet e kuqe dhe pulson këtu — dhe sirena bie me ton të lartë, nëse e ke aktivizuar zërin me butonin e artë." data-en="The SOS Globe: every gold lamp is a member in the city where they live. When a member presses the SOS button, their lamp lights up red and flashes here — and the siren sounds at a high tone, if you enabled the sound with the gold button.">Globi SOS: çdo llampë e artë është një anëtar në qytetin ku banon. Kur një anëtar shtyp butonin SOS, llampa e tij ndizet e kuqe dhe pulson këtu — dhe sirena bie me ton të lartë, nëse e ke aktivizuar zërin me butonin e artë.</p>
-  </div>
   <h1 data-sq="🆘 SOS — Ndihmë urgjente" data-en="🆘 SOS — Urgent help">🆘 SOS — Ndihmë urgjente</h1>
   <p data-sq="Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë." data-en="Are you a member of the Assembly and need help right now? Tap the red button: your location at that moment is sent immediately to the Assembly, so it can find you and help you.">Je anëtar i Asamblesë dhe ke nevojë për ndihmë tani? Prek butonin e kuq: vendndodhja jote e atij çasti i dërgohet menjëherë Asamblesë, që të të gjejë dhe të të ndihmojë.</p>
   <div class="privacy" data-sq="🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe." data-en="🔒 Your privacy is guaranteed: your location is <b>not</b> tracked and <b>not</b> stored. It is shared only at the moment you yourself tap the SOS button — never otherwise.">🔒 Privatësia jote është e garantuar: vendndodhja <b>nuk</b> ndiqet dhe <b>nuk</b> ruhet. Ajo ndahet vetëm në çastin kur ti vetë prek butonin SOS — asnjëherë ndryshe.</div>
@@ -95,6 +84,17 @@
     <div style="margin-top:10px" data-sq="⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës." data-en="⚠️ No signal at all (not even mobile): use your phone's emergency function (on iPhone: Emergency SOS) for local emergency services.">⚠️ Pa sinjal fare (as celular): përdor funksionin e urgjencës së telefonit tënd (në iPhone: Emergency SOS) për shërbimet lokale të urgjencës.</div>
   </div>
 </div>
+
+  <button type="button" id="sndBtn">🔔 Aktivizo sirenën dhe njoftimet</button>
+  <p style="font-size:13.5px;opacity:.85;text-align:center;margin:8px auto 0;max-width:460px" data-sq="Kur vjen një SOS, sirena bie <b>pa ndalim</b>, me ton të lartë, derisa alarmi të mbyllet — jo vetëm pak sekonda. Tingulli që dëgjon kur e aktivizon është vetëm prova." data-en="When an SOS arrives, the siren sounds <b>non-stop</b>, at a high tone, until the alert is closed — not just a few seconds. The sound you hear when you enable it is only the test.">Kur vjen një SOS, sirena bie <b>pa ndalim</b>, me ton të lartë, derisa alarmi të mbyllet — jo vetëm pak sekonda. Tingulli që dëgjon kur e aktivizon është vetëm prova.</p>
+<div style="background:#132f4d;border:1px solid #d8b25c;border-radius:12px;padding:14px 16px;margin-bottom:18px">
+    <div style="font-weight:bold;margin-bottom:10px">Shpërndaje / Share</div>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Facebook</a>
+    <a href="https://wa.me/?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare%20https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare&url=https%3A%2F%2Fadsh-tv.org%2Fsos.html" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">X</a>
+    <a href="https://t.me/share/url?url=https%3A%2F%2Fadsh-tv.org%2Fsos.html&text=SOS%20%E2%80%94%20Asambleja%20e%20Diaspor%C3%ABs%20Shqiptare" target="_blank" rel="noopener" style="display:inline-block;background:#0d2b45;color:#f5f1e6;border:1px solid #d8b25c;padding:9px 14px;border-radius:8px;text-decoration:none;margin:3px">Telegram</a>
+    <button type="button" onclick="var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u);}this.textContent='U kopjua! / Copied!';" style="display:inline-block;background:#d8b25c;color:#0d2b45;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin:3px;cursor:pointer" data-sq="🔗 Kopjo linkun" data-en="🔗 Copy link">🔗 Kopjo linkun</button>
+  </div>
 
 <script>
 var LANG = (navigator.language || 'sq').toLowerCase().indexOf('en') === 0 ? 'en' : 'sq';
